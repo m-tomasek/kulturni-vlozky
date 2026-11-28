@@ -1,0 +1,2 @@
+- **Národní památkový ústav (akce v Praze)**: zdroj nevrátil žádné akce (změnil se web?) (nefunguje od 26. 11.) – https://www.npu.cz/cs/akce
+- **Improbox – impro workshopy a kurzy v Praze**: zdroj ukazuje jen proběhlé akce (nefunguje od 28. 11.) – https://improbox.cz/

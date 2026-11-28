@@ -1,0 +1,805 @@
+# Kulturní vložky – seznam sledovaných zdrojů
+# horizont_dni: jak daleko dopředu se akce sbírají (dál zdroje stejně většinou nevidí)
+# typ: primarni = web pořadatele (má přednost), agregator = sbírá akce jiných
+# aktivni: false = zdroj se dočasně nesleduje
+# urls: stránky programu (kvůli dalším měsícům může jich být víc)
+
+horizont_dni: 120
+
+zdroje:
+  - id: pomezi
+    nazev: Pomezí
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://pomezi.com/
+
+  - id: letka
+    nazev: Klub Letka
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.klubletka.cz/program
+
+  - id: vosto5
+    nazev: Vosto5
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://vosto5.cz/program/
+
+  - id: disk
+    nazev: Divadlo DISK
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.divadlodisk.cz/program
+
+  - id: kis
+    nazev: KIŠ
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.tyrkis.cz/program
+
+  - id: x10
+    nazev: Divadlo X10
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.divadlox10.cz/cs/program
+
+  - id: malostranska
+    nazev: Malostranská beseda
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.malostranska-beseda.cz/club/program?year={rok}&month={mesic}
+      - https://www.malostranska-beseda.cz/club/program?year={rok+1m}&month={mesic+1m}
+      - https://www.malostranska-beseda.cz/club/program?year={rok+2m}&month={mesic+2m}
+
+  - id: cinoherni
+    nazev: Činoherní klub
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://cinoherniklub.cz/divadlo/?s=t
+
+  - id: zdjc
+    nazev: Žižkovské divadlo Járy Cimrmana
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://zdjc.cz/program/
+
+  - id: dejvicke
+    nazev: Dejvické divadlo
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.dejvickedivadlo.cz/program?m={mesic}&r={rok}
+      - https://www.dejvickedivadlo.cz/program?m={mesic+1m}&r={rok+1m}
+      - https://www.dejvickedivadlo.cz/program?m={mesic+2m}&r={rok+2m}
+
+  - id: vysehrad
+    nazev: Vyšehrad
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://praha-vysehrad.cz/cs/program/
+
+  - id: jazzdock
+    nazev: Jazz Dock
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.jazzdock.cz/cs/program
+
+  - id: alta
+    nazev: Studio ALTA
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://studioalta.cz/program?pages=15
+
+  - id: alfred
+    nazev: Alfred ve dvoře
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.alfredvedvore.cz/
+
+  - id: hrdinu
+    nazev: Studio Hrdinů
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://studiohrdinu.cz/program/
+
+  - id: galaxie
+    nazev: Stanice Galaxie
+    typ: agregator
+    aktivni: true
+    urls:
+      - https://www.stanicegalaxie.cz/program
+      - https://www.stanicegalaxie.cz/program?p0100=2
+      - https://www.stanicegalaxie.cz/program?p0100=3
+
+  - id: improliga
+    nazev: Improliga
+    typ: agregator
+    aktivni: true
+    urls:
+      - https://improliga.cz/kalendar-predstaveni/
+
+  - id: bioctvrtky
+    nazev: Biologické čtvrtky
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://bioctvrtky.cz/category/program-na-aktualni-semestr/
+
+  - id: rockcafe
+    nazev: Rock Café
+    typ: primarni
+    aktivni: true
+    urls:
+      # holá adresa /cs/program/ občas vrací chybu 500, proto vždy konkrétní měsíc
+      - https://rockcafe.cz/cs/program/{rok}/{mesic2}
+      - https://rockcafe.cz/cs/program/{rok+1m}/{mesic2+1m}
+      - https://rockcafe.cz/cs/program/{rok+2m}/{mesic2+2m}
+
+  - id: kasarna
+    nazev: Kasárna Karlín
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://kasarnakarlin.cz/cs/program
+
+  - id: dox
+    nazev: DOX
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.dox.cz/program
+
+  - id: biooko
+    nazev: Bio Oko
+    typ: primarni
+    aktivni: true
+    web: https://www.biooko.net/cs/program
+    urls:
+      - POST https://www.biooko.net/api_program?cinema[]=2&ef=0&wp=1&filterType=program&ao=0&d=0&_locale=cs
+
+  - id: rudolfinum
+    nazev: Galerie Rudolfinum
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://www.galerierudolfinum.cz/wp-json/tribe/events/v1/events?per_page=50
+
+  - id: reduta
+    nazev: Reduta Jazz Club
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://redutajazzclub.cz/program-cs
+
+  - id: planetum
+    nazev: Planetárium a hvězdárny
+    typ: primarni
+    aktivni: false
+    urls:
+      - https://www.planetum.cz/program
+
+  - id: atlas
+    nazev: Kino Atlas
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://kinoatlaspraha.cz/
+
+  - id: sklep
+    nazev: Divadlo Sklep
+    typ: primarni
+    aktivni: true
+    urls:
+      - https://divadlosklep.cz/
+
+  # --- architektura a ochrana přírody ---
+  - id: camp
+    nazev: CAMP – Centrum architektury a městského plánování
+    typ: primarni
+    aktivni: true
+    tema: architektura
+    urls:
+      - https://praha.camp/program
+
+  - id: archiweb
+    nazev: archiweb.cz (architektonické akce v Praze)
+    typ: agregator
+    aktivni: true
+    tema: architektura
+    web: https://www.archiweb.cz/e/list
+    urls:
+      - https://www.archiweb.cz/e/list
+      - https://www.archiweb.cz/e/list/prednasky
+      - https://www.archiweb.cz/e/list/workshopy
+
+  - id: botanicka
+    nazev: Botanická zahrada Praha (Troja)
+    typ: primarni
+    aktivni: true
+    tema: priroda
+    urls:
+      - https://www.botanicka.cz/clanky/akce/prehled-nasich-akci
+
+  - id: lesypraha
+    nazev: Lesy hl. m. Prahy (vycházky, ekocentra)
+    typ: primarni
+    aktivni: true
+    tema: priroda
+    urls:
+      - https://lesypraha.cz/akce/
+
+  - id: kudyznudy
+    nazev: Kudy z nudy (příroda a komentované prohlídky v Praze)
+    typ: agregator
+    aktivni: true
+    tema_podle_znacky:
+      příroda a ekologie: priroda
+    urls:
+      - https://www.kudyznudy.cz/kalendar-akci/priroda-a-ekologie/hlavni-mesto-praha
+      - https://www.kudyznudy.cz/kalendar-akci/komentovane-prohlidky/hlavni-mesto-praha
+
+  # --- ochrana přírody (obecný scraper: nastavení bloků je přímo tady, popis v scrapers/obecny.py)
+  - id: myko
+    nazev: Česká mykologická společnost (vycházky a přednášky v Praze)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    tema: priroda
+    blok: "table tr"
+    nazev_css: "td:nth-of-type(3)"
+    datum: "td:nth-of-type(1)"
+    misto_css: "td:nth-of-type(2)"
+    jen_praha: true
+    vynechat_css: "s"
+    web: https://www.myko.cz/myko-akce/
+    urls:
+      - https://www.myko.cz/myko-akce/
+
+  - id: ceson
+    nazev: Česká společnost pro ochranu netopýrů (ČESON)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    tema: priroda
+    blok: "div:has(> div.hlavicka)"
+    nazev_css: "div.hlavicka b"
+    datum: "div.hlavicka"
+    jen_praha: true
+    urls:
+      - https://www.ceson.org/akce_pro_verejnost.php
+
+  - id: botanospol
+    nazev: Česká botanická společnost (přednášky)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    tema: priroda
+    blok: ".views-row"
+    datum: "time"
+    misto: "Botanický ústav PřF UK, Benátská 2"
+    urls:
+      - https://botanospol.cz/cs/prednasky
+
+  - id: bzuk
+    nazev: Botanická zahrada PřF UK (Na Slupi)
+    typ: primarni
+    aktivni: true
+    tema: priroda
+    web: https://www.bz-uk.cz/cs/kalendar
+    urls:
+      - https://www.bz-uk.cz/cs/kalendar
+
+  - id: toulcuv
+    nazev: Toulcův dvůr (ekocentrum)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    tema: priroda
+    blok: "div.event-wrap"
+    nazev_css: ".event-title a"
+    datum: ".event-time"
+    misto: "Toulcův dvůr"
+    vynechat: "kroužek|školk|lesníč|pro děti|pro rodiče|tábor|příměst"
+    urls:
+      - https://toulcuvdvur.cz/td-akce
+
+  - id: nm
+    nazev: Národní muzeum (jen akce o přírodě a architektuře, např. Prahou za přírodou)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    jen_tema: true
+    blok: "div.eCont"
+    nazev_css: "h3 a"
+    datum: "time"
+    misto_css: ".loc"
+    misto: "Národní muzeum"
+    urls:
+      - https://www.nm.cz/navstivte-nas/program/akce
+
+  - id: nzm
+    nazev: Národní zemědělské muzeum Praha (jen akce o přírodě)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    jen_tema: true
+    blok: "article.article--event"
+    nazev_css: "h3 a"
+    datum: "time"
+    jen_praha: true
+    misto: "Národní zemědělské muzeum Praha"
+    urls:
+      - https://www.nzm.cz/aktualne-v-muzeu/akce
+
+  - id: prfuk
+    nazev: Přírodovědecká fakulta UK (jen akce o přírodě)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    jen_tema: true
+    blok: "a.calendar-event-link"
+    nazev_css: "h3"
+    datum: ".calendar-event-date"
+    misto: "Přírodovědecká fakulta UK (Albertov)"
+    urls:
+      - https://natur.cuni.cz/udalosti
+
+  # --- architektura
+  - id: zastarou
+    nazev: Klub Za starou Prahu (procházky a přednášky)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    tema: architektura
+    blok: "div.program_vypis"
+    nazev_css: "h2 a"
+    datum: "strong"
+    misto_css: "span.fr"
+    urls:
+      - https://www.zastarouprahu.cz/menu-leve/program/kategorie-20/
+
+  - id: muzeumprahy
+    nazev: Muzeum Prahy (vily, prohlídky, přednášky)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "div.o-event__wrap-text"
+    nazev_css: "h3"
+    datum: ".o-event__date"
+    misto: "Muzeum Prahy"
+    vynechat: "pro děti|pro rodiče|pro rodiny|loutkov"
+    urls:
+      - https://www.muzeumprahy.cz/vystavy-a-akce/
+
+  - id: winternitz
+    nazev: Winternitzova vila
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    tema: architektura
+    blok: "article.eventlist-event--upcoming"
+    nazev_css: "h1 a"
+    datum: "time.event-date"
+    misto: "Winternitzova vila"
+    urls:
+      - https://www.loosovavila.cz/akce
+
+  - id: cka
+    nazev: Česká komora architektů (události v Praze)
+    typ: agregator
+    aktivni: true
+    scraper: obecny
+    tema: architektura
+    blok: "a.item-event"
+    nazev_css: "h3"
+    datum: "time"
+    misto_css: ".item-event__info div"
+    jen_praha: true
+    vynechat: "webinář|webinar|online"
+    urls:
+      - https://www.cka.cz/svet-architektury/aktualne/udalosti
+
+  - id: npu
+    nazev: Národní památkový ústav (akce v Praze)
+    typ: agregator
+    aktivni: true
+    scraper: obecny
+    tema: architektura
+    blok: "div.events__item"
+    nazev_css: "a.events__item-title"
+    jen_praha: true
+    urls:
+      - https://www.npu.cz/cs/akce
+
+  - id: upm
+    nazev: Uměleckoprůmyslové museum (jen architektura a příroda)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    jen_tema: true
+    blok: "div.ctyri_sloupce"
+    nazev_css: "h2 a"
+    datum: "p.programy-pod-nadpisem"
+    misto_css: "p.pod_nadpisem"
+    misto: "Uměleckoprůmyslové museum"
+    urls:
+      - https://www.upm.cz/programy/
+
+  - id: ghmp
+    nazev: Galerie hl. m. Prahy (jen architektura a příroda, např. Bílkova vila)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    jen_tema: true
+    blok: "div.col--6.article"
+    nazev_css: "p"
+    nazev_bez_data: true
+    datum: "p"
+    misto: "Galerie hlavního města Prahy"
+    urls:
+      - https://www.ghmp.cz/doprovodne-akce/
+
+  - id: praha1
+    nazev: Praha 1 – kalendář akcí (jen příroda a architektura)
+    typ: agregator
+    aktivni: true
+    scraper: obecny
+    jen_tema: true
+    blok: "li.list-item"
+    nazev_css: "h3 a"
+    datum: ".entry-date"
+    urls:
+      - https://www.praha1.cz/udalosti/
+
+  - id: fyzctvrtky
+    nazev: Fyzikální čtvrtky (FEL ČVUT)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "table.list_lec td"
+    nazev_css: "em"
+    datum: "strong"
+    misto: "FEL ČVUT, Technická 2, posluchárna 209 (Dejvice)"
+    cas_vychozi: "16:15"
+    typ_akce: prednaska
+    urls:
+      - https://www.aldebaran.cz/fyz_ctvrtky/
+
+  - id: fa_cvut
+    nazev: Fakulta architektury ČVUT
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    format: ics
+    tema: architektura
+    misto: "Fakulta architektury ČVUT"
+    vynechat: "volby|zasedání|shromáždění|odevzdání|přihláš|přihlaš|zkouš|prázdnin|ateliérový týden|obhajob|kontrola|zveřejnění|termín|jóga|přijímac|test|imatrikul|promoce|zápis|semestr|výpis|výuk|děkansk|rektorsk|státnic|podávání"
+    web: https://www.fa.cvut.cz/cs/aktualne/kalendar
+    urls:
+      - https://www.fa.cvut.cz/cs/aktualne/kalendar?export=true
+
+  - id: avu
+    nazev: Akademie výtvarných umění
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "a[href]:has(div.text-sm)"
+    misto: "Akademie výtvarných umění"
+    urls:
+      - https://www.avu.cz/verejnost/akce
+
+  - id: amu
+    nazev: AMU (HAMU, DAMU, FAMU)
+    typ: primarni
+    aktivni: true
+    web: https://www.amu.cz/cs/udalosti/
+    urls:
+      - https://www.amu.cz/api/events/?upcoming=1&count=50
+
+  # --- workshopy a kurzy (typ akce „Workshop a kurz“; kurz = akce v den prvního setkání, v názvu od–do)
+  - id: atelier9
+    nazev: Ateliér 9 – kurzy hlasu, divadla, výtvarné tvorby
+    typ: primarni
+    aktivni: true
+    scraper: zp
+    misto: "Ateliér 9, Husova 9, Praha 1"
+    vynechat: "Sokolov|Brno|Ostrava|Plzeň|online"
+    web: https://atelier9.cz/kalendar/
+    urls:
+      - https://atelier9.cz/kalendar/
+
+  - id: zivapedagogika
+    nazev: Ateliér živé pedagogiky a tvorby
+    typ: primarni
+    aktivni: true
+    scraper: zp
+    misto: "Ateliér živé pedagogiky, Praha 1"
+    vynechat: "Brno|Ostrava|Plzeň|online"
+    web: https://zivapedagogika.eu/kalendar/
+    urls:
+      - https://zivapedagogika.eu/kalendar/
+
+  - id: skola21
+    nazev: Škola 21 – improvizace a seberozvoj
+    typ: primarni
+    aktivni: true
+    scraper: textove
+    odkazy: "/udalosti/"
+    nazev_css: title
+    nazev_odstranit: "^Škola 21\\s*"
+    vynechat: "festival|výročí|networking|komunitní setkání"
+    misto: "Škola 21 (Praha)"
+    web: https://www.skola21.com/program
+    urls:
+      - https://www.skola21.com/program
+
+  - id: atvu
+    nazev: AtVU – kurzy figurální kresby (Letná)
+    typ: primarni
+    aktivni: true
+    scraper: textove
+    bloky: "(ZIMNÍ|JARNÍ|LETNÍ|PODZIMNÍ) KURZY"
+    nazev_akce: "Kurz figurální kresby (AtVU)"
+    misto: "AtVU, Milady Horákové 56, Praha 7"
+    muze_byt_prazdny: true
+    urls:
+      - https://www.atvu.cz/
+
+  - id: atelier45
+    nazev: Ateliér 45 – výtvarné kurzy
+    typ: primarni
+    aktivni: true
+    scraper: textove
+    odkazy: "/kurzy-pro-dospele/(?!lektori|kurzovne|to-jsme-my|phdr|marketa|roman|kamila|robo|zlatnicka)[a-z0-9-]+/$"
+    misto: "Ateliér 45, Praha 1"
+    web: https://www.atelier45.cz/kurzy-pro-dospele/
+    muze_byt_prazdny: true
+    urls:
+      - https://www.atelier45.cz/
+
+  - id: montmartre
+    nazev: Atelier Montmartre – víkendové workshopy (Smíchov)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "li:has(a[href*='/kurzy/'])"
+    nazev_css: a
+    misto: "Atelier Montmartre, Kroftova 8, Smíchov"
+    typ_akce: workshop
+    web: https://www.ateliermontmartre.cz/vytvarne-kurzy/program-workshopu
+    odmita_github: true  # web odmítá servery GitHubu (401), z GitLabu funguje
+    urls:
+      - https://www.ateliermontmartre.cz/vytvarne-kurzy/program-workshopu
+
+  - id: mojedilna
+    nazev: Moje dílna – keramika a výtvarné lekce
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "div.course"
+    nazev_css: h2
+    vynechat: "děti|rodič"
+    misto: "Moje dílna (Praha)"
+    typ_akce: workshop
+    web: https://mojedilna.com/index.php/cs/courses
+    urls:
+      - https://mojedilna.com/index.php/cs/courses
+
+  - id: kurzyherectvi
+    nazev: Kurzy herectví (Praha)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "article.kh-course-card"
+    nazev_css: h3
+    datum: dl
+    jen_s_textem: "Praha"
+    vynechat: "teenager|děti"
+    misto: "Kurzy herectví (Praha)"
+    typ_akce: workshop
+    web: https://kurzyherectvi.cz/dynamicke-kurzy-praha/
+    odmita_github: true  # web odmítá servery GitHubu (401), z GitLabu funguje
+    urls:
+      - https://kurzyherectvi.cz/dynamicke-kurzy-praha/
+
+  - id: mdp_kurzy
+    nazev: Městská divadla pražská – divadelní kurzy a dílny
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "div.container > div > div.row"
+    nazev_css: h1
+    datum: "div.text-right"
+    misto_css: "div.text-uppercase"
+    typ_akce: workshop
+    web: https://www.mestskadivadlaprazska.cz/vzdelavani/divadelni-kurzy/
+    muze_byt_prazdny: true
+    urls:
+      - https://www.mestskadivadlaprazska.cz/vzdelavani/divadelni-kurzy/
+
+  - id: akademiefoceni
+    nazev: Akademie focení (workshopy v Praze)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "div.card.course"
+    nazev_css: h3
+    datum: strong.date
+    jen_s_textem: "Praha"
+    misto: "Akademie focení (Praha)"
+    typ_akce: workshop
+    web: https://www.akademiefoceni.cz/cs/nabidky/
+    muze_byt_prazdny: true
+    urls:
+      - https://www.akademiefoceni.cz/cs/nabidky/
+
+  - id: umprum_czv
+    nazev: UMPRUM – kurzy celoživotního vzdělávání
+    typ: primarni
+    aktivni: true
+    scraper: textove
+    odkazy: "/celozivotni-vzdelavani/kurz-celozivotniho-vzdelavani/[^/]+/[^/]+$"
+    misto: "UMPRUM, nám. Jana Palacha 80, Praha 1"
+    web: https://www.umprum.cz/cs/web/pro-verejnost/celozivotni-vzdelavani
+    muze_byt_prazdny: true
+    urls:
+      - https://www.umprum.cz/cs/web/pro-verejnost/celozivotni-vzdelavani
+      - https://www.umprum.cz/cs/web/pro-verejnost/celozivotni-vzdelavani/kurz-celozivotniho-vzdelavani/kresba-a-malba
+      - https://www.umprum.cz/cs/web/pro-verejnost/celozivotni-vzdelavani/kurz-celozivotniho-vzdelavani/knizni-vazba
+      - https://www.umprum.cz/cs/web/pro-verejnost/celozivotni-vzdelavani/kurz-celozivotniho-vzdelavani/kuze-a-textil
+
+  - id: fa_czv
+    nazev: FA ČVUT – kurzy pro veřejnost (figurální kresba…)
+    typ: primarni
+    aktivni: true
+    scraper: textove
+    odkazy: "/celozivotni-vzdelavani/\\d+-"
+    vynechat: "zrušeno"
+    misto: "Fakulta architektury ČVUT, Thákurova 9"
+    web: https://www.fa.cvut.cz/cs/uchazeci/celozivotni-vzdelavani
+    muze_byt_prazdny: true
+    urls:
+      - https://www.fa.cvut.cz/cs/uchazeci/celozivotni-vzdelavani
+
+  - id: nd
+    nazev: Národní divadlo (program a doprovodné programy ND+)
+    typ: primarni
+    aktivni: true
+    scraper: nd
+    vynechat: "\\(skupiny\\)"
+    web: https://www.narodni-divadlo.cz/cs/program
+    urls:
+      - https://www.narodni-divadlo.cz/eventfeed
+
+  - id: nd_plus
+    nazev: Národní divadlo – kurzy ND+ (ND+ LAB)
+    typ: primarni
+    aktivni: true
+    scraper: textove
+    odkazy: "/cs/predstaveni/"
+    odkazy_text: "ND\\+ Kurz"
+    misto: "Národní divadlo"
+    web: https://www.narodni-divadlo.cz/cs/doprovodne-programy-nd-plus
+    muze_byt_prazdny: true
+    urls:
+      - https://www.narodni-divadlo.cz/cs/doprovodne-programy-nd-plus/nd-lab
+      - https://www.narodni-divadlo.cz/cs/doprovodne-programy-nd-plus
+
+  - id: mlp
+    nazev: Městská knihovna v Praze (dílny, kurzy, přednášky pro dospělé)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    blok: "article.event-box"
+    nazev_css: "a.event-box__content__left__title"
+    datum: time
+    misto_css: ".event-box__content__left__place"
+    misto_predpona: "Městská knihovna – "
+    znacky_css: ".event-box__content__left__category"
+    jen_s_textem: "Pro dospělé|Pro seniory"
+    web: https://www.mlp.cz/cz/akce/
+    urls:
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=19&field_event_type_target_id%5B%5D=22&field_event_type_target_id%5B%5D=24
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=19&field_event_type_target_id%5B%5D=22&field_event_type_target_id%5B%5D=24&page=1
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=19&field_event_type_target_id%5B%5D=22&field_event_type_target_id%5B%5D=24&page=2
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=19&field_event_type_target_id%5B%5D=22&field_event_type_target_id%5B%5D=24&page=3
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=19&field_event_type_target_id%5B%5D=22&field_event_type_target_id%5B%5D=24&page=4
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=19&field_event_type_target_id%5B%5D=22&field_event_type_target_id%5B%5D=24&page=5
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=15&field_event_type_target_id%5B%5D=14&field_event_type_target_id%5B%5D=32
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=15&field_event_type_target_id%5B%5D=14&field_event_type_target_id%5B%5D=32&page=1
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=15&field_event_type_target_id%5B%5D=14&field_event_type_target_id%5B%5D=32&page=2
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=15&field_event_type_target_id%5B%5D=14&field_event_type_target_id%5B%5D=32&page=3
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=15&field_event_type_target_id%5B%5D=14&field_event_type_target_id%5B%5D=32&page=4
+      - https://www.mlp.cz/akce/vsechny-akce/?field_event_type_target_id%5B%5D=15&field_event_type_target_id%5B%5D=14&field_event_type_target_id%5B%5D=32&page=5
+
+  - id: kzn_workshopy
+    nazev: Kudy z nudy – kurzy a workshopy v Praze
+    typ: agregator
+    aktivni: true
+    scraper: kudyznudy
+    typ_akce: null
+    typ_vychozi: workshop
+    rubrika: "kurzy a workshopy"
+    urls:
+      - https://www.kudyznudy.cz/kalendar-akci/kurzy-a-workshopy/hlavni-mesto-praha
+
+  - id: smsticket_ws
+    nazev: Smsticket – workshopy v Praze
+    typ: agregator
+    aktivni: true
+    scraper: obecny
+    blok: "a.item"
+    nazev_css: "span.text > strong"
+    datum: "span.date"
+    misto_css: "span.place"
+    jen_praha: true
+    typ_akce: workshop
+    web: https://www.smsticket.cz/akce/workshop
+    urls:
+      - https://www.smsticket.cz/akce/workshop
+
+  - id: improbox
+    nazev: Improbox – impro workshopy a kurzy v Praze
+    typ: agregator
+    aktivni: true
+    scraper: improbox
+    web: https://improbox.cz/
+    muze_byt_prazdny: true
+    urls:
+      - https://improbox.cz/
+
+  - id: goout
+    nazev: GoOut (celá Praha)
+    typ: agregator
+    aktivni: true
+    mesto_id: 101748113
+    dni: 120
+    urls:
+      - https://goout.net/cs/praha/akce/
+
+  - id: slampoetry
+    nazev: Slam poetry (Praha)
+    typ: primarni
+    aktivni: true
+    web: https://www.slampoetry.cz/c/program
+    urls:
+      - https://calendar.google.com/calendar/ical/t8vqr4blffhs1h01j9cdk1gsfc%40group.calendar.google.com/public/basic.ics
+
+  - id: kinokinokino
+    nazev: kinokinokino (artová kina Praha)
+    typ: agregator
+    aktivni: true
+    web: https://kinokinokino.cz/
+    urls:
+      - https://kinokinokino.cz/data/praha/data.json
+
+  - id: colosseum
+    nazev: ColosseumTicket (celá Praha)
+    typ: agregator
+    aktivni: true
+    dni: 120
+    web: https://www.colosseumticket.cz/
+    urls:
+      - https://www.colosseumticket.cz/api/title
+
+  - id: aerofilms
+    nazev: Aerofilms (filmy a přenosy v kinech)
+    typ: agregator
+    aktivni: true
+    web: https://www.aerofilms.cz/program-kin/
+    urls:
+      - https://www.aerofilms.cz/program-kin/
