@@ -1,4 +1,1 @@
 # název url  (stahuje úloha snapshot, výsledek je v artefaktech; "POST adresa?parametry" pošle formulář)
-ponrepo https://www.nfa.cz/cs/kino-ponrepo/program/program
-ponrepo12 https://www.nfa.cz/cs/kino-ponrepo/program/program?month=2026-12
-ponrepo01 https://www.nfa.cz/cs/kino-ponrepo/program/program?month=2027-01

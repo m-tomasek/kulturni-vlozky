@@ -3,7 +3,7 @@ import json
 import unittest
 
 import run
-from scrapers import aerofilms, colosseum, kinokinokino
+from scrapers import aerofilms, colosseum, kinokinokino, ponrepo
 
 D = dt.date(2026, 11, 24)
 
@@ -21,6 +21,21 @@ class Kina(unittest.TestCase):
                          [("Kino Světozor", "20:30", "film"), ("Kino Atlas – Modrý sál", "18:00", "film")])
         self.assertEqual(kinokinokino.jednotne_kino("Kino Mat"), "Kino MAT")
         self.assertEqual(kinokinokino.jednotne_kino("Cinestar Anděl"), "Cinestar Anděl")
+
+    def test_ponrepo(self):
+        h = ('<div class="event-group" id="2026-11-23"><div class="event-item event-item--main-list">'
+             '<div class="event-item__date">18:00</div><h3 class="event-item__title"><a href="/cs/1-stare">Staré</a></h3></div></div>'
+             '<div class="event-group" id="2026-11-25"><div class="event-item event-item--main-list">'
+             '<div class="event-item__date"> 20:30 </div><h3 class="event-item__title"><a href="/cs/2-x?screening=3">Okno do dvora</a></h3>'
+             '<div class="event-item__details"><p>USA 1954 / české / DCP / English Friendly</p></div>'
+             '<div class="event-item__btn-wrap"><a href="https://goout.net/x">Koupit lístek</a></div></div></div>')
+        urls = []
+        a = ponrepo.ziskej(lambda u: urls.append(u) or (h if u.endswith("2026-11") else ""),
+                           {"urls": ["https://www.nfa.cz/cs/kino-ponrepo/program/program"]}, D)
+        self.assertEqual([u[-7:] for u in urls], ["2026-11", "2026-12", "2027-01"])
+        self.assertEqual([(x["datum"], x["cas"], x["nazev"], x["misto"], x["znacky"]) for x in a],
+                         [("2026-11-25", "20:30", "Okno do dvora", "Kino Ponrepo", "english friendly")])
+        self.assertEqual(a[0]["url"], "https://www.nfa.cz/cs/2-x?screening=3")
 
     def test_aerofilms_jen_praha(self):
         h = ('<div class="cinema-program__day-section"><h2>Út 24/11/2026 <sup>(2)</sup></h2>'

@@ -163,6 +163,14 @@ zdroje:
     urls:
       - https://www.dox.cz/program
 
+  - id: ponrepo
+    nazev: Kino Ponrepo (NFA)
+    typ: primarni
+    aktivni: true
+    web: https://www.nfa.cz/cs/kino-ponrepo/program/program
+    urls:
+      - https://www.nfa.cz/cs/kino-ponrepo/program/program
+
   - id: biooko
     nazev: Bio Oko
     typ: primarni
