@@ -1799,5 +1799,19 @@
   "url": "https://improbox.cz/",
   "okno": 120,
   "nefunguje_od": "2026-11-28"
+ },
+ "ponrepo": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 40,
+  "posledni_ok": "2026-11-30T12:56+01:00",
+  "posledni_pokus": "2026-11-30T12:56+01:00",
+  "nazev": "Kino Ponrepo (NFA)",
+  "url": "https://www.nfa.cz/cs/kino-ponrepo/program/program",
+  "okno": 120
  }
 }
