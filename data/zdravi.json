@@ -4,20 +4,20 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 56,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 55,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Pomezí",
   "url": "https://pomezi.com/",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 46,
+   "z": 45,
    "shoda": 2,
-   "navic": 142
+   "navic": 135
   },
   "uplnost": {
-   "akci": 56,
+   "akci": 55,
    "do": "2027-07-21",
    "dnu_na_webu": 36,
    "chybi_dnu": 0,
@@ -30,25 +30,25 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 11,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 13,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Klub Letka",
   "url": "https://www.klubletka.cz/program",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 4,
-   "shoda": 0,
-   "navic": 2
+   "z": 6,
+   "shoda": 2,
+   "navic": 1
   },
   "uplnost": {
-   "akci": 11,
+   "akci": 13,
    "do": "2026-12-19",
-   "dnu_na_webu": 8,
+   "dnu_na_webu": 10,
    "chybi_dnu": 1,
    "chybi_priklad": [
-    "2026-11-29"
+    "2026-11-30"
    ]
   },
   "okno": 120
@@ -58,22 +58,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 8,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 14,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Vosto5",
   "url": "https://vosto5.cz/program/",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 4,
+   "z": 10,
    "shoda": 3,
    "navic": 20
   },
   "uplnost": {
-   "akci": 8,
+   "akci": 14,
    "do": "2027-04-28",
-   "dnu_na_webu": 6,
+   "dnu_na_webu": 12,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -84,22 +84,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 14,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 13,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Divadlo DISK",
   "url": "https://www.divadlodisk.cz/program",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 14,
-   "shoda": 11,
+   "z": 13,
+   "shoda": 10,
    "navic": 0
   },
   "uplnost": {
-   "akci": 14,
+   "akci": 13,
    "do": "2026-12-20",
-   "dnu_na_webu": 13,
+   "dnu_na_webu": 12,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -110,11 +110,11 @@
   "ok": true,
   "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "KIŠ",
   "url": "https://www.tyrkis.cz/program",
   "pocet": 7,
-  "posledni_ok": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
@@ -136,20 +136,20 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 32,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 31,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Divadlo X10",
   "url": "https://www.divadlox10.cz/cs/program",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 31,
+   "z": 30,
    "shoda": 2,
    "navic": 0
   },
   "uplnost": {
-   "akci": 32,
+   "akci": 31,
    "do": "2027-03-30",
    "dnu_na_webu": 30,
    "chybi_dnu": 0,
@@ -162,22 +162,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 48,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 46,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Malostranská beseda",
   "url": "https://www.malostranska-beseda.cz/club/program?year=2026&month=11",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 48,
-   "shoda": 36,
+   "z": 46,
+   "shoda": 35,
    "navic": 17
   },
   "uplnost": {
-   "akci": 48,
+   "akci": 46,
    "do": "2027-01-30",
-   "dnu_na_webu": 46,
+   "dnu_na_webu": 45,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -188,22 +188,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 54,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 53,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Činoherní klub",
   "url": "https://cinoherniklub.cz/divadlo/?s=t",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 47,
+   "z": 46,
    "shoda": 0,
    "navic": 0
   },
   "uplnost": {
-   "akci": 54,
+   "akci": 53,
    "do": "2027-03-21",
-   "dnu_na_webu": 52,
+   "dnu_na_webu": 51,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -214,22 +214,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 147,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 159,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Žižkovské divadlo Járy Cimrmana",
   "url": "https://zdjc.cz/program/",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 81,
-   "shoda": 70,
+   "z": 78,
+   "shoda": 67,
    "navic": 10
   },
   "uplnost": {
-   "akci": 147,
-   "do": "2027-06-28",
-   "dnu_na_webu": 71,
+   "akci": 159,
+   "do": "2027-09-08",
+   "dnu_na_webu": 70,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -240,20 +240,20 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 41,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 39,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Dejvické divadlo",
   "url": "https://www.dejvickedivadlo.cz/program?m=11&r=2026",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 23,
+   "z": 22,
    "shoda": 0,
-   "navic": 37
+   "navic": 36
   },
   "uplnost": {
-   "akci": 41,
+   "akci": 39,
    "do": "2027-01-31",
    "dnu_na_webu": 0,
    "chybi_dnu": 0,
@@ -266,9 +266,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 4,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 3,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Vyšehrad",
   "url": "https://praha-vysehrad.cz/cs/program/",
   "varovani_behu": 0,
@@ -279,9 +279,9 @@
    "navic": 0
   },
   "uplnost": {
-   "akci": 4,
+   "akci": 3,
    "do": "2026-12-20",
-   "dnu_na_webu": 4,
+   "dnu_na_webu": 3,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -292,22 +292,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 123,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 121,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Jazz Dock",
   "url": "https://www.jazzdock.cz/cs/program",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 104,
-   "shoda": 45,
+   "z": 101,
+   "shoda": 43,
    "navic": 0
   },
   "uplnost": {
-   "akci": 123,
-   "do": "2027-04-23",
-   "dnu_na_webu": 15,
+   "akci": 121,
+   "do": "2027-04-24",
+   "dnu_na_webu": 14,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -319,8 +319,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 24,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Studio ALTA",
   "url": "https://studioalta.cz/program?pages=15",
   "varovani_behu": 0,
@@ -344,20 +344,20 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 7,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 6,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Alfred ve dvoře",
   "url": "https://www.alfredvedvore.cz/",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 6,
-   "shoda": 5,
-   "navic": 3
+   "z": 5,
+   "shoda": 4,
+   "navic": 5
   },
   "uplnost": {
-   "akci": 7,
+   "akci": 6,
    "do": "2026-12-18",
    "dnu_na_webu": 0,
    "chybi_dnu": 0,
@@ -370,20 +370,20 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 32,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 31,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Studio Hrdinů",
   "url": "https://studiohrdinu.cz/program/",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 29,
-   "shoda": 28,
+   "z": 28,
+   "shoda": 27,
    "navic": 2
   },
   "uplnost": {
-   "akci": 32,
+   "akci": 31,
    "do": "2027-04-15",
    "dnu_na_webu": 28,
    "chybi_dnu": 0,
@@ -396,9 +396,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 37,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 35,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Stanice Galaxie",
   "url": "https://www.stanicegalaxie.cz/program",
   "varovani_behu": 0,
@@ -410,11 +410,11 @@
   "ok": true,
   "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Improliga",
   "url": "https://improliga.cz/kalendar-predstaveni/",
   "pocet": 20,
-  "posledni_ok": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
   "varovani_behu": 0,
   "hlasit": false,
   "okno": 120
@@ -425,8 +425,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 3,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Biologické čtvrtky",
   "url": "https://bioctvrtky.cz/category/program-na-aktualni-semestr/",
   "varovani_behu": 0,
@@ -458,22 +458,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 38,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 36,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Rock Café",
   "url": "https://rockcafe.cz/cs/program/2026/11",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 38,
-   "shoda": 28,
+   "z": 36,
+   "shoda": 27,
    "navic": 24
   },
   "uplnost": {
-   "akci": 38,
+   "akci": 36,
    "do": "2027-01-27",
-   "dnu_na_webu": 25,
+   "dnu_na_webu": 24,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -484,22 +484,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 8,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 26,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Kasárna Karlín",
   "url": "https://kasarnakarlin.cz/cs/program",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 7,
-   "shoda": 1,
-   "navic": 16
+   "z": 25,
+   "shoda": 4,
+   "navic": 13
   },
   "uplnost": {
-   "akci": 8,
+   "akci": 26,
    "do": "2027-04-12",
-   "dnu_na_webu": 6,
+   "dnu_na_webu": 18,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -511,8 +511,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 32,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "DOX",
   "url": "https://www.dox.cz/program",
   "varovani_behu": 0,
@@ -536,22 +536,22 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 73,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 69,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Bio Oko",
   "url": "https://www.biooko.net/cs/program",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 71,
+   "z": 67,
    "shoda": 0,
    "navic": 2
   },
   "uplnost": {
-   "akci": 73,
+   "akci": 69,
    "do": "2027-04-13",
-   "dnu_na_webu": 30,
+   "dnu_na_webu": 29,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -562,9 +562,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 5,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 4,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Galerie Rudolfinum",
   "url": "https://www.galerierudolfinum.cz/wp-json/tribe/events/v1/events?per_page=50",
   "varovani_behu": 0,
@@ -572,14 +572,16 @@
   "goout": {
    "z": 4,
    "shoda": 3,
-   "navic": 6
+   "navic": 7
   },
   "uplnost": {
-   "akci": 5,
+   "akci": 4,
    "do": "2026-12-17",
    "dnu_na_webu": 5,
-   "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_dnu": 1,
+   "chybi_priklad": [
+    "2026-11-30"
+   ]
   },
   "okno": 120
  },
@@ -588,20 +590,20 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 38,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 37,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Reduta Jazz Club",
   "url": "https://redutajazzclub.cz/program-cs",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 38,
-   "shoda": 38,
-   "navic": 160
+   "z": 37,
+   "shoda": 37,
+   "navic": 159
   },
   "uplnost": {
-   "akci": 38,
+   "akci": 37,
    "do": "2026-12-18",
    "dnu_na_webu": 0,
    "chybi_dnu": 0,
@@ -614,9 +616,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 8764,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 8713,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "GoOut (celá Praha)",
   "url": "https://goout.net/cs/praha/akce/",
   "varovani_behu": 0,
@@ -630,15 +632,15 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 2,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Slam poetry (Praha)",
   "url": "https://www.slampoetry.cz/c/program",
   "hlasit": false,
   "goout": {
    "z": 2,
    "shoda": 1,
-   "navic": 29
+   "navic": 28
   },
   "uplnost": {
    "akci": 2,
@@ -661,15 +663,15 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 70,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 64,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Kino Atlas",
   "url": "https://kinoatlaspraha.cz/",
   "goout": {
-   "z": 70,
-   "shoda": 64,
-   "navic": 26
+   "z": 64,
+   "shoda": 58,
+   "navic": 21
   },
   "okno": 120
  },
@@ -680,21 +682,21 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 5,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 4,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 5,
+   "akci": 4,
    "do": "2027-01-25",
-   "dnu_na_webu": 5,
+   "dnu_na_webu": 4,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
   "nazev": "Divadlo Sklep",
   "url": "https://divadlosklep.cz/",
   "goout": {
-   "z": 5,
-   "shoda": 4,
+   "z": 4,
+   "shoda": 3,
    "navic": 18
   },
   "okno": 120
@@ -707,8 +709,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 12,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 12,
    "do": "2027-01-14",
@@ -721,7 +723,7 @@
   "okno": 120,
   "goout": {
    "z": 12,
-   "shoda": 8,
+   "shoda": 9,
    "navic": 2
   }
  },
@@ -733,8 +735,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 8,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "archiweb.cz (architektonické akce v Praze)",
   "url": "https://www.archiweb.cz/e/list",
   "okno": 120
@@ -744,7 +746,7 @@
   "ok": true,
   "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "hlasit": false,
   "nazev": "Botanická zahrada Praha (Troja)",
   "url": "https://www.botanicka.cz/clanky/akce/prehled-nasich-akci",
@@ -755,7 +757,7 @@
   },
   "varovani_behu": 0,
   "pocet": 1,
-  "posledni_ok": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2026-11-27",
@@ -773,8 +775,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 4,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 4,
    "do": "2026-12-15",
@@ -798,9 +800,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 21,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 22,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Kudy z nudy (příroda a komentované prohlídky v Praze)",
   "url": "https://www.kudyznudy.cz/kalendar-akci/priroda-a-ekologie/hlavni-mesto-praha",
   "okno": 120
@@ -813,12 +815,12 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 44,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 44,
    "do": "2027-06-15",
-   "dnu_na_webu": 56,
+   "dnu_na_webu": 55,
    "chybi_dnu": 9,
    "chybi_priklad": [
     "2027-03-09",
@@ -848,8 +850,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2027-05-21",
@@ -881,8 +883,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 7,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 7,
    "do": "2027-03-06",
@@ -907,8 +909,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2026-11-27",
@@ -933,11 +935,11 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 9,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 9,
-   "do": "2026-12-12",
+   "do": "2026-12-13",
    "dnu_na_webu": 10,
    "chybi_dnu": 1,
    "chybi_priklad": [
@@ -961,12 +963,12 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 11,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 11,
    "do": "2026-12-08",
-   "dnu_na_webu": 8,
+   "dnu_na_webu": 7,
    "chybi_dnu": 1,
    "chybi_priklad": [
     "2026-12-03"
@@ -988,16 +990,15 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 12,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 13,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 12,
-   "do": "2027-02-06",
+   "akci": 13,
+   "do": "2027-03-13",
    "dnu_na_webu": 14,
-   "chybi_dnu": 4,
+   "chybi_dnu": 3,
    "chybi_priklad": [
-    "2026-11-29",
     "2026-12-05",
     "2026-12-13",
     "2026-12-20"
@@ -1020,8 +1021,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 8,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 8,
    "do": "2027-04-28",
@@ -1045,13 +1046,13 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 5,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 3,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 5,
+   "akci": 3,
    "do": "2026-12-21",
-   "dnu_na_webu": 4,
+   "dnu_na_webu": 3,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -1059,9 +1060,9 @@
   "url": "https://www.zastarouprahu.cz/menu-leve/program/kategorie-20/",
   "okno": 120,
   "goout": {
-   "z": 5,
-   "shoda": 2,
-   "navic": 9
+   "z": 3,
+   "shoda": 0,
+   "navic": 15
   }
  },
  "muzeumprahy": {
@@ -1072,8 +1073,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 15,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 15,
    "do": "2027-02-15",
@@ -1101,12 +1102,12 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 75,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 75,
    "do": "2027-06-15",
-   "dnu_na_webu": 48,
+   "dnu_na_webu": 49,
    "chybi_dnu": 2,
    "chybi_priklad": [
     "2026-12-02",
@@ -1117,9 +1118,9 @@
   "url": "https://www.loosovavila.cz/akce",
   "okno": 120,
   "goout": {
-   "z": 49,
+   "z": 50,
    "shoda": 8,
-   "navic": 112
+   "navic": 110
   }
  },
  "cka": {
@@ -1130,8 +1131,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Česká komora architektů (události v Praze)",
   "url": "https://www.cka.cz/svet-architektury/aktualne/udalosti",
   "okno": 120
@@ -1142,10 +1143,10 @@
   "ok": false,
   "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
   "varovani": null,
-  "chyb_v_rade": 8,
+  "chyb_v_rade": 9,
   "pocet": 1,
   "posledni_ok": "2026-11-25T15:21+01:00",
-  "posledni_pokus": "2026-11-29T20:31+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Národní památkový ústav (akce v Praze)",
   "url": "https://www.npu.cz/cs/akce",
   "okno": 120,
@@ -1158,13 +1159,13 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 32,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 38,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 32,
-   "do": "2027-03-03",
-   "dnu_na_webu": 24,
+   "akci": 38,
+   "do": "2027-03-04",
+   "dnu_na_webu": 29,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -1174,7 +1175,7 @@
   "goout": {
    "z": 3,
    "shoda": 2,
-   "navic": 23
+   "navic": 21
   }
  },
  "ghmp": {
@@ -1184,13 +1185,13 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 38,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 37,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 38,
+   "akci": 37,
    "do": "2027-02-21",
-   "dnu_na_webu": 28,
+   "dnu_na_webu": 27,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -1210,9 +1211,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 10,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 12,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Praha 1 – kalendář akcí (jen příroda a architektura)",
   "url": "https://www.praha1.cz/udalosti/",
   "okno": 120
@@ -1225,8 +1226,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2026-12-03",
@@ -1251,8 +1252,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 30,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 30,
    "do": "2027-09-19",
@@ -1266,7 +1267,7 @@
   "goout": {
    "z": 22,
    "shoda": 0,
-   "navic": 105
+   "navic": 103
   }
  },
  "avu": {
@@ -1277,8 +1278,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 3,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 3,
    "do": "2026-12-11",
@@ -1302,16 +1303,16 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 30,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 33,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "AMU (HAMU, DAMU, FAMU)",
   "url": "https://www.amu.cz/cs/udalosti/",
   "okno": 120,
   "goout": {
-   "z": 29,
+   "z": 32,
    "shoda": 3,
-   "navic": 184
+   "navic": 181
   }
  },
  "kinokinokino": {
@@ -1321,9 +1322,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 942,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 865,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "kinokinokino (artová kina Praha)",
   "url": "https://kinokinokino.cz/",
   "okno": 120
@@ -1335,9 +1336,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 1825,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 1811,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "ColosseumTicket (celá Praha)",
   "url": "https://www.colosseumticket.cz/",
   "okno": 120
@@ -1349,9 +1350,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 165,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 146,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Aerofilms (filmy a přenosy v kinech)",
   "url": "https://www.aerofilms.cz/program-kin/",
   "okno": 120
@@ -1364,8 +1365,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 32,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 32,
    "do": "2027-04-24",
@@ -1393,8 +1394,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 9,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 9,
    "do": "2027-04-08",
@@ -1419,8 +1420,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 10,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 10,
    "do": "2027-06-01",
@@ -1445,8 +1446,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 0,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 2,
    "do": "2027-04-06",
@@ -1475,13 +1476,13 @@
  "atelier45": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": true,
-  "chyba": null,
+  "ok": false,
+  "chyba": "web je nedostupný (neodpovídá)",
   "varovani": null,
-  "chyb_v_rade": 0,
+  "chyb_v_rade": 1,
   "pocet": 6,
   "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 6,
    "do": "2027-02-20",
@@ -1493,17 +1494,18 @@
   "url": "https://www.atelier45.cz/kurzy-pro-dospele/",
   "okno": 120,
   "goout": {
-   "z": 6,
+   "z": 0,
    "shoda": 0,
-   "navic": 5
-  }
+   "navic": 0
+  },
+  "nefunguje_od": "2026-11-30"
  },
  "montmartre": {
   "chyb_v_rade": 0,
   "ok": true,
   "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "hlasit": false,
   "nazev": "Atelier Montmartre – víkendové workshopy (Smíchov)",
   "url": "https://www.ateliermontmartre.cz/vytvarne-kurzy/program-workshopu",
@@ -1514,7 +1516,7 @@
   },
   "varovani_behu": 0,
   "pocet": 0,
-  "posledni_ok": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
   "okno": 120
  },
  "mojedilna": {
@@ -1524,21 +1526,24 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 9,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 8,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 9,
-   "do": "2027-02-09",
-   "dnu_na_webu": 9,
-   "chybi_dnu": 0,
-   "chybi_priklad": []
+   "akci": 8,
+   "do": "2027-02-02",
+   "dnu_na_webu": 10,
+   "chybi_dnu": 2,
+   "chybi_priklad": [
+    "2026-12-16",
+    "2026-12-22"
+   ]
   },
   "nazev": "Moje dílna – keramika a výtvarné lekce",
   "url": "https://mojedilna.com/index.php/cs/courses",
   "okno": 120,
   "goout": {
-   "z": 9,
+   "z": 8,
    "shoda": 0,
    "navic": 2
   }
@@ -1548,7 +1553,7 @@
   "ok": true,
   "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "hlasit": false,
   "nazev": "Kurzy herectví (Praha)",
   "url": "https://kurzyherectvi.cz/dynamicke-kurzy-praha/",
@@ -1559,7 +1564,7 @@
   },
   "varovani_behu": 0,
   "pocet": 0,
-  "posledni_ok": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
   "okno": 120
  },
  "mdp_kurzy": {
@@ -1570,8 +1575,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 2,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 2,
    "do": "2027-02-13",
@@ -1587,7 +1592,7 @@
   "goout": {
    "z": 2,
    "shoda": 0,
-   "navic": 43
+   "navic": 42
   }
  },
  "akademiefoceni": {
@@ -1598,8 +1603,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2026-12-07",
@@ -1628,8 +1633,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 6,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 6,
    "do": "2027-04-03",
@@ -1651,7 +1656,7 @@
   "ok": true,
   "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "hlasit": false,
   "nazev": "FA ČVUT – kurzy pro veřejnost (figurální kresba…)",
   "url": "https://www.fa.cvut.cz/cs/uchazeci/celozivotni-vzdelavani",
@@ -1662,7 +1667,7 @@
   },
   "varovani_behu": 0,
   "pocet": 0,
-  "posledni_ok": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 0,
    "do": "-",
@@ -1682,25 +1687,27 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 70,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 67,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 70,
-   "do": "2026-12-10",
-   "dnu_na_webu": 15,
-   "chybi_dnu": 3,
+   "akci": 67,
+   "do": "2026-12-11",
+   "dnu_na_webu": 16,
+   "chybi_dnu": 5,
    "chybi_priklad": [
+    "2026-12-01",
     "2026-12-13",
     "2026-12-23",
-    "2027-01-14"
+    "2027-01-14",
+    "2027-02-01"
    ]
   },
   "nazev": "Národní divadlo (program a doprovodné programy ND+)",
   "url": "https://www.narodni-divadlo.cz/cs/program",
   "okno": 120,
   "goout": {
-   "z": 47,
+   "z": 49,
    "shoda": 0,
    "navic": 15
   }
@@ -1713,8 +1720,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 3,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
    "akci": 3,
    "do": "2026-12-17",
@@ -1738,11 +1745,11 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 91,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 90,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "uplnost": {
-   "akci": 91,
+   "akci": 90,
    "do": "2026-12-10",
    "dnu_na_webu": 10,
    "chybi_dnu": 0,
@@ -1752,9 +1759,9 @@
   "url": "https://www.mlp.cz/cz/akce/",
   "okno": 120,
   "goout": {
-   "z": 91,
+   "z": 90,
    "shoda": 0,
-   "navic": 27
+   "navic": 26
   }
  },
  "kzn_workshopy": {
@@ -1764,9 +1771,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 11,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 12,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Kudy z nudy – kurzy a workshopy v Praze",
   "url": "https://www.kudyznudy.cz/kalendar-akci/kurzy-a-workshopy/hlavni-mesto-praha",
   "okno": 120
@@ -1778,9 +1785,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 28,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-29T14:23+01:00",
+  "pocet": 27,
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Smsticket – workshopy v Praze",
   "url": "https://www.smsticket.cz/akce/workshop",
   "okno": 120
@@ -1791,10 +1798,10 @@
   "ok": false,
   "chyba": "zdroj ukazuje jen proběhlé akce",
   "varovani": null,
-  "chyb_v_rade": 4,
+  "chyb_v_rade": 5,
   "pocet": 1,
   "posledni_ok": "2026-11-27T14:52+01:00",
-  "posledni_pokus": "2026-11-29T20:31+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Improbox – impro workshopy a kurzy v Praze",
   "url": "https://improbox.cz/",
   "okno": 120,
@@ -1808,10 +1815,15 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 40,
-  "posledni_ok": "2026-11-30T12:56+01:00",
-  "posledni_pokus": "2026-11-30T12:56+01:00",
+  "posledni_ok": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-11-30T16:26+01:00",
   "nazev": "Kino Ponrepo (NFA)",
   "url": "https://www.nfa.cz/cs/kino-ponrepo/program/program",
-  "okno": 120
+  "okno": 120,
+  "goout": {
+   "z": 40,
+   "shoda": 40,
+   "navic": 0
+  }
  }
 }
