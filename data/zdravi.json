@@ -1139,18 +1139,17 @@
  },
  "npu": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 9,
-  "pocet": 1,
-  "posledni_ok": "2026-11-25T15:21+01:00",
-  "posledni_pokus": "2026-11-30T16:26+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 2,
+  "posledni_ok": "2026-12-01T01:19+01:00",
+  "posledni_pokus": "2026-12-01T01:19+01:00",
   "nazev": "Národní památkový ústav (akce v Praze)",
   "url": "https://www.npu.cz/cs/akce",
-  "okno": 120,
-  "nefunguje_od": "2026-11-26"
+  "okno": 120
  },
  "upm": {
   "varovani_behu": 0,
@@ -1476,15 +1475,15 @@
  "atelier45": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
-  "pocet": 6,
-  "posledni_ok": "2026-11-29T14:23+01:00",
-  "posledni_pokus": "2026-11-30T16:26+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 5,
+  "posledni_ok": "2026-12-01T01:19+01:00",
+  "posledni_pokus": "2026-12-01T01:19+01:00",
   "uplnost": {
-   "akci": 6,
+   "akci": 5,
    "do": "2027-02-20",
    "dnu_na_webu": 0,
    "chybi_dnu": 0,
@@ -1497,8 +1496,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-11-30"
+  }
  },
  "montmartre": {
   "chyb_v_rade": 0,
@@ -1798,10 +1796,10 @@
   "ok": false,
   "chyba": "zdroj ukazuje jen proběhlé akce",
   "varovani": null,
-  "chyb_v_rade": 5,
+  "chyb_v_rade": 6,
   "pocet": 1,
   "posledni_ok": "2026-11-27T14:52+01:00",
-  "posledni_pokus": "2026-11-30T16:26+01:00",
+  "posledni_pokus": "2026-12-01T01:19+01:00",
   "nazev": "Improbox – impro workshopy a kurzy v Praze",
   "url": "https://improbox.cz/",
   "okno": 120,
