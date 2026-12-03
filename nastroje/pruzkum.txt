@@ -1,1 +1,3 @@
 # název url  (stahuje úloha snapshot, výsledek je v artefaktech; "POST adresa?parametry" pošle formulář)
+wortner https://vaclavwortner.com/predstaveni-dilny/rubrika/dilny/
+wortner_ics https://vaclavwortner.com/predstaveni-dilny/rubrika/dilny/?ical=1
