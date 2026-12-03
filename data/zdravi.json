@@ -1818,5 +1818,26 @@
    "shoda": 34,
    "navic": 0
   }
+ },
+ "wortner": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 4,
+  "posledni_ok": "2026-12-03T19:45+01:00",
+  "posledni_pokus": "2026-12-03T19:45+01:00",
+  "uplnost": {
+   "akci": 4,
+   "do": "2027-10-22",
+   "dnu_na_webu": 0,
+   "chybi_dnu": 0,
+   "chybi_priklad": []
+  },
+  "nazev": "Václav Wortner – dílny (Impro a la Meisner)",
+  "url": "https://vaclavwortner.com/predstaveni-dilny/rubrika/dilny/",
+  "okno": 120
  }
 }
