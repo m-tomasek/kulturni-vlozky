@@ -52,6 +52,8 @@ def ziskej(stahni, zdroj, dnes):
             if not kand:
                 continue
             datum = min(kand, key=lambda d: abs((d - dnes).days))
+            if datum < dnes:  # web někdy nechává v nadcházejících i akce z minulých dní
+                continue
             a = k.find("a", href=True)
             h3 = k.find("h3")
             if not a:

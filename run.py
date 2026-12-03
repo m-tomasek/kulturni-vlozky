@@ -673,7 +673,7 @@ def main(jen_chybne=False, jen=None):
             varovani = f"nenačetla se část programu ({len(mekke.chyby)} z {len(mekke.chyby) + mekke.uspechy} stránek)"
             for u, e in mekke.chyby:
                 print(f"{zid}: {u} – {e!r}", file=sys.stderr)
-        if chyba is None and not budouci and surove:
+        if chyba is None and not budouci and surove and not z.get("muze_byt_prazdny"):
             chyba = "zdroj ukazuje jen proběhlé akce"
         if chyba is None and not surove and not z.get("muze_byt_prazdny"):  # sezónní kurzy bývají i bez termínu
             chyba = "zdroj nevrátil žádné akce (změnil se web?)"
