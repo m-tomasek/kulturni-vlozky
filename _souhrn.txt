@@ -1,0 +1,4 @@
+wortner | 70132 B | Nadcházející Akce – Václav Wortner | ld-event:0 tribe | 4× span.tribe-event-date-start < div.tribe-event-schedule-details; 4× span.tribe-event-date-end < div.tribe-event-schedule-details
+    odkazy: https://vaclavwortner.com/predstaveni-dilny/rubrika/dilny/seznam/?tribe_event_display=past&tribe_paged=1 https://vaclavwortner.com/akce/vikendovy-workshop-impro-a-la-meisner-leden-2027/ https://vaclavwortner.com/akce/vikendovy-workshop-impro-a-la-meisner-duben-2027/ https://vaclavwortner.com/akce/vikendovy-workshop-impro-a-la-meisner-leto-2027/ https://vaclavwortner.com/akce/vikendovy-workshop-impro-a-la-meisner-rijen-2027/
+wortner_ics | 7168 B |  | ld-event:0  | 
+    odkazy: 
