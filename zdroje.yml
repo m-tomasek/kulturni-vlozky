@@ -760,6 +760,18 @@ zdroje:
     urls:
       - https://www.smsticket.cz/akce/workshop
 
+  - id: wortner
+    nazev: Václav Wortner – dílny (Impro a la Meisner)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    format: ics
+    typ_akce: workshop
+    muze_byt_prazdny: true
+    web: https://vaclavwortner.com/predstaveni-dilny/rubrika/dilny/
+    urls:
+      - https://vaclavwortner.com/predstaveni-dilny/rubrika/dilny/?ical=1
+
   - id: improbox
     nazev: Improbox – impro workshopy a kurzy v Praze
     typ: agregator
