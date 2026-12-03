@@ -1,1 +1,0 @@
-- **Improbox – impro workshopy a kurzy v Praze**: zdroj ukazuje jen proběhlé akce (nefunguje od 28. 11.) – https://improbox.cz/

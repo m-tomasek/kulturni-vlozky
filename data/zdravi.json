@@ -1788,18 +1788,17 @@
  },
  "improbox": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "zdroj ukazuje jen proběhlé akce",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 10,
-  "pocet": 1,
-  "posledni_ok": "2026-11-27T14:52+01:00",
-  "posledni_pokus": "2026-12-03T14:48+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 0,
+  "posledni_ok": "2026-12-03T17:26+01:00",
+  "posledni_pokus": "2026-12-03T17:26+01:00",
   "nazev": "Improbox – impro workshopy a kurzy v Praze",
   "url": "https://improbox.cz/",
-  "okno": 120,
-  "nefunguje_od": "2026-11-28"
+  "okno": 120
  },
  "ponrepo": {
   "varovani_behu": 0,
