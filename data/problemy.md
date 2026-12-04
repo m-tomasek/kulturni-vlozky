@@ -1,0 +1,1 @@
+- **Fyzikální čtvrtky (FEL ČVUT)**: zdroj ukazuje jen proběhlé akce (nefunguje od 4. 12.) – https://www.aldebaran.cz/fyz_ctvrtky/
