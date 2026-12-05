@@ -1225,10 +1225,10 @@
   "ok": false,
   "chyba": "zdroj ukazuje jen proběhlé akce",
   "varovani": null,
-  "chyb_v_rade": 3,
+  "chyb_v_rade": 4,
   "pocet": 1,
   "posledni_ok": "2026-12-03T04:49+01:00",
-  "posledni_pokus": "2026-12-05T14:20+01:00",
+  "posledni_pokus": "2026-12-05T20:28+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2026-12-03",
