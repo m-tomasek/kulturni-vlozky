@@ -1,1 +1,2 @@
+- **Botanická zahrada PřF UK (Na Slupi)**: web vrací chybu 404 (stránka zmizela nebo se přesunula) (nefunguje od 9. 12.) – https://www.bz-uk.cz/cs/kalendar
 - **Fyzikální čtvrtky (FEL ČVUT)**: zdroj ukazuje jen proběhlé akce (nefunguje od 4. 12.) – https://www.aldebaran.cz/fyz_ctvrtky/
