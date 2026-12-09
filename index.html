@@ -136,6 +136,9 @@ details.dlouhe[open]>summary .dayhead::after{content:"▾"}
 .ev .acts a,.ev .acts button{color:var(--muted);text-decoration:none}
 .ev .acts a:hover,.ev .acts button:hover{color:var(--ink);text-decoration:underline}
 .ev .acts .add{color:var(--accent);font-weight:600}
+.ev.past{opacity:.42}.ev.past:hover{opacity:.8}
+.probtgl{white-space:nowrap;font:inherit;font-size:var(--s-1);color:var(--accent);background:none;border:0;padding:0;margin-left:auto;cursor:pointer}
+.probtgl:hover{text-decoration:underline}
 .ev.cancel h3,.ev.cancel .time{text-decoration:line-through;color:var(--muted)}
 @media (max-width:640px){
   .ev{grid-template-columns:48px 1fr;padding:12px 12px}
@@ -196,6 +199,7 @@ body.kal .bar{padding-top:12px}
 .klegenda .kx{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:8px}
 .kagenda .dayhead{margin-top:0}
 .kagenda .dnav{display:inline-flex;gap:4px;margin-left:auto}
+.kagenda .probtgl+.dnav{margin-left:10px}
 .kagenda .dnav button{width:30px;height:30px;border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
 .kg{display:flex;align-items:baseline;gap:8px;margin:18px 0 6px;font-family:var(--mono);font-size:var(--s-1);font-weight:500;
   letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -290,7 +294,7 @@ const PASMO=21; // kolik dní ukazovat v pásu
 const STROP=400; // kolik akcí vykreslit najednou (zbytek po kliknutí)
 
 const TEMATA={priroda:"Příroda",architektura:"Architektura"};
-const S={sel:"vse", typy:new Set(), temata:new Set(), misto:"", q:"", hideSold:false, kdy:"", bezGoout:false, vseRadky:false,
+const S={skryt:(()=>{try{return localStorage.getItem("skrytProbehle")==="1";}catch(e){return false;}})(), sel:"vse", typy:new Set(), temata:new Set(), misto:"", q:"", hideSold:false, kdy:"", bezGoout:false, vseRadky:false,
   pohled:"seznam", mesic:"", kalDen:""};
 const MESICE=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
 const MESL=["lednu","únoru","březnu","dubnu","květnu","červnu","červenci","srpnu","září","říjnu","listopadu","prosinci"];
@@ -312,6 +316,18 @@ const plus=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);retu
 const dow=d=>new Date(d+"T12:00:00").getDay();
 const kratce=d=>`${+d.slice(8)}. ${+d.slice(5,7)}.`;
 const konec=a=>a.konec_datum||a.datum;
+// Proběhlé dnešní akce: konec = konec_cas, u opakovaných poslední začátek, jinak začátek + 2 h; bez času se neurčí
+const _fmtCas=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Prague",hour:"2-digit",minute:"2-digit",hour12:false});
+const ted=()=>_fmtCas.format(new Date());
+const minut=c=>{const [h,m]=c.split(":").map(Number);return h*60+m;};
+function konecDnes(a){   // "HH:MM", kdy dnešní akce skončí, nebo null (nekončí dnes / neznámo)
+  const t=dnes(); if(konec(a)!==t||!a.cas) return null;
+  if(a.datum!==t) return a.konec_cas||null;
+  let k=a.konec_cas?minut(a.konec_cas):a.opakovani&&a.posledni_cas?minut(a.posledni_cas):minut(a.cas)+120;
+  if(k<minut(a.cas)||k>=1440) return null;   // přes půlnoc
+  return `${String(Math.floor(k/60)).padStart(2,"0")}:${String(k%60).padStart(2,"0")}`;
+}
+const probehla=a=>{const k=konecDnes(a);return !!k&&ted()>=k;};
 const probiha=(a,d)=>a.datum<=d && konec(a)>=d;
 let _novaOd=["",""], _predOd=["","",""];
 // Předprodej: akce aspoň 3 týdny dopředu, které se objevily v posledních 14 dnech (právě oznámené,
@@ -435,7 +451,8 @@ function radek(a){
   const vice=a.konec_datum&&a.konec_datum!==a.datum;
   const cas=a.cas||(vice?"celý den":"—");
   const pod=vice?`<small>do ${kratce(a.konec_datum)}</small>`:a.opakovani?`<small>až ${a.posledni_cas}</small>`:a.konec_cas?`<small>–${a.konec_cas}</small>`:"";
-  return `<article class="ev ${a.stav==="zruseno"?"cancel":""}">
+  const kd=konecDnes(a);
+  return `<article class="ev ${a.stav==="zruseno"?"cancel":""} ${kd&&ted()>=kd?"past":""}"${kd?` data-k="${kd}"`:""}>
     <div class="time">${esc(cas)}${pod}</div>
     <div><h3><a href="${odkaz(a.url||a.vstupenky)}" target="_blank" rel="noopener">${esc(a.nazev)}</a></h3>
       <div class="info">${info.join("")}</div></div>
@@ -459,14 +476,21 @@ function kreslitSeznam(){
   const skup={}; v.forEach(a=>(skup[den(a)]??=[]).push(a));
   el.innerHTML=Object.entries(skup).map(([d,xs])=>{
     const rel=d===t?"dnes":d===plus(t,1)?"zítra":"";
+    const prob=d===t?xs.filter(probehla).length:0; if(prob&&S.skryt) xs=xs.filter(a=>!probehla(a));
     return `<div class="dayhead"><h2>${DNY[dow(d)]} <span class="dt">${kratce(d)}</span></h2>
-      <span class="n">${[rel,`${xs.length} ${xs.length===1?"akce":xs.length<5?"akce":"akcí"}`].filter(Boolean).join(" · ")}</span></div>
+      <span class="n">${[rel,`${xs.length} ${xs.length===1?"akce":xs.length<5?"akce":"akcí"}`].filter(Boolean).join(" · ")}</span>${tlacitkoProb(prob)}</div>
       <div class="list">${xs.map(radek).join("")}</div>`;
   }).join("")+(celkem>v.length?`<p class="nic"><button class="mapbtn" id="vic">Zobrazit zbylých ${celkem-v.length} akcí</button></p>`:"")
     +(dlouhe.length?`<details class="dlouhe"><summary><span class="dayhead"><h2>Probíhá i dál</h2><span class="n">${dlouhe.length} výstav a dlouhodobých akcí</span></span></summary>
       <div class="list">${dlouhe.sort((a,b)=>konec(a).localeCompare(konec(b))).map(radek).join("")}</div></details>`:"");
   const vic=document.getElementById("vic"); if(vic) vic.onclick=()=>{S.vseRadky=true;kreslitSeznam();};
 }
+const tlacitkoProb=n=>n?`<button class="probtgl" data-prob>${S.skryt?`+ ${n} ${n===1?"proběhlá":n<5?"proběhlé":"proběhlých"}`:"skrýt proběhlé"}</button>`:"";
+document.addEventListener("click",e=>{ if(!e.target.closest("[data-prob]")) return;
+  S.skryt=!S.skryt; try{localStorage.setItem("skrytProbehle",S.skryt?"1":"0");}catch(x){}
+  if(S.pohled==="kal") kreslitKal(); else kreslitSeznam(); });
+// každou minutu zešednou akce, které mezitím skončily (bez překreslení stránky)
+setInterval(()=>{ const c=ted(); document.querySelectorAll(".ev[data-k]:not(.past)").forEach(x=>{ if(c>=x.dataset.k) x.classList.add("past"); }); },60000);
 function vse(){ S.vseRadky=false; kreslitDny(); if(S.pohled==="kal") kreslitKal(); else kreslitSeznam(); kreslitMapu();
   const n=S.typy.size+S.temata.size+(S.misto?1:0)+(S.q?1:0)+(S.hideSold?1:0)+(S.kdy?1:0)+(S.bezGoout?1:0); document.getElementById("nf").textContent=n?`(${n})`:""; }
 
@@ -599,13 +623,14 @@ function kreslitKal(){
 
 function agendaDne(d, z){
   const t=dnes(), v=z.filter(a=>probiha(a,d));
-  const jedn=v.filter(a=>!vicedenni(a)).sort((a,b)=>(a.cas||"99").localeCompare(b.cas||"99"));
+  let jedn=v.filter(a=>!vicedenni(a)).sort((a,b)=>(a.cas||"99").localeCompare(b.cas||"99"));
+  const prob=d===t?jedn.filter(probehla).length:0; if(prob&&S.skryt) jedn=jedn.filter(a=>!probehla(a));
   const dlouhe=v.filter(vicedenni).sort((a,b)=>konec(a).localeCompare(konec(b)));
   document.getElementById("stav").textContent=`${DNY[dow(d)]} ${kratce(d)}: ${akci(jedn.length)}${dlouhe.length?` a ${dlouhe.length} probíhajících`:""}.`;
   const rel=d===t?"dnes":d===plus(t,1)?"zítra":"";
   let h=`<div class="dayhead"><h2>${DNY[dow(d)]} <span class="dt">${kratce(d)}</span></h2>
     <span class="n">${[rel,akci(jedn.length)].filter(Boolean).join(" · ")}</span>
-    <span class="dnav"><button data-k="-1" aria-label="Předchozí den" ${d<=t?"disabled":""}>‹</button><button data-k="1" aria-label="Další den" ${d>=poslDen()?"disabled":""}>›</button></span></div>`;
+    ${tlacitkoProb(prob)}<span class="dnav"><button data-k="-1" aria-label="Předchozí den" ${d<=t?"disabled":""}>‹</button><button data-k="1" aria-label="Další den" ${d>=poslDen()?"disabled":""}>›</button></span></div>`;
   if(!jedn.length&&!dlouhe.length) return h+`<p class="nic">Tento den nic – zkus jiný den nebo uvolni filtry.</p>`;
   for(const [nazev,f] of CASTI){
     const xs=jedn.filter(f); if(!xs.length) continue;
