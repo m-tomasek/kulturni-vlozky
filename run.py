@@ -24,6 +24,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from nastroje.snapshot import rozbal
+import geo
 from scrapers import nacti
 from scrapers.spolecne import bez_diakritiky, norm
 
@@ -609,6 +610,8 @@ def main(jen_chybne=False, jen=None):
     zdravi = {k: v for k, v in zdravi.items() if k in aktivni}
     minule_data["akce"] = [a for a in minule_data.get("akce", []) if a.get("zdroj") in aktivni]
     mista_cache = nacti_json(DATA / "mista.json", {})
+    polohy_cache = nacti_json(DATA / "polohy.json", {})  # souřadnice míst z textu (geo.py)
+    geo_pocitadlo = [0]
     stahni = vytvor_stahovac()
 
     podle_zdroje, typy_zdroju, ok_zdroje, problemy = {}, {}, set(), []
@@ -756,6 +759,8 @@ def main(jen_chybne=False, jen=None):
             a.pop("mimo_prahu", None)
             a["id"] = ident(a)
             vybrane.append(a)
+        if z.get("geokoduj"):
+            geo.doplnit(vybrane, z, polohy_cache, UA, geo_pocitadlo)
         podle_zdroje[zid] = sbal_opakovani(vybrane)
 
     print("Úplnost zdrojů (kolik akcí čteme a jestli web nezmiňuje dny, ze kterých nemáme nic):")
@@ -800,6 +805,7 @@ def main(jen_chybne=False, jen=None):
     uloz_akce(DATA / "akce.json", meta, akce)
     uloz_json(DATA / "zdravi.json", zdravi)
     uloz_json(DATA / "mista.json", mista_cache)
+    uloz_json(DATA / "polohy.json", polohy_cache)
     (DATA / "problemy.md").write_text("\n".join(problemy) + ("\n" if problemy else ""), encoding="utf-8")
 
     print(json.dumps(meta["statistika"], ensure_ascii=False, indent=1))

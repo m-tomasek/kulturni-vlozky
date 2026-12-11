@@ -823,3 +823,134 @@ zdroje:
     web: https://www.aerofilms.cz/program-kin/
     urls:
       - https://www.aerofilms.cz/program-kin/
+
+  # --- okraj Prahy: městské části a kulturní domy mimo střed (obecný scraper; místo se hledá
+  # v OpenStreetMap, geokoduj: true – viz geo.py, výsledky v data/polohy.json)
+  - id: praha22
+    nazev: Praha 22 – Uhříněves (kalendář městské části)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Uhříněves
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv|jubilant"
+    blok: "a.event-link"
+    nazev_css: ".event-name"
+    datum: ".action_date"
+    misto_css: ".venues"
+    web: https://www.praha22.cz/volny-cas/prehled-akci-1/
+    urls:
+      - https://www.praha22.cz/volny-cas/prehled-akci-1/
+
+  - id: bechovice
+    nazev: Praha-Běchovice (pozvánky na akce)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Běchovice
+    muze_byt_prazdny: true
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv"
+    blok: "a.event-link"
+    nazev_css: ".event-name"
+    datum: ".action_date"
+    misto_css: ".venues"
+    web: https://www.praha-bechovice.cz/zivot-v-mestske-casti/pozvanka-na-akce/
+    urls:
+      - https://www.praha-bechovice.cz/zivot-v-mestske-casti/pozvanka-na-akce/
+
+  - id: libus
+    nazev: Praha-Libuš a Písnice (kalendář akcí, i Kulturní centrum 12 v Modřanech)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Praha
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv"
+    blok: "div.rad-aktual"
+    nazev_css: ".nazev-clanku a"
+    datum: ".kdy"
+    misto_css: ".street-address"
+    web: https://www.praha-libus.cz/kalendar-akci
+    urls:
+      - https://www.praha-libus.cz/kalendar-akci
+
+  - id: vinor
+    nazev: Praha-Vinoř (akce)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Vinoř
+    muze_byt_prazdny: true
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv"
+    blok: "div.event-item"
+    nazev_css: "h3 a"
+    datum: "strong"
+    misto: Praha-Vinoř
+    web: https://www.praha-vinor.cz/akce/
+    urls:
+      - https://www.praha-vinor.cz/akce/
+
+  - id: praha8
+    nazev: Praha 8 (akce městské části, Libeňský zámek, KD Krakov)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Praha 8
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv"
+    blok: "li.mc"
+    nazev_css: "h4 a"
+    datum: ".date"
+    cas_z_textu: true
+    misto_regex: "(?:hodin\\s+(?:v|ve)\\s+|hod\\.(?:\\s*\\([^)]*\\))?,\\s*)([^.]+?)(?:\\.\\s|\\.$|$)"
+    web: https://www.praha8.cz/kalendar
+    urls:
+      - https://www.praha8.cz/kalendar
+
+  - id: praha14
+    nazev: Praha 14 (KD Kyje, Galerie 14, Černý Most)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Praha 14
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv"
+    blok: "article.p14-archive-akce__article"
+    nazev_css: "h2, h3, a[title]"
+    datum: ".p14-archive-akce__article__date"
+    misto_css: ".p14-archive-akce__article__location"
+    web: https://www.praha14.cz/zivot-na-praze-14/akce/
+    urls:
+      - https://www.praha14.cz/zivot-na-praze-14/akce/
+
+  - id: praha19
+    nazev: Praha 19 – Kbely (akce městské části)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Praha
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv|kluziště"
+    blok: "article.event"
+    nazev_css: ".p19-article__title"
+    datum: ".p19-article__date, time"
+    misto: Kbely
+    web: https://www.praha19.cz/akce/
+    urls:
+      - https://www.praha19.cz/akce/
+
+  - id: chvalsky
+    nazev: Chvalský zámek (Horní Počernice)
+    typ: primarni
+    aktivni: true
+    scraper: obecny
+    geokoduj: true
+    geo_kontext: Horní Počernice
+    blok: "div.e-loop-item"
+    nazev_css: "h1 a"
+    misto: Chvalský zámek
+    web: https://chvalskyzamek.cz/udalosti/
+    urls:
+      - https://chvalskyzamek.cz/udalosti/

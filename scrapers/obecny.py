@@ -10,6 +10,8 @@ Použití v zdroje.yml (u zdroje uvést `scraper: obecny`):
   odkaz: "a"            # CSS odkazu (výchozí: první odkaz v bloku)
   misto: "Toulcův dvůr" # pevné místo, nebo
   misto_css: ".place"   # místo z bloku (misto_predpona: "Městská knihovna – " se dá před něj)
+  cas_z_textu: true     # čas hledat i v celém bloku, ne jen v prvku `datum`
+  misto_regex: "v (KD [^.]+)"  # místo vytažené z textu bloku (první skupina), když na webu nemá vlastní prvek
   jen_praha: true       # brát jen akce v Praze (u celostátních webů); s misto_css se hledá jen v místě
   vynechat_css: "s"     # bloky obsahující tento prvek se přeskočí (např. přeškrtnuté = zrušené)
   nazev_bez_data: true  # z názvu se odstraní úvodní datum a čas („St 18. 11. 2026, 16.30 h Název“)
@@ -104,7 +106,7 @@ def najdi_cas(text):
     if not c:  # „18 h“, „13–18 h“
         m = re.search(r"\b(\d{1,2})\s*(?:[–-]\s*\d{1,2}\s*)?h\b", t)
         c = f"{int(m.group(1)):02d}:00" if m and int(m.group(1)) < 24 else None
-    return c
+    return None if c == "00:00" else c  # „0:00“ je jen prázdný čas v datu výstavy
 
 
 def _z_atributu(blok):
@@ -238,9 +240,12 @@ def ziskej(stahni, zdroj, dnes):
                 misto = zdroj.get("misto")
                 if zdroj.get("misto_css"):
                     m_el = blok.select_one(zdroj["misto_css"])
-                    misto = re.sub(r"^\s*místo:\s*", "", cisty(m_el.get_text(" ")), flags=re.I) if m_el else misto
+                    misto = re.sub(r"^\s*(?:místo|kde):\s*", "", cisty(m_el.get_text(" ")), flags=re.I) if m_el else misto
                     if m_el and zdroj.get("misto_predpona"):
                         misto = zdroj["misto_predpona"] + misto
+                if zdroj.get("misto_regex") and not misto:
+                    m_rx = re.search(zdroj["misto_regex"], text)
+                    misto = cisty(m_rx.group(1)) if m_rx else misto
                 if zdroj.get("jen_praha") and not je_v_praze(misto if zdroj.get("misto_css") else text):
                     continue
                 nazev = cisty(n_el.get_text(" "))
@@ -251,7 +256,7 @@ def ziskej(stahni, zdroj, dnes):
                 z_el = blok.select_one(zdroj["znacky_css"]) if zdroj.get("znacky_css") else None
                 surove.append(dict(nazev=nazev, datum=od, konec_datum=do, misto=misto,
                                    znacky=cisty(z_el.get_text(" ")) if z_el else None,
-                                   cas=c or najdi_cas(d_text) or (najdi_cas(text) if not zdroj.get("datum") else None),
+                                   cas=c or najdi_cas(d_text) or (najdi_cas(text) if not zdroj.get("datum") or zdroj.get("cas_z_textu") else None),
                                    url=urljoin(url, o_el["href"]) if o_el and o_el.get("href") else url))
         for a in surove:
             nazev = cisty(a["nazev"])
