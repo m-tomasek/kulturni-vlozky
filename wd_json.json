@@ -1,0 +1,1640 @@
+{
+  "head" : {
+    "vars" : [ "s", "sLabel", "coord", "line", "lineLabel" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1759754"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.45167 50.12306)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Kobylisy"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1820709"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.322222222 50.045555555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Luka"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1847711"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.45139 50.0925)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Křižíkova"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1867691"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.491111111 50.072777777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Strašnická"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2132771"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4090692 50.0612769)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Smíchovské nádraží"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2137688"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.423338888 50.083783611)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Můstek"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2137688"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.423338888 50.083783611)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Můstek"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2063169"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.343 50.05)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Hůrka"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2084685"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.43444 50.05611)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Pražského povstání"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2088679"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.430471388 50.088909722)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Náměstí Republiky"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2163001"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.450295 50.077830277)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Jiřího z Poděbrad"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2205581"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.51389 50.12528)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Letňany"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1962305"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.290555555 50.053611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Zličín"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1972106"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.43769 50.0753325)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Náměstí Míru"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1982876"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4039472 50.0702892)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Anděl"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1877386"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.439 50.091)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Florenc"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1877386"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.439 50.091)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Florenc"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1880944"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.43111 50.07528)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "I. P. Pavlova"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2013931"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.430555555 50.063055555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Vyšehrad"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2038287"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.49083 50.03083)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Chodov"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q586457"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.46028 50.04194)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Kačerov"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2552037"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.47778 50.03722)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Roztyly"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2552833"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.42 50.08)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Národní třída"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2575954"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.50194 50.11139)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Vysočanská"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q938057"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.351944444 50.050833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Nové Butovice"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q642695"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.53806 50.10611)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Hloubětín"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q643234"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.306944444 50.046944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Stodůlky"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3390976"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.345146944 50.086458888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Petřiny"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3491244"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.5775 50.10917)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Černý Most"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3494217"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.362712777 50.09846)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Bořislavka"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2235385"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.51306 50.11028)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Kolbenova"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2614771"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4375 50.09861)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Vltavská"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2309787"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.461236111 50.077630555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Flora"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2314277"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.38861 50.05778)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Radlická"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2321857"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.49889 50.11861)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Prosek"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2326246"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.46306 50.09667)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Invalidovna"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2338829"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.515627777 50.075711111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Depo Hostivař"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2340872"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.49167 50.10611)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Českomoravská"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2618245"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.43944 50.05083)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Pankrác"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2383883"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.43412 50.0835)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Hlavní nádraží"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q771525"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.37111 50.05444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Jinonice"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2639826"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.417633333 50.088185)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Staroměstská"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2643308"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.409491666 50.091236111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Malostranská"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2655155"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4308075 50.0798647)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Muzeum"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2655155"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4308075 50.0798647)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Muzeum"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2655164"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.526666666 50.030555555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Háje"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2657248"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.48944 50.12611)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Střížkov"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2657773"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.448888888 50.044444444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Budějovická"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2659765"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.5075 50.068055555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Skalka"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2659859"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4740903 50.0784082)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Želivského"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2661727"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.418 50.076)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Karlovo náměstí"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1457113"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.560555555 50.106666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Rajská zahrada"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1556730"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.46944 50.12667)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Ládví"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2446909"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.508333333 50.027777777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Opatov"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2475128"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.392013888 50.100594444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Dejvická"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5063913"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.341 50.0753)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Nemocnice Motol"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2892529"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.33 50.045)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Lužiny"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2980816"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.474444444 50.103611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Palmovka"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka B"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2992657"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.404569444 50.097213888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Hradčanská"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11878329"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1292805"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.347399166 50.095854444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Nádraží Veleslavín"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka A"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8043200"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168571"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.440105 50.108881)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Nádraží Holešovice"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka C"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64846176"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2034685"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4799 49.9939)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Depo Písnice"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "D"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64846195"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477176"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.4452981 50.0348125)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Nádraží Krč"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka D"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64846341"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477176"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.438316 50.042995)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Ryšánka"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka D"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64850945"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477176"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.440661111 50.065038888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Nusle"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka D"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64851159"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477176"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.456931 50.009748)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Libuš"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka D"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64851187"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477176"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.46769 50.000467)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Písnice"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka D"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64851191"
+      },
+      "line" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477176"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.451857 50.019047)"
+      },
+      "sLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "Nové Dvory"
+      },
+      "lineLabel" : {
+        "xml:lang" : "cs",
+        "type" : "literal",
+        "value" : "linka D"
+      }
+    } ]
+  }
+}
