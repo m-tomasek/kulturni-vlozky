@@ -1,9 +1,12 @@
 """Souřadnice míst akcí, které web uvádí jen textem (městské části, kulturní domy).
 
 Zdroj s `geokoduj: true` v zdroje.yml dostane u každé akce bez souřadnic pozici podle pole `misto`.
-Hledá se v OpenStreetMap (Nominatim), jen uvnitř Prahy; výsledek (i nenalezeno) se ukládá do
-data/polohy.json, takže každé místo se hledá jen jednou. Pravidla služby: poctivý User-Agent,
-nejvýš jeden dotaz za sekundu (zde 1,2–2 s s náhodnou odchylkou) a omezený počet nových dotazů za běh.
+Hledá se v OpenStreetMap (Nominatim), jen uvnitř Prahy. Postup: celý popis místa, pak jen části
+s číslem domu (ulice), pak první část; když nic nesedí, vezme se střed čtvrti (`geo_kontext`),
+aby akce na mapě aspoň nechyběla (mapa je označená jako přibližná). Výsledek (i nenalezeno) se
+ukládá do data/polohy.json, takže každé místo se hledá jen jednou.
+Pravidla služby: poctivý User-Agent, nejvýš jeden dotaz za sekundu (zde 1,2–2 s s náhodnou
+odchylkou) a omezený počet nových dotazů za běh.
 """
 import random
 import re
@@ -14,19 +17,38 @@ import requests
 ADRESA = "https://nominatim.openstreetmap.org/search"
 # obdélník Prahy (západ, jih, východ, sever) – mimo něj se výsledek nebere
 PRAHA_OKNO = (14.22, 49.94, 14.71, 50.18)
-NOVYCH_ZA_BEH = 60
+DOTAZU_ZA_BEH = 150
+ORG = re.compile(r"^(?:DDM|KD|KC|ZŠ|MŠ|SŠ|ZUŠ)\s+")
 
 
 def _cisty(misto):
     t = re.sub(r"\s+", " ", misto or "").strip(" ,;")
-    t = re.sub(r",?\s*(?:Praha|Prague)\s*\d{0,2}\s*(?:,\s*(?:Hlavní město Praha|Czechia|Czech Republic))?$", "", t, flags=re.I)
     t = re.sub(r",?\s*(?:Hlavní město Praha|Czechia|Czech Republic|\d{3}\s?\d{2})\b", "", t, flags=re.I)
+    t = re.sub(r"\s*Praha\s*\d{1,2}-[\wÀ-ž]+(?: [\wÀ-ž]+)?", "", t)  # „Praha 14-Černý Most“ uprostřed adresy
+    t = re.sub(r",?\s*(?:Praha|Prague)(?:\s*\d{1,2})?\s*$", "", t, flags=re.I)
     return t.strip(" ,;")
 
 
-def dotaz(misto, kontext):
+def kandidati(misto, kontext):
+    """Dotazy od nejpřesnějšího; poslední je střed čtvrti (jen když je kontext konkrétní)."""
     t = _cisty(misto)
-    return f"{t}, {kontext or 'Praha'}" if t else None
+    if not t:
+        return []
+    k = f", {kontext}" if kontext else ", Praha"
+    casti = [c.strip() for c in t.split(",") if c.strip()]
+    out = [t + k, ORG.sub("", t) + k]
+    for c in sorted(casti, key=lambda c: not re.search(r"\d{2,}", c)):  # nejdřív části s číslem domu
+        if c != t and len(c) >= 5 and not c.isdigit():
+            out.append(ORG.sub("", c) + k)
+    out = out[:5]
+    videne, vysl = set(), []
+    for q in out:
+        if q not in videne:
+            videne.add(q)
+            vysl.append(q)
+    if kontext and kontext != "Praha":
+        vysl.append(kontext)
+    return vysl
 
 
 def najdi(q, ua):
@@ -44,22 +66,38 @@ def najdi(q, ua):
     return [lat, lon]
 
 
+def dotaz(misto, kontext):
+    """Klíč do paměti: popis místa + čtvrť."""
+    t = _cisty(misto)
+    return f"{t}, {kontext or 'Praha'}" if t else None
+
+
 def doplnit(akce, zdroj, cache, ua, pocitadlo):
-    """Doplní a["poloha"] podle místa. cache: {dotaz: [lat, lon] | None}; pocitadlo: [počet nových dotazů]."""
+    """Doplní a["poloha"] podle místa. cache: {klíč: [lat, lon] | None}; pocitadlo: [počet dotazů v tomto běhu]."""
+    kontext = zdroj.get("geo_kontext")
     for a in akce:
         if a.get("poloha"):
             continue
-        q = dotaz(a.get("misto"), zdroj.get("geo_kontext"))
-        if not q:
+        klic = dotaz(a.get("misto"), kontext)
+        if not klic:
             continue
-        if q not in cache:
-            if pocitadlo[0] >= NOVYCH_ZA_BEH:
-                continue  # zbytek příště
-            pocitadlo[0] += 1
-            time.sleep(1.2 + random.random() * 0.8)
-            try:
-                cache[q] = najdi(q, ua)
-            except requests.RequestException:
-                continue  # výpadek služby: příště znovu, nic se neukládá
-        if cache[q]:
-            a["poloha"] = cache[q]
+        if klic not in cache:
+            vysledek, hotovo = None, True
+            for q in kandidati(a.get("misto"), kontext):
+                if pocitadlo[0] >= DOTAZU_ZA_BEH:
+                    hotovo = False  # zbytek příště
+                    break
+                pocitadlo[0] += 1
+                time.sleep(1.2 + random.random() * 0.8)
+                try:
+                    vysledek = najdi(q, ua)
+                except requests.RequestException:
+                    hotovo = False  # výpadek služby: příště znovu, nic se neukládá
+                    break
+                if vysledek:
+                    break
+            if not hotovo:
+                continue
+            cache[klic] = vysledek
+        if cache[klic]:
+            a["poloha"] = cache[klic]

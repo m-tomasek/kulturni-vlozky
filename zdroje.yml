@@ -863,6 +863,7 @@ zdroje:
     nazev: Praha-Libuš a Písnice (kalendář akcí, i Kulturní centrum 12 v Modřanech)
     typ: primarni
     aktivni: true
+    odmita_github: true  # web vrací 401 serverům GitHubu, z GitLabu funguje
     scraper: obecny
     geokoduj: true
     geo_kontext: Praha

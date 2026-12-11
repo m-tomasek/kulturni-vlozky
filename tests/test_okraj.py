@@ -42,6 +42,14 @@ def test_dotaz_na_souradnice():
     assert geo.dotaz("", "Praha") is None
 
 
+def test_kandidati_od_nejpresnejsiho():
+    k = geo.kandidati("DDM V Bytovkách 803, Praha", "Uhříněves")
+    assert k == ["DDM V Bytovkách 803, Uhříněves", "V Bytovkách 803, Uhříněves", "Uhříněves"]
+    assert geo.kandidati("KD Kyje, Šimanovská, Praha, Hlavní město Praha", "Praha 14")[:3] == [
+        "KD Kyje, Šimanovská, Praha 14", "Kyje, Šimanovská, Praha 14", "Kyje, Praha 14"]
+    assert geo.kandidati("Pertoldova 3346/10", "Praha") == ["Pertoldova 3346/10, Praha"]  # bez středu čtvrti
+
+
 def test_polohy_se_berou_z_pameti():
     a = [{"misto": "Divadlo U22, Praha"}, {"misto": "Neznámo", "poloha": [50, 14]}]
     cache = {"Divadlo U22, Uhříněves": [50.03, 14.6]}
