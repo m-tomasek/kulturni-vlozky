@@ -1,3 +1,4 @@
 # název url
-o_metro_json https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Brelation%5B%22route%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%20geom%3B
-o_stanice_json https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Bnode%5B%22railway%22%3D%22station%22%5D%5B%22station%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%3B
+b-metro1_json https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Brelation%5B%22route%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%20geom%3B
+metro2_json https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Brelation%5B%22route%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%20geom%3B
+b-metro3_json https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Brelation%5B%22route%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%20geom%3B
