@@ -240,6 +240,11 @@ body.kal .bar{padding-top:12px}
 .leaflet-popup-content .mono{color:#646E7A;font-size:11.5px;margin-right:4px}
 .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--accent);color:#fff;
   font:600 11px/1 var(--mono);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.maphead button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msl{font:600 10.5px/1 var(--sans);color:#2b2f36;white-space:nowrap;margin:-6px 0 0 8px;pointer-events:none;
+  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.mm{display:inline-block;min-width:14px;padding:1px 3px;margin-right:4px;border-radius:3px;color:#fff;font:700 10px/1.2 var(--sans);text-align:center}
+.leaflet-popup-content .metro{margin:0 0 4px;font-size:12px;color:#646E7A}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -280,7 +285,7 @@ body.kal .bar{padding-top:12px}
 </div>
 
 <div class="mapwrap" id="mapa" hidden role="dialog" aria-modal="true" aria-label="Mapa míst">
-  <div class="maphead"><b>Mapa</b><span id="mapinfo"></span><button id="mapClose">Zavřít</button></div>
+  <div class="maphead"><b>Mapa</b><span id="mapinfo"></span><button id="mapMetro" aria-pressed="false" title="Jen akce do 500 m od stanice metra">Ⓜ 500 m</button><button id="mapClose">Zavřít</button></div>
   <div id="mapel"></div>
 </div>
 
@@ -733,7 +738,33 @@ function poloha(a){
   const m=MISTA.find(m=>m.k.some(k=>new RegExp(k.endsWith("*")?`(^|[^a-z0-9])${k.slice(0,-1)}`:`(^|[^a-z0-9])${k}($|[^a-z0-9])`).test(t)))||null;
   kl.set(t,m); return m;
 }
-let MAPA=null, VRSTVA=null;
+/* Stanice metra A, B, C (zdroj: Wikidata, pořadí od konečné); linka D se ještě nestaví. */
+const METRO={A:{c:"#1f9d55",s:[["Nemocnice Motol",50.0753,14.341],["Petřiny",50.0865,14.3451],["Nádraží Veleslavín",50.0959,14.3474],["Bořislavka",50.0985,14.3627],["Dejvická",50.1006,14.392],["Hradčanská",50.0972,14.4046],["Malostranská",50.0912,14.4095],["Staroměstská",50.0882,14.4176],["Můstek",50.0838,14.4233],["Muzeum",50.0799,14.4308],["Náměstí Míru",50.0753,14.4377],["Jiřího z Poděbrad",50.0778,14.4503],["Flora",50.0776,14.4612],["Želivského",50.0784,14.4741],["Strašnická",50.0728,14.4911],["Skalka",50.0681,14.5075],["Depo Hostivař",50.0757,14.5156]]},B:{c:"#e8a900",s:[["Zličín",50.0536,14.2906],["Stodůlky",50.0469,14.3069],["Luka",50.0456,14.3222],["Lužiny",50.045,14.33],["Hůrka",50.05,14.343],["Nové Butovice",50.0508,14.3519],["Jinonice",50.0544,14.3711],["Radlická",50.0578,14.3886],["Smíchovské nádraží",50.0613,14.4091],["Anděl",50.0703,14.4039],["Karlovo náměstí",50.076,14.418],["Národní třída",50.08,14.42],["Můstek",50.0838,14.4233],["Náměstí Republiky",50.0889,14.4305],["Florenc",50.091,14.439],["Křižíkova",50.0925,14.4514],["Invalidovna",50.0967,14.4631],["Palmovka",50.1036,14.4744],["Českomoravská",50.1061,14.4917],["Vysočanská",50.1114,14.5019],["Kolbenova",50.1103,14.5131],["Hloubětín",50.1061,14.5381],["Rajská zahrada",50.1067,14.5606],["Černý Most",50.1092,14.5775]]},C:{c:"#d62839",s:[["Letňany",50.1253,14.5139],["Prosek",50.1186,14.4989],["Střížkov",50.1261,14.4894],["Ládví",50.1267,14.4694],["Kobylisy",50.1231,14.4517],["Nádraží Holešovice",50.1089,14.4401],["Vltavská",50.0986,14.4375],["Florenc",50.091,14.439],["Hlavní nádraží",50.0835,14.4341],["Muzeum",50.0799,14.4308],["I. P. Pavlova",50.0753,14.4311],["Vyšehrad",50.0631,14.4306],["Pražského povstání",50.0561,14.4344],["Pankrác",50.0508,14.4394],["Budějovická",50.0444,14.4489],["Kačerov",50.0419,14.4603],["Roztyly",50.0372,14.4778],["Chodov",50.0308,14.4908],["Opatov",50.0278,14.5083],["Háje",50.0306,14.5267]]}};
+const mDist=(p,q)=>Math.hypot((p[0]-q[0])*111320,(p[1]-q[1])*111320*Math.cos((p[0]+q[0])*Math.PI/360));
+const metroKl=new Map();
+function nejblizsiMetro(p){
+  const k=p.join(); if(metroKl.has(k)) return metroKl.get(k);
+  let b=null;
+  for(const L in METRO) for(const s of METRO[L].s){ const d=mDist(p,[s[1],s[2]]); if(!b||d<b.d) b={d,n:s[0],c:METRO[L].c}; }
+  metroKl.set(k,b); return b;
+}
+const metroTxt=b=>`<div class="metro"><i class="mm" style="background:${b.c}">M</i>${esc(b.n)} · ${b.d<950?Math.round(b.d/10)*10+" m":(b.d/1000).toFixed(1).replace(".",",")+" km"}</div>`;
+let MAPA=null, VRSTVA=null, METROV=null, STITKY=null, JENMETRO=false;
+function kresliMetro(){
+  METROV=L.layerGroup().addTo(MAPA); STITKY=L.layerGroup();
+  const jm=new Set();
+  for(const L_ in METRO){
+    const l=METRO[L_];
+    L.polyline(l.s.map(x=>[x[1],x[2]]),{color:l.c,weight:4,opacity:.75,interactive:false}).addTo(METROV);
+    l.s.forEach(x=>{
+      L.circleMarker([x[1],x[2]],{radius:4.5,color:l.c,weight:2.5,fillColor:"#fff",fillOpacity:1}).bindTooltip(x[0]).addTo(METROV);
+      if(!jm.has(x[0])){ jm.add(x[0]);
+        L.marker([x[1],x[2]],{icon:L.divIcon({className:"msl",html:esc(x[0]),iconSize:null}),interactive:false,keyboard:false}).addTo(STITKY); }
+    });
+  }
+  const zoom=()=>{ if(MAPA.getZoom()>=14){ if(!MAPA.hasLayer(STITKY)) STITKY.addTo(MAPA); } else MAPA.removeLayer(STITKY); };
+  MAPA.on("zoomend",zoom); zoom();
+}
 function nactiLeaflet(){
   return new Promise((ok,chyba)=>{
     if(window.L) return ok();
@@ -746,18 +777,27 @@ function nactiLeaflet(){
 function kreslitMapu(){
   if(!MAPA||document.getElementById("mapa").hidden) return;
   const v=AKCE.filter(a=>zaklad(a)&&vyber(a)), sk=new Map(); let bez=0;
-  v.forEach(a=>{const m=poloha(a); if(!m){bez++;return;} if(!sk.has(m)) sk.set(m,[]); sk.get(m).push(a);});
+  v.forEach(a=>{
+    const m=poloha(a); if(!m){bez++;return;}
+    const k=m.p[0].toFixed(4)+","+m.p[1].toFixed(4);   // stejné souřadnice = jeden pin
+    if(!sk.has(k)) sk.set(k,{m,xs:[],jm:new Set()});
+    const g=sk.get(k); g.xs.push(a); g.jm.add(m.n);
+  });
   VRSTVA.clearLayers();
-  const t=dnes();
-  sk.forEach((xs,m)=>{
+  const t=dnes(); let skryto=0;
+  sk.forEach(({m,xs,jm},k)=>{
+    const me=nejblizsiMetro(m.p);
+    if(JENMETRO&&me.d>500){ skryto+=xs.length; return; }
     xs.sort((a,b)=>(a.datum<t?t:a.datum).localeCompare(b.datum<t?t:b.datum)||(a.cas||"99").localeCompare(b.cas||"99"));
     const r=Math.round(Math.min(40,20+Math.sqrt(xs.length)*3));
-    const ik=L.divIcon({className:"",html:`<div class="pin" style="width:${r}px;height:${r}px">${xs.length}</div>`,iconSize:[r,r],iconAnchor:[r/2,r/2]});
-    const html=`<h4>${esc(m.n)}</h4><ul>${xs.slice(0,15).map(a=>`<li><span class="mono">${kratce(a.datum<t?t:a.datum)} ${a.cas||""}</span><a href="${odkaz(a.url||a.vstupenky)}" target="_blank" rel="noopener">${esc(a.nazev)}</a></li>`).join("")}${xs.length>15?`<li>… a dalších ${xs.length-15}</li>`:""}</ul>`;
-    L.marker(m.p,{icon:ik,title:m.n}).bindPopup(html,{maxWidth:300}).addTo(VRSTVA);
+    const kruh=me.d<=500?`box-shadow:0 0 0 3px ${me.c},0 1px 4px rgba(0,0,0,.35);`:"";
+    const jmeno=[...jm].slice(0,3).join(" · ");
+    const ik=L.divIcon({className:"",html:`<div class="pin" style="width:${r}px;height:${r}px;${kruh}">${xs.length}</div>`,iconSize:[r,r],iconAnchor:[r/2,r/2]});
+    const html=`<h4>${esc(jmeno)}</h4>${metroTxt(me)}<ul>${xs.slice(0,15).map(a=>`<li><span class="mono">${kratce(a.datum<t?t:a.datum)} ${a.cas||""}</span><a href="${odkaz(a.url||a.vstupenky)}" target="_blank" rel="noopener">${esc(a.nazev)}</a></li>`).join("")}${xs.length>15?`<li>… a dalších ${xs.length-15}</li>`:""}</ul>`;
+    L.marker(m.p,{icon:ik,title:jmeno}).bindPopup(html,{maxWidth:300}).addTo(VRSTVA);
   });
   const vyb=popisVyberu();
-  document.getElementById("mapinfo").textContent=`${v.length-bez} akcí na ${sk.size} místech · ${vyb}, podle filtrů${bez?` · ${bez} bez polohy`:""} · polohy jsou přibližné`;
+  document.getElementById("mapinfo").textContent=`${v.length-bez-skryto} akcí na ${VRSTVA.getLayers().length} místech · ${vyb}, podle filtrů${bez?` · ${bez} bez polohy`:""} · polohy jsou přibližné`;
 }
 async function otevritMapu(){
   const w=document.getElementById("mapa"); w.hidden=false; document.body.style.overflow="hidden";
@@ -766,6 +806,7 @@ async function otevritMapu(){
   if(!MAPA){
     MAPA=L.map("mapel",{zoomControl:true}).setView([50.087,14.43],13);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAPA);
+    kresliMetro();
     VRSTVA=L.layerGroup().addTo(MAPA);
   }
   setTimeout(()=>MAPA.invalidateSize(),0);
@@ -775,6 +816,7 @@ function zavritMapu(){ const w=document.getElementById("mapa"); if(w.hidden) ret
   document.querySelector(".page").inert=false; document.getElementById("mapBtn").focus(); }
 document.getElementById("mapBtn").onclick=otevritMapu;
 document.getElementById("mapClose").onclick=zavritMapu;
+document.getElementById("mapMetro").onclick=e=>{ JENMETRO=!JENMETRO; e.currentTarget.setAttribute("aria-pressed",JENMETRO); kreslitMapu(); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") zavritMapu(); });
 
 /* Data jsou rozdělená po týdnech (nastroje/rozdel.py): nejdřív přehled a nejbližší týdny, zbytek se dočte na pozadí. */
