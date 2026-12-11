@@ -1,4 +1,2 @@
 # název url
-b-metro1_json https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Brelation%5B%22route%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%20geom%3B
-metro2_json https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Brelation%5B%22route%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%20geom%3B
-b-metro3_json https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Brelation%5B%22route%22%3D%22subway%22%5D%2849.94%2C14.22%2C50.18%2C14.71%29%3Bout%20geom%3B
+wd_json https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fs%20%3FsLabel%20%3Fcoord%20%3Fline%20%3FlineLabel%20WHERE%20%7B%0A%20%20%3Fs%20wdt%3AP31%20wd%3AQ928830%3B%20wdt%3AP625%20%3Fcoord%3B%20wdt%3AP17%20wd%3AQ213%3B%20wdt%3AP81%20%3Fline%20.%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22cs%2Cen%22.%20%7D%0A%7D
