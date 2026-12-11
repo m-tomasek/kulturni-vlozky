@@ -1862,5 +1862,174 @@
    "shoda": 0,
    "navic": 0
   }
+ },
+ "praha22": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 28,
+  "posledni_ok": "2026-12-11T17:26+01:00",
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "uplnost": {
+   "akci": 28,
+   "do": "2027-01-08",
+   "dnu_na_webu": 17,
+   "chybi_dnu": 0,
+   "chybi_priklad": []
+  },
+  "nazev": "Praha 22 – Uhříněves (kalendář městské části)",
+  "url": "https://www.praha22.cz/volny-cas/prehled-akci-1/",
+  "okno": 120
+ },
+ "bechovice": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 5,
+  "posledni_ok": "2026-12-11T17:26+01:00",
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "uplnost": {
+   "akci": 5,
+   "do": "2027-01-01",
+   "dnu_na_webu": 6,
+   "chybi_dnu": 0,
+   "chybi_priklad": []
+  },
+  "nazev": "Praha-Běchovice (pozvánky na akce)",
+  "url": "https://www.praha-bechovice.cz/zivot-v-mestske-casti/pozvanka-na-akce/",
+  "okno": 120
+ },
+ "libus": {
+  "chyb_v_rade": 1,
+  "nefunguje_od": "2026-12-11",
+  "ok": false,
+  "chyba": "web vrací chybu 401",
+  "varovani": null,
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "hlasit": true,
+  "nazev": "Praha-Libuš a Písnice (kalendář akcí, i Kulturní centrum 12 v Modřanech)",
+  "url": "https://www.praha-libus.cz/kalendar-akci"
+ },
+ "vinor": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 9,
+  "posledni_ok": "2026-12-11T17:26+01:00",
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "uplnost": {
+   "akci": 9,
+   "do": "2027-02-06",
+   "dnu_na_webu": 10,
+   "chybi_dnu": 1,
+   "chybi_priklad": [
+    "2026-12-11"
+   ]
+  },
+  "nazev": "Praha-Vinoř (akce)",
+  "url": "https://www.praha-vinor.cz/akce/",
+  "okno": 120
+ },
+ "praha8": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 14,
+  "posledni_ok": "2026-12-11T17:26+01:00",
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "uplnost": {
+   "akci": 14,
+   "do": "2027-03-22",
+   "dnu_na_webu": 15,
+   "chybi_dnu": 1,
+   "chybi_priklad": [
+    "2027-02-21"
+   ]
+  },
+  "nazev": "Praha 8 (akce městské části, Libeňský zámek, KD Krakov)",
+  "url": "https://www.praha8.cz/kalendar",
+  "okno": 120
+ },
+ "praha14": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 6,
+  "posledni_ok": "2026-12-11T17:26+01:00",
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "uplnost": {
+   "akci": 6,
+   "do": "2027-01-20",
+   "dnu_na_webu": 10,
+   "chybi_dnu": 3,
+   "chybi_priklad": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-20"
+   ]
+  },
+  "nazev": "Praha 14 (KD Kyje, Galerie 14, Černý Most)",
+  "url": "https://www.praha14.cz/zivot-na-praze-14/akce/",
+  "okno": 120
+ },
+ "praha19": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 3,
+  "posledni_ok": "2026-12-11T17:26+01:00",
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "uplnost": {
+   "akci": 3,
+   "do": "2026-12-12",
+   "dnu_na_webu": 4,
+   "chybi_dnu": 2,
+   "chybi_priklad": [
+    "2026-12-14",
+    "2026-12-17"
+   ]
+  },
+  "nazev": "Praha 19 – Kbely (akce městské části)",
+  "url": "https://www.praha19.cz/akce/",
+  "okno": 120
+ },
+ "chvalsky": {
+  "varovani_behu": 0,
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
+  "varovani": null,
+  "chyb_v_rade": 0,
+  "pocet": 15,
+  "posledni_ok": "2026-12-11T17:26+01:00",
+  "posledni_pokus": "2026-12-11T17:26+01:00",
+  "uplnost": {
+   "akci": 15,
+   "do": "2027-01-23",
+   "dnu_na_webu": 12,
+   "chybi_dnu": 0,
+   "chybi_priklad": []
+  },
+  "nazev": "Chvalský zámek (Horní Počernice)",
+  "url": "https://chvalskyzamek.cz/udalosti/",
+  "okno": 120
  }
 }

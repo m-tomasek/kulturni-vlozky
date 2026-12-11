@@ -1,4 +1,1 @@
-- **Botanická zahrada PřF UK (Na Slupi)**: web vrací chybu 404 (stránka zmizela nebo se přesunula) (nefunguje od 9. 12.) – https://www.bz-uk.cz/cs/kalendar
-- **Česká komora architektů (události v Praze)**: zdroj nevrátil žádné akce (změnil se web?) (nefunguje od 10. 12.) – https://www.cka.cz/svet-architektury/aktualne/udalosti
-- **Fyzikální čtvrtky (FEL ČVUT)**: zdroj ukazuje jen proběhlé akce (nefunguje od 4. 12.) – https://www.aldebaran.cz/fyz_ctvrtky/
-- **Česká botanická společnost (přednášky)**: web vrací chybu 500 (nefunguje od 10. 12.) – https://botanospol.cz/cs/prednasky
+- **Praha-Libuš a Písnice (kalendář akcí, i Kulturní centrum 12 v Modřanech)**: web vrací chybu 401 (nefunguje od 11. 12.) – https://www.praha-libus.cz/kalendar-akci
