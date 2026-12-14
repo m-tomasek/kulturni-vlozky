@@ -1,0 +1,2 @@
+bz_kalendar | 20946 B | Kalendář akcí | Botanická zahrada PřF UK | ld-event:0  | 20× strong < p
+    odkazy: https://natur.cuni.cz/casSubwebLogin?subdomainName=bz-uk.cz&callbackUrl=%2Fcs%2Fbz-uk%2Faktivity-v-zahrade%2Fkalendar-akci%2F&_locale=cs /en/bz-uk/activities/events?casChecked=1 /aktivity-v-zahrade/kalendar-akci?casChecked=1 /aktivity-v-zahrade/kalendar-akci /aktivity-v-zahrade/komentovane-prohlidky-skleniku /nase-rostliny/zachranne-programy
