@@ -534,33 +534,30 @@
   "okno": 120
  },
  "biooko": {
-  "ok": false,
-  "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 6,
-  "pocet": 64,
-  "posledni_ok": "2026-12-10T20:41+01:00",
-  "posledni_pokus": "2026-12-14T03:38+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 74,
+  "posledni_ok": "2026-12-14T14:38+01:00",
+  "posledni_pokus": "2026-12-14T14:38+01:00",
   "nazev": "Bio Oko",
   "url": "https://www.biooko.net/cs/program",
   "varovani_behu": 0,
-  "hlasit": true,
+  "hlasit": false,
   "goout": {
    "z": 0,
    "shoda": 0,
    "navic": 0
   },
   "uplnost": {
-   "akci": 64,
-   "do": "2027-04-13",
-   "dnu_na_webu": 25,
-   "chybi_dnu": 1,
-   "chybi_priklad": [
-    "2027-04-07"
-   ]
+   "akci": 74,
+   "do": "2027-04-14",
+   "dnu_na_webu": 0,
+   "chybi_dnu": 0,
+   "chybi_priklad": []
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-11"
+  "okno": 120
  },
  "rudolfinum": {
   "ok": true,
@@ -908,14 +905,14 @@
  },
  "bzuk": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "web vrací chybu 404 (stránka zmizela nebo se přesunula)",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 10,
+  "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-12-08T16:29+01:00",
-  "posledni_pokus": "2026-12-14T03:38+01:00",
+  "posledni_ok": "2026-12-14T14:38+01:00",
+  "posledni_pokus": "2026-12-14T14:38+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2026-11-27",
@@ -924,14 +921,13 @@
    "chybi_priklad": []
   },
   "nazev": "Botanická zahrada PřF UK (Na Slupi)",
-  "url": "https://www.bz-uk.cz/cs/kalendar",
+  "url": "https://bz-uk.cz/aktivity-v-zahrade/kalendar-akci",
   "okno": 120,
   "goout": {
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-09"
+  }
  },
  "toulcuv": {
   "varovani_behu": 0,
@@ -1134,18 +1130,17 @@
  },
  "cka": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 8,
+  "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-12-09T18:56+01:00",
-  "posledni_pokus": "2026-12-14T03:38+01:00",
+  "posledni_ok": "2026-12-14T14:38+01:00",
+  "posledni_pokus": "2026-12-14T14:38+01:00",
   "nazev": "Česká komora architektů (události v Praze)",
   "url": "https://www.cka.cz/svet-architektury/aktualne/udalosti",
-  "okno": 120,
-  "nefunguje_od": "2026-12-10"
+  "okno": 120
  },
  "npu": {
   "varovani_behu": 0,
@@ -1229,18 +1224,18 @@
  },
  "fyzctvrtky": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "zdroj ukazuje jen proběhlé akce",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 20,
-  "pocet": 1,
-  "posledni_ok": "2026-12-03T04:49+01:00",
-  "posledni_pokus": "2026-12-14T03:38+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 0,
+  "posledni_ok": "2026-12-14T14:38+01:00",
+  "posledni_pokus": "2026-12-14T14:38+01:00",
   "uplnost": {
-   "akci": 1,
-   "do": "2026-12-03",
-   "dnu_na_webu": 1,
+   "akci": 0,
+   "do": "-",
+   "dnu_na_webu": 0,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -1251,8 +1246,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-04"
+  }
  },
  "fa_cvut": {
   "varovani_behu": 0,
