@@ -307,9 +307,10 @@ zdroje:
     typ: primarni
     aktivni: true
     tema: priroda
-    web: https://www.bz-uk.cz/cs/kalendar
+    muze_byt_prazdny: true  # roční program; nový rok se na webu objeví až po vydání
+    web: https://bz-uk.cz/aktivity-v-zahrade/kalendar-akci
     urls:
-      - https://www.bz-uk.cz/cs/kalendar
+      - https://bz-uk.cz/aktivity-v-zahrade/kalendar-akci
 
   - id: toulcuv
     nazev: Toulcův dvůr (ekocentrum)
@@ -417,7 +418,8 @@ zdroje:
     datum: "time"
     misto_css: ".item-event__info div"
     jen_praha: true
-    vynechat: "webinář|webinar|online"
+    vynechat: "webinář|webinar|on-line"  # „a online“ u místa nevadí (akce je i v Praze)
+    muze_byt_prazdny: true
     urls:
       - https://www.cka.cz/svet-architektury/aktualne/udalosti
 
@@ -484,6 +486,7 @@ zdroje:
     misto: "FEL ČVUT, Technická 2, posluchárna 209 (Dejvice)"
     cas_vychozi: "16:15"
     typ_akce: prednaska
+    muze_byt_prazdny: true  # mezi semestry (prosinec–únor) web ukazuje jen proběhlé přednášky
     urls:
       - https://www.aldebaran.cz/fyz_ctvrtky/
 

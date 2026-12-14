@@ -1,4 +1,4 @@
-"""Botanická zahrada PřF UK (Na Slupi) – stránka „Kalendář akcí“ (bz-uk.cz/cs/kalendar).
+"""Botanická zahrada PřF UK (Na Slupi) – stránka „Kalendář akcí“ (bz-uk.cz/aktivity-v-zahrade/kalendar-akci).
 
 Kalendář je jeden odstavec za druhým: <strong>14. 5. – 27. 9.</strong><br/> <a>Název</a> (popis)<br/>
 <strong>17. 5.</strong><br/> Botanická burza<br/>… Rok u dat není – je to program na jednu sezónu,
@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup, NavigableString
 from .spolecne import akce, cisty
 
 MISTO = "Botanická zahrada PřF UK (Na Slupi)"
-URL = "https://www.bz-uk.cz/cs/kalendar"
+URL = "https://bz-uk.cz/aktivity-v-zahrade/kalendar-akci"
 
 
 def _rozsah(text, rok):

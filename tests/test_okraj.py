@@ -56,3 +56,15 @@ def test_polohy_se_berou_z_pameti():
     pocet = [0]
     geo.doplnit(a, {"geo_kontext": "Uhříněves"}, cache, "test", pocet)
     assert a[0]["poloha"] == [50.03, 14.6] and a[1]["poloha"] == [50, 14] and pocet == [0]
+
+
+def test_biooko_html_program():
+    from scrapers import biooko
+    h = """<a class="program__day" id="d" href="#d"><time datetime="2026-12-14">Dnes</time></a>
+<div class="program__info"><div class="program__info-row"><div class="program__info-row-left">
+<div class="program__info-row-left-top"><div class="program__hour">15:00</div></div>
+<a href="/filmy/katalog/ministranti" class="program__movie-name">Ministranti</a></div>
+<ul><li class="program__tag"> Bio Senior</li></ul></div></div>"""
+    a = biooko.ziskej(lambda u: h, {"urls": ["u"]}, DNES)
+    assert (a[0]["nazev"], a[0]["datum"], a[0]["cas"], a[0]["url"]) == (
+        "Ministranti", "2026-12-14", "15:00", "https://www.biooko.net/filmy/katalog/ministranti")
