@@ -1233,13 +1233,13 @@
  "fyzctvrtky": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-12-16T01:22+01:00",
-  "posledni_pokus": "2026-12-16T16:23+01:00",
+  "posledni_ok": "2026-12-16T21:24+01:00",
+  "posledni_pokus": "2026-12-16T21:24+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2026-12-17",
@@ -1254,8 +1254,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-16"
+  }
  },
  "fa_cvut": {
   "varovani_behu": 0,
