@@ -1,0 +1,2 @@
+- **Národní památkový ústav (akce v Praze)**: zdroj nevrátil žádné akce (změnil se web?) (nefunguje od 17. 12.) – https://www.npu.cz/cs/akce
+- **Akademie výtvarných umění**: zdroj ukazuje jen proběhlé akce (nefunguje od 17. 12.) – https://www.avu.cz/verejnost/akce
