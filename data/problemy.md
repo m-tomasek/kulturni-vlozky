@@ -1,3 +1,4 @@
+- **Žižkovské divadlo Járy Cimrmana**: web vrací chybu 403 (nefunguje od 18. 12.) – https://zdjc.cz/program/
 - **Biologické čtvrtky**: zdroj ukazuje jen proběhlé akce (nefunguje od 18. 12.) – https://bioctvrtky.cz/category/program-na-aktualni-semestr/
 - **Galerie Rudolfinum**: web vrací chybu 404 (stránka zmizela nebo se přesunula) (nefunguje od 18. 12.) – https://www.galerierudolfinum.cz/wp-json/tribe/events/v1/events?per_page=50
 - **Národní památkový ústav (akce v Praze)**: zdroj nevrátil žádné akce (změnil se web?) (nefunguje od 17. 12.) – https://www.npu.cz/cs/akce
