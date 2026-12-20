@@ -18,6 +18,7 @@ zdroje:
     nazev: Klub Letka
     typ: primarni
     aktivni: true
+    muze_byt_prazdny: true  # o svátcích bývá program prázdný
     urls:
       - https://www.klubletka.cz/program
 
@@ -69,6 +70,7 @@ zdroje:
     nazev: Žižkovské divadlo Járy Cimrmana
     typ: primarni
     aktivni: true
+    odmita_github: true  # web vrací 403 serverům GitHubu, z GitLabu funguje
     urls:
       - https://zdjc.cz/program/
 
@@ -136,6 +138,7 @@ zdroje:
     nazev: Biologické čtvrtky
     typ: primarni
     aktivni: true
+    muze_byt_prazdny: true  # mezi semestry
     urls:
       - https://bioctvrtky.cz/category/program-na-aktualni-semestr/
 
@@ -143,6 +146,7 @@ zdroje:
     nazev: Rock Café
     typ: primarni
     aktivni: true
+    odmita_github: true  # web vrací 403 serverům GitHubu, z GitLabu funguje
     urls:
       # holá adresa /cs/program/ občas vrací chybu 500, proto vždy konkrétní měsíc
       - https://rockcafe.cz/cs/program/{rok}/{mesic2}
@@ -183,8 +187,12 @@ zdroje:
     nazev: Galerie Rudolfinum
     typ: primarni
     aktivni: true
+    scraper: obecny
+    format: ics
+    misto: Galerie Rudolfinum
+    web: https://www.galerierudolfinum.cz/cs/events
     urls:
-      - https://www.galerierudolfinum.cz/wp-json/tribe/events/v1/events?per_page=50
+      - https://www.galerierudolfinum.cz/cs/events/?ical=1
 
   - id: reduta
     nazev: Reduta Jazz Club
@@ -427,6 +435,7 @@ zdroje:
     nazev: Národní památkový ústav (akce v Praze)
     typ: agregator
     aktivni: true
+    muze_byt_prazdny: true  # v Praze jich bývá málo, o svátcích žádné
     scraper: obecny
     tema: architektura
     blok: "div.events__item"
@@ -933,6 +942,7 @@ zdroje:
     nazev: Praha 19 – Kbely (akce městské části)
     typ: primarni
     aktivni: true
+    muze_byt_prazdny: true
     scraper: obecny
     geokoduj: true
     geo_kontext: Praha

@@ -1,2 +1,1 @@
 # název url
-rud_ical https://www.galerierudolfinum.cz/cs/events/?ical=1

@@ -649,6 +649,7 @@ def main(jen_chybne=False, jen=None):
         i += 1
         zid = z["id"]
         typy_zdroju[zid] = z.get("typ", "primarni")
+        preskocen = False
         zz = pripravene[zid]
         if not zdravi.get(zid, {}).get("posledni_ok"):
             nove_zdroje.add(zid)
@@ -663,6 +664,7 @@ def main(jen_chybne=False, jen=None):
             print(f"{zid}: {chyba} – web odmítá GitHub, přeskakuji", file=sys.stderr)
             surove, chyba, sitova = [], None, False
             z = {**z, "muze_byt_prazdny": True}
+            preskocen = True  # akce ze zdroje na GitHubu zůstanou, jak byly; nic se nepovažuje za zrušené
         casy[zid] = casy.get(zid, 0) + trvani
         if chyba and sitova and not druhy_pokus:
             print(f"{zid}: {chyba} – zkusím znovu na konci běhu", file=sys.stderr)
@@ -705,7 +707,7 @@ def main(jen_chybne=False, jen=None):
                 # podezřelý pokles nebo neúplné načtení: akce bereme, ale nic ze zdroje nepovažujeme za zrušené
                 if stav["hlasit"]:
                     problemy.append(f"- **{z['nazev']}**: {varovani} – možná se změnil web")
-            else:
+            elif not preskocen:
                 ok_zdroje.add(zid)
             stav.pop("nefunguje_od", None)
             stav.update(ok=True, chyba=None, varovani=varovani, chyb_v_rade=0,
