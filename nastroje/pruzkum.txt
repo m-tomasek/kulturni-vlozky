@@ -1,7 +1,4 @@
 # název url
-letka https://www.klubletka.cz/program
-rud_root https://www.galerierudolfinum.cz/
-rud_prog https://www.galerierudolfinum.cz/program/
-npu https://www.npu.cz/cs/akce
-avu https://www.avu.cz/verejnost/akce
-p19 https://www.praha19.cz/akce/
+rud_events https://www.galerierudolfinum.cz/cs/events
+rud_prave https://www.galerierudolfinum.cz/cs/vystavy/prave-probiha/
+rud_pripr https://www.galerierudolfinum.cz/cs/vystavy/pripravujeme/
