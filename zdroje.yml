@@ -845,7 +845,7 @@ zdroje:
     scraper: obecny
     geokoduj: true
     geo_kontext: Uhříněves
-    vynechat: "odpad|kontejner|zasedání|zastupitelstv|jubilant"
+    vynechat: "odpad|kontejner|zasedání|zastupitelstv|jubilant|bruslení|turnaj|prodej kaprů|tříkrálová sbírka"
     blok: "a.event-link"
     nazev_css: ".event-name"
     datum: ".action_date"

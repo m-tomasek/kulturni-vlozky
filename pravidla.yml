@@ -20,6 +20,11 @@ vynechat_v_nazvu_a_stitcich:
   - detsky program
   - detem
   - children
+  - verejne bruslen
+  - verejne plavan
+  - turnaj
+  - prodej kapru
+  - trikralova sbirka
 
 # Vynechat, pokud se vzor (regulární výraz) objeví v POPISU akce
 vynechat_v_popisu:
