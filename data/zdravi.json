@@ -1860,15 +1860,17 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 24,
-  "posledni_ok": "2026-12-20T11:08+01:00",
-  "posledni_pokus": "2026-12-20T11:08+01:00",
+  "pocet": 20,
+  "posledni_ok": "2026-12-20T22:42+01:00",
+  "posledni_pokus": "2026-12-20T22:42+01:00",
   "uplnost": {
-   "akci": 24,
+   "akci": 20,
    "do": "2027-02-12",
    "dnu_na_webu": 21,
-   "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_dnu": 1,
+   "chybi_priklad": [
+    "2027-02-21"
+   ]
   },
   "nazev": "Praha 22 – Uhříněves (kalendář městské části)",
   "url": "https://www.praha22.cz/volny-cas/prehled-akci-1/",
