@@ -1,4 +1,2 @@
 # název url
-rud_events https://www.galerierudolfinum.cz/cs/events
-rud_prave https://www.galerierudolfinum.cz/cs/vystavy/prave-probiha/
-rud_pripr https://www.galerierudolfinum.cz/cs/vystavy/pripravujeme/
+rud_ical https://www.galerierudolfinum.cz/cs/events/?ical=1

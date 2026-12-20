@@ -93,7 +93,7 @@ def najdi_data(text, dnes):
     if len(nalezene) > 1:
         _, d2, mes2, r2 = nalezene[1]
         kand = _datum(d2, mes2, r2 or rok_dal, dnes)
-        if od and kand and 0 < (kand - od).days <= 200:
+        if od and kand and 0 < (kand - od).days <= 400:
             do = kand
     return od, do
 
