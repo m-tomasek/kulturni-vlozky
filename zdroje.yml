@@ -838,22 +838,6 @@ zdroje:
 
   # --- okraj Prahy: městské části a kulturní domy mimo střed (obecný scraper; místo se hledá
   # v OpenStreetMap, geokoduj: true – viz geo.py, výsledky v data/polohy.json)
-  - id: praha22
-    nazev: Praha 22 – Uhříněves (kalendář městské části)
-    typ: primarni
-    aktivni: true
-    scraper: obecny
-    geokoduj: true
-    geo_kontext: Uhříněves
-    vynechat: "odpad|kontejner|zasedání|zastupitelstv|jubilant|bruslení|turnaj|prodej kaprů|tříkrálová sbírka"
-    blok: "a.event-link"
-    nazev_css: ".event-name"
-    datum: ".action_date"
-    misto_css: ".venues"
-    web: https://www.praha22.cz/volny-cas/prehled-akci-1/
-    urls:
-      - https://www.praha22.cz/volny-cas/prehled-akci-1/
-
   - id: bechovice
     nazev: Praha-Běchovice (pozvánky na akce)
     typ: primarni
