@@ -26,31 +26,32 @@
   "okno": 120
  },
  "letka": {
-  "ok": false,
-  "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 2,
-  "pocet": 2,
-  "posledni_ok": "2026-12-19T11:01+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 0,
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "nazev": "Klub Letka",
   "url": "https://www.klubletka.cz/program",
   "varovani_behu": 0,
-  "hlasit": true,
+  "hlasit": false,
   "goout": {
    "z": 0,
    "shoda": 0,
    "navic": 0
   },
   "uplnost": {
-   "akci": 2,
-   "do": "2026-12-19",
+   "akci": 0,
+   "do": "-",
    "dnu_na_webu": 1,
-   "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_dnu": 1,
+   "chybi_priklad": [
+    "2026-12-20"
+   ]
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-20"
+  "okno": 120
  },
  "vosto5": {
   "ok": true,
@@ -209,17 +210,17 @@
   "okno": 120
  },
  "zdjc": {
-  "ok": false,
-  "chyba": "web vrací chybu 403",
-  "varovani": null,
-  "chyb_v_rade": 6,
+  "ok": true,
+  "chyba": null,
+  "varovani": "jen 0 akcí místo obvyklých 159",
+  "chyb_v_rade": 0,
   "pocet": 159,
-  "posledni_ok": "2026-12-17T11:57+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "nazev": "Žižkovské divadlo Járy Cimrmana",
   "url": "https://zdjc.cz/program/",
-  "varovani_behu": 0,
-  "hlasit": true,
+  "varovani_behu": 1,
+  "hlasit": false,
   "goout": {
    "z": 0,
    "shoda": 0,
@@ -232,8 +233,7 @@
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-18"
+  "okno": 120
  },
  "dejvicke": {
   "ok": true,
@@ -426,26 +426,26 @@
   "okno": 120
  },
  "bioctvrtky": {
-  "ok": false,
-  "chyba": "zdroj ukazuje jen proběhlé akce",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 6,
-  "pocet": 1,
-  "posledni_ok": "2026-12-17T11:57+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 0,
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "nazev": "Biologické čtvrtky",
   "url": "https://bioctvrtky.cz/category/program-na-aktualni-semestr/",
   "varovani_behu": 0,
-  "hlasit": true,
+  "hlasit": false,
   "goout": {
    "z": 0,
    "shoda": 0,
    "navic": 0
   },
   "uplnost": {
-   "akci": 1,
-   "do": "2026-12-17",
-   "dnu_na_webu": 9,
+   "akci": 0,
+   "do": "-",
+   "dnu_na_webu": 8,
    "chybi_dnu": 8,
    "chybi_priklad": [
     "2027-02-26",
@@ -458,21 +458,20 @@
     "2027-04-16"
    ]
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-18"
+  "okno": 120
  },
  "rockcafe": {
-  "ok": false,
-  "chyba": "web vrací chybu 403",
-  "varovani": null,
-  "chyb_v_rade": 4,
+  "ok": true,
+  "chyba": null,
+  "varovani": "jen 0 akcí místo obvyklých 51",
+  "chyb_v_rade": 0,
   "pocet": 51,
-  "posledni_ok": "2026-12-18T11:32+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "nazev": "Rock Café",
   "url": "https://rockcafe.cz/cs/program/2026/12",
-  "varovani_behu": 0,
-  "hlasit": true,
+  "varovani_behu": 1,
+  "hlasit": false,
   "goout": {
    "z": 0,
    "shoda": 0,
@@ -485,8 +484,7 @@
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-19"
+  "okno": 120
  },
  "kasarna": {
   "ok": true,
@@ -567,34 +565,30 @@
   "okno": 120
  },
  "rudolfinum": {
-  "ok": false,
-  "chyba": "web vrací chybu 404 (stránka zmizela nebo se přesunula)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 6,
-  "pocet": 3,
-  "posledni_ok": "2026-12-17T11:57+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 2,
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "nazev": "Galerie Rudolfinum",
-  "url": "https://www.galerierudolfinum.cz/wp-json/tribe/events/v1/events?per_page=50",
+  "url": "https://www.galerierudolfinum.cz/cs/events",
   "varovani_behu": 0,
-  "hlasit": true,
+  "hlasit": false,
   "goout": {
    "z": 0,
    "shoda": 0,
    "navic": 0
   },
   "uplnost": {
-   "akci": 3,
+   "akci": 2,
    "do": "2026-12-23",
-   "dnu_na_webu": 5,
-   "chybi_dnu": 2,
-   "chybi_priklad": [
-    "2026-12-18",
-    "2026-12-22"
-   ]
+   "dnu_na_webu": 1,
+   "chybi_dnu": 0,
+   "chybi_priklad": []
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-18"
+  "okno": 120
  },
  "reduta": {
   "ok": true,
@@ -1156,18 +1150,17 @@
  },
  "npu": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 8,
+  "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-12-16T16:23+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "nazev": "Národní památkový ústav (akce v Praze)",
   "url": "https://www.npu.cz/cs/akce",
-  "okno": 120,
-  "nefunguje_od": "2026-12-17"
+  "okno": 120
  },
  "upm": {
   "varovani_behu": 0,
@@ -1289,18 +1282,18 @@
  },
  "avu": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "zdroj ukazuje jen proběhlé akce",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 8,
-  "pocet": 1,
-  "posledni_ok": "2026-12-16T16:23+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 4,
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "uplnost": {
-   "akci": 1,
-   "do": "2026-12-17",
-   "dnu_na_webu": 1,
+   "akci": 4,
+   "do": "2026-10-01",
+   "dnu_na_webu": 0,
    "chybi_dnu": 0,
    "chybi_priklad": []
   },
@@ -1311,8 +1304,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-17"
+  }
  },
  "amu": {
   "varovani_behu": 0,
@@ -2018,19 +2010,19 @@
  },
  "praha19": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "zdroj ukazuje jen proběhlé akce",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 2,
-  "pocet": 1,
-  "posledni_ok": "2026-12-19T11:01+01:00",
-  "posledni_pokus": "2026-12-20T17:17+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 0,
+  "posledni_ok": "2026-12-20T22:34+01:00",
+  "posledni_pokus": "2026-12-20T22:34+01:00",
   "uplnost": {
-   "akci": 1,
-   "do": "2026-12-19",
+   "akci": 0,
+   "do": "-",
    "dnu_na_webu": 8,
-   "chybi_dnu": 7,
+   "chybi_dnu": 8,
    "chybi_priklad": [
     "2026-12-21",
     "2026-12-23",
@@ -2038,7 +2030,8 @@
     "2026-12-30",
     "2027-01-08",
     "2027-01-15",
-    "2027-01-22"
+    "2027-01-22",
+    "2027-01-29"
    ]
   },
   "nazev": "Praha 19 – Kbely (akce městské části)",
@@ -2048,8 +2041,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-20"
+  }
  },
  "chvalsky": {
   "varovani_behu": 0,
