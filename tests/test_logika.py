@@ -233,6 +233,12 @@ class KratkeNazvy(unittest.TestCase):
             self.assertEqual(len(v), 1, nazev)
 
 
+class Stranka(unittest.TestCase):
+    def test_vyber_mista_neroztahne_mobil(self):
+        html = (run.KOREN / "index.html").read_text(encoding="utf-8")
+        self.assertIn(".filters select{max-width:100%;min-width:0}", html)
+
+
 class Rozdeleni(unittest.TestCase):
     def test_tydny_a_prubezne(self):
         from nastroje import rozdel

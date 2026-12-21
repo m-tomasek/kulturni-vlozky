@@ -98,6 +98,7 @@ details.dlouhe[open]>summary .dayhead::after{content:"▾"}
 .filters .grow{flex:1 1 160px;min-width:140px}
 .filters input[type=search],.filters select{font-size:var(--s-1);padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
 .filters input[type=search]{width:100%}
+.filters select{max-width:100%;min-width:0} /* dlouhé názvy míst nesmí roztáhnout stránku na mobilu */
 .toggle{display:inline-flex;align-items:center;gap:6px;font-size:var(--s-1);color:var(--muted);cursor:pointer;white-space:nowrap}
 .toggle input{accent-color:var(--accent)}
 .more{display:none;font-size:var(--s-1);color:var(--muted);padding:4px 0}
