@@ -1,1 +1,3 @@
 # název url
+galaxie https://www.stanicegalaxie.cz/program
+galaxie-strana-robots https://www.stanicegalaxie.cz/robots.txt
