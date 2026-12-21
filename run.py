@@ -200,6 +200,8 @@ def slova(nazev):
 
 
 def podobne(a, b):
+    if norm(a) and norm(a) == norm(b):
+        return True  # úplně stejný název, i krátký („Akt“)
     sa, sb = slova(a), slova(b)
     if not sa or not sb:
         return False
@@ -684,7 +686,7 @@ def main(jen_chybne=False, jen=None):
             chyba = "zdroj nevrátil žádné akce (změnil se web?)"
         if chyba is None and sum(1 for a in budouci if not a["nazev"]) > len(budouci) / 2:
             chyba = "akce bez názvů – web se asi změnil"
-        if (chyba is None and not varovani and minule_pocet and minule_pocet >= 5 and len(budouci) < PAD_ZDROJE * minule_pocet
+        if (chyba is None and not preskocen and not varovani and minule_pocet and minule_pocet >= 5 and len(budouci) < PAD_ZDROJE * minule_pocet
                 and stav.get("varovani_behu", 0) < VAROVANI_MAX_BEHU):
             # po VAROVANI_MAX_BEHU bězích se nižší počet bere jako nový normál (konec sezóny apod.)
             varovani = f"jen {len(budouci)} akcí místo obvyklých {minule_pocet}"
@@ -711,7 +713,7 @@ def main(jen_chybne=False, jen=None):
                 ok_zdroje.add(zid)
             stav.pop("nefunguje_od", None)
             stav.update(ok=True, chyba=None, varovani=varovani, chyb_v_rade=0,
-                        pocet=len(budouci) if not varovani else (minule_pocet or len(budouci)),
+                        pocet=len(budouci) if not (varovani or preskocen) else (minule_pocet or len(budouci)),
                         posledni_ok=ted.isoformat(timespec="minutes"), posledni_pokus=ted.isoformat(timespec="minutes"))
         if not chyba and typy_zdroju[zid] != "agregator" and mekke.texty:
             zminene, chybi = kontrola_uplnosti(mekke.texty.values(), budouci, dnes, horizont)

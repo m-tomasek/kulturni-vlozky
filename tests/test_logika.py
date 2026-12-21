@@ -191,6 +191,48 @@ class CelyBeh(unittest.TestCase):
             self.assertEqual(len(akce["akce"]), 6)
 
 
+class OdmitnutyZdroj(unittest.TestCase):
+    def test_preskoceny_na_githubu_nehlasi_pokles(self):
+        """Web odmítá GitHub (403): zdroj se přeskočí, nevaruje o poklesu a pamatuje si minulý počet."""
+        import json
+        import tempfile
+        import types
+        from unittest import mock
+
+        import requests
+
+        def ziskej(stahni, zdroj, dnes):
+            r = requests.Response()
+            r.status_code = 403
+            raise requests.HTTPError(response=r)
+
+        with tempfile.TemporaryDirectory() as d:
+            slozka = pathlib.Path(d)
+            (slozka / "data").mkdir()
+            (slozka / "zdroje.yml").write_text(
+                "zdroje:\n  - {id: z, nazev: z, odmita_github: true, urls: ['https://z.cz/']}\n", encoding="utf-8")
+            (slozka / "pravidla.yml").write_text("{}", encoding="utf-8")
+            (slozka / "data" / "zdravi.json").write_text(
+                json.dumps({"z": {"ok": True, "pocet": 50, "varovani_behu": 3}}), encoding="utf-8")
+            with mock.patch.object(run, "KOREN", slozka), mock.patch.object(run, "DATA", slozka / "data"), \
+                    mock.patch.object(run, "nacti", lambda zid: types.SimpleNamespace(ziskej=ziskej)), \
+                    mock.patch.object(run, "vytvor_stahovac", lambda: None), \
+                    mock.patch.dict(run.os.environ, {"GITHUB_ACTIONS": "true"}), mock.patch("builtins.print"):
+                run.main()
+            z = json.loads((slozka / "data" / "zdravi.json").read_text(encoding="utf-8"))["z"]
+            self.assertEqual((z["varovani"], z["pocet"], z["hlasit"]), (None, 50, False))
+            self.assertEqual((slozka / "data" / "problemy.md").read_text(encoding="utf-8"), "")
+
+
+class KratkeNazvy(unittest.TestCase):
+    def test_stejny_kratky_nazev_je_tataz_akce(self):
+        for nazev in ("Akt", "The Act"):
+            v, _ = run.slouc({"web": [a("web", nazev, "Žižkovské divadlo J. C. – Hlavní sál")],
+                              "goout": [a("goout", nazev, "Žižkovské divadlo Járy Cimrmana")]},
+                             {"web": "primarni", "goout": "agregator"})
+            self.assertEqual(len(v), 1, nazev)
+
+
 class Rozdeleni(unittest.TestCase):
     def test_tydny_a_prubezne(self):
         from nastroje import rozdel
