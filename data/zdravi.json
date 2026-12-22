@@ -108,15 +108,15 @@
   "okno": 120
  },
  "kis": {
-  "chyb_v_rade": 1,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "chyb_v_rade": 0,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "KIŠ",
   "url": "https://www.tyrkis.cz/program",
   "pocet": 6,
-  "posledni_ok": "2026-12-22T12:36+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
@@ -129,10 +129,10 @@
    "do": "2027-06-15",
    "dnu_na_webu": 0,
    "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_priklad": [],
+   "podezreni": false
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-22"
+  "okno": 120
  },
  "x10": {
   "ok": true,
@@ -243,13 +243,13 @@
   "pauza_do": "2026-12-29"
  },
  "dejvicke": {
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 27,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "Dejvické divadlo",
   "url": "https://www.dejvickedivadlo.cz/program?m=12&r=2026",
   "varovani_behu": 0,
@@ -264,10 +264,10 @@
    "do": "2027-02-28",
    "dnu_na_webu": 0,
    "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_priklad": [],
+   "podezreni": false
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-22"
+  "okno": 120
  },
  "vysehrad": {
   "ok": true,
@@ -412,10 +412,10 @@
   "ok": false,
   "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
   "varovani": null,
-  "chyb_v_rade": 4,
+  "chyb_v_rade": 5,
   "pocet": 5,
   "posledni_ok": "2026-12-20T11:08+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "Stanice Galaxie",
   "url": "https://www.stanicegalaxie.cz/program",
   "varovani_behu": 0,
@@ -424,19 +424,18 @@
   "nefunguje_od": "2026-12-21"
  },
  "improliga": {
-  "chyb_v_rade": 1,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "chyb_v_rade": 0,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "Improliga",
   "url": "https://improliga.cz/kalendar-predstaveni/",
   "pocet": 5,
-  "posledni_ok": "2026-12-22T12:36+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
   "varovani_behu": 0,
   "hlasit": false,
-  "okno": 120,
-  "nefunguje_od": "2026-12-22"
+  "okno": 120
  },
  "bioctvrtky": {
   "ok": true,
@@ -502,13 +501,13 @@
   "pauza_do": "2026-12-29"
  },
  "kasarna": {
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 4,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "Kasárna Karlín",
   "url": "https://kasarnakarlin.cz/cs/program",
   "varovani_behu": 0,
@@ -523,10 +522,10 @@
    "do": "2027-04-12",
    "dnu_na_webu": 4,
    "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_priklad": [],
+   "podezreni": false
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-22"
+  "okno": 120
  },
  "dox": {
   "ok": true,
@@ -692,13 +691,13 @@
  "atlas": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 78,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "Kino Atlas",
   "url": "https://kinoatlaspraha.cz/",
   "goout": {
@@ -706,8 +705,7 @@
    "shoda": 0,
    "navic": 0
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-22"
+  "okno": 120
  },
  "sklep": {
   "varovani_behu": 0,
@@ -888,13 +886,13 @@
  "ceson": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 1,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "uplnost": {
    "akci": 1,
    "do": "2027-05-21",
@@ -909,7 +907,8 @@
     "2027-04-09",
     "2027-04-15",
     "2027-04-16"
-   ]
+   ],
+   "podezreni": false
   },
   "nazev": "Česká společnost pro ochranu netopýrů (ČESON)",
   "url": "https://www.ceson.org/akce_pro_verejnost.php",
@@ -918,8 +917,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-22"
+  }
  },
  "botanospol": {
   "varovani_behu": 0,
@@ -1185,20 +1183,21 @@
  },
  "upm": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 2,
+  "chyb_v_rade": 0,
   "pocet": 40,
-  "posledni_ok": "2026-12-21T12:48+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "uplnost": {
    "akci": 40,
    "do": "2027-03-31",
    "dnu_na_webu": 33,
    "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_priklad": [],
+   "podezreni": false
   },
   "nazev": "Uměleckoprůmyslové museum (jen architektura a příroda)",
   "url": "https://www.upm.cz/programy/",
@@ -1207,25 +1206,25 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-22"
+  }
  },
  "ghmp": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 33,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "uplnost": {
    "akci": 33,
    "do": "2027-03-06",
    "dnu_na_webu": 25,
    "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_priklad": [],
+   "podezreni": false
   },
   "nazev": "Galerie hl. m. Prahy (jen architektura a příroda, např. Bílkova vila)",
   "url": "https://www.ghmp.cz/doprovodne-akce/",
@@ -1234,40 +1233,39 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-22"
+  }
  },
  "praha1": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 11,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "Praha 1 – kalendář akcí (jen příroda a architektura)",
   "url": "https://www.praha1.cz/udalosti/",
-  "okno": 120,
-  "nefunguje_od": "2026-12-22"
+  "okno": 120
  },
  "fyzctvrtky": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 0,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "uplnost": {
    "akci": 0,
    "do": "-",
    "dnu_na_webu": 0,
    "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_priklad": [],
+   "podezreni": false
   },
   "nazev": "Fyzikální čtvrtky (FEL ČVUT)",
   "url": "https://www.aldebaran.cz/fyz_ctvrtky/",
@@ -1276,8 +1274,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-22"
+  }
  },
  "fa_cvut": {
   "varovani_behu": 0,
@@ -1396,14 +1393,14 @@
  },
  "atelier9": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 2,
+  "chyb_v_rade": 0,
   "pocet": 38,
-  "posledni_ok": "2026-12-21T12:48+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "uplnost": {
    "akci": 38,
    "do": "2027-05-29",
@@ -1413,7 +1410,8 @@
     "2027-01-24",
     "2027-04-04",
     "2027-04-18"
-   ]
+   ],
+   "podezreni": false
   },
   "nazev": "Ateliér 9 – kurzy hlasu, divadla, výtvarné tvorby",
   "url": "https://atelier9.cz/kalendar/",
@@ -1422,25 +1420,25 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-22"
+  }
  },
  "zivapedagogika": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 2,
+  "chyb_v_rade": 0,
   "pocet": 14,
-  "posledni_ok": "2026-12-21T12:48+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "uplnost": {
    "akci": 14,
    "do": "2027-05-24",
    "dnu_na_webu": 10,
    "chybi_dnu": 0,
-   "chybi_priklad": []
+   "chybi_priklad": [],
+   "podezreni": false
   },
   "nazev": "Ateliér živé pedagogiky a tvorby",
   "url": "https://zivapedagogika.eu/kalendar/",
@@ -1449,8 +1447,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-22"
+  }
  },
  "skola21": {
   "varovani_behu": 0,
@@ -1566,21 +1563,22 @@
  "mojedilna": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
-  "pocet": 8,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 7,
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "uplnost": {
-   "akci": 8,
-   "do": "2027-05-07",
+   "akci": 7,
+   "do": "2027-01-23",
    "dnu_na_webu": 7,
    "chybi_dnu": 1,
    "chybi_priklad": [
     "2027-01-06"
-   ]
+   ],
+   "podezreni": false
   },
   "nazev": "Moje dílna – keramika a výtvarné lekce",
   "url": "https://mojedilna.com/index.php/cs/courses",
@@ -1589,8 +1587,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-22"
+  }
  },
  "kurzyherectvi": {
   "chyb_v_rade": 0,
@@ -1856,13 +1853,13 @@
  "ponrepo": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
-  "pocet": 101,
-  "posledni_ok": "2026-12-22T12:36+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 7,
+  "posledni_ok": "2026-12-22T13:54+01:00",
+  "posledni_pokus": "2026-12-22T13:54+01:00",
   "nazev": "Kino Ponrepo (NFA)",
   "url": "https://www.nfa.cz/cs/kino-ponrepo/program/program",
   "okno": 120,
@@ -1871,7 +1868,14 @@
    "shoda": 0,
    "navic": 0
   },
-  "nefunguje_od": "2026-12-22"
+  "uplnost": {
+   "akci": 7,
+   "do": "2026-12-30",
+   "dnu_na_webu": 0,
+   "chybi_dnu": 0,
+   "chybi_priklad": [],
+   "podezreni": false
+  }
  },
  "wortner": {
   "varovani_behu": 0,
