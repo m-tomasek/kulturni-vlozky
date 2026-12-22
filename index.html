@@ -843,7 +843,10 @@ async function start(){
     const zpr=[], stari=META.vygenerovano?(Date.now()-new Date(META.vygenerovano))/36e5:999;
     if(stari>30) zpr.push(`<b>Data nejsou čerstvá</b> – poslední sběr proběhl před ${Math.round(stari/24)} dny.`);
     const spatne=Object.values(z).filter(x=>x.hlasit);   // jednodenní výpadek cizího webu se neukazuje
-    if(spatne.length) zpr.push(`<b>Nefunguje:</b> ${spatne.map(x=>`${esc(x.nazev)} (${esc(x.chyba||x.varovani)})`).join(", ")}`);
+    const vypis=l=>l.map(x=>`${esc(x.nazev)} (${esc(x.chyba||x.varovani)})`).join(", ");
+    const nejde=spatne.filter(x=>x.chyba), neuplne=spatne.filter(x=>!x.chyba);
+    if(nejde.length) zpr.push(`<b>Nefunguje:</b> ${vypis(nejde)}`);
+    if(neuplne.length) zpr.push(`<b>Možná neúplné:</b> ${vypis(neuplne)}`);
     if(zpr.length){const al=document.getElementById("alert");al.innerHTML=zpr.join("<br>");al.hidden=false;}
     document.getElementById("sources").innerHTML=Object.values(z).sort((a,b)=>a.nazev.localeCompare(b.nazev,"cs")).map(s=>
       `<li class="${s.ok?"":"bad"}"><a href="${odkaz(s.url)}" target="_blank" rel="noopener">${esc(s.nazev)}</a> <span class="mono"${s.pauza_do?` title="Web nás odmítá, další pokus ${kratce(s.pauza_do)}"`:""}>${s.pauza_do?"⏸":s.ok?s.pocet:"✕"}</span>${s.goout&&s.goout.z?` <span class="mono go" title="Z ${s.goout.z} akcí v příštích 3 týdnech jich ${s.goout.shoda} má i GoOut">GoOut ${Math.round(100*s.goout.shoda/s.goout.z)} %</span>`:""}</li>`).join("");
