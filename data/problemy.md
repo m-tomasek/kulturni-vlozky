@@ -1,1 +1,0 @@
-- **AtVU – kurzy figurální kresby (Letná)**: web vrací chybu 401 (nefunguje od 22. 12.) – https://www.atvu.cz/

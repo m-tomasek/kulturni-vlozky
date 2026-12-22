@@ -1477,11 +1477,11 @@
  },
  "atvu": {
   "varovani_behu": 0,
-  "hlasit": true,
-  "ok": false,
-  "chyba": "web vrací chybu 401",
+  "hlasit": false,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 0,
   "posledni_ok": "2026-12-22T12:36+01:00",
   "posledni_pokus": "2026-12-22T13:48+01:00",
@@ -1509,8 +1509,7 @@
    "shoda": 0,
    "navic": 0
   },
-  "pauza_do": "2026-12-29",
-  "nefunguje_od": "2026-12-22"
+  "pauza_do": "2026-12-29"
  },
  "atelier45": {
   "varovani_behu": 0,
