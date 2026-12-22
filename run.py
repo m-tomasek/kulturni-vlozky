@@ -128,6 +128,8 @@ def kontrola_uplnosti(texty, akce, dnes, do):
             # jen viditelný text a obsah skriptů (JSON-LD); atributy jako <time datetime> v kalendářních
             # lištách by hlásily dny, na kterých nic není
             s = BeautifulSoup(t, "lxml")
+            for x in s.select("select, form label"):
+                x.decompose()  # výběr termínu v přihlášce jen opakuje program
             t = s.get_text(" ") + " ".join(x.string or "" for x in s.find_all("script"))
         zminene |= data_v_textu(t, dnes, do)
         s_rokem |= data_v_textu(t, dnes, do, True)
