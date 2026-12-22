@@ -1,6 +1,7 @@
 # název url
-c-vypis-divadlo https://www.colosseumticket.cz/cs/vypis-akci/divadlo
-c-vypis-hudba https://www.colosseumticket.cz/cs/vypis-akci/hudba
-c-titul https://www.colosseumticket.cz/cs/akce/ePke3KUCRVGFWW1XO1zVFA-cena-za-neznost
-c-sitemap-title-feed https://colosseumticket.cz/sitemap-title.xml
-n-program https://www.nfa.cz/cs/kino-ponrepo/program/program
+d-page2 https://www.colosseumticket.cz/cs/vypis-akci/divadlo?page=2
+d-from https://www.colosseumticket.cz/cs/vypis-akci/divadlo?from=15
+d-size https://www.colosseumticket.cz/cs/vypis-akci/divadlo?size=100
+d-praha https://www.colosseumticket.cz/cs/vypis-akci/divadlo/praha
+d-filter-feed https://colosseumticket.cz/sitemap-filter.xml
+d-kat-feed https://colosseumticket.cz/sitemap-category.xml
