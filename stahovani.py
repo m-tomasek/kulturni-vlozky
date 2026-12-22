@@ -17,7 +17,7 @@ import requests
 UA = "Mozilla/5.0 (X11; Linux x86_64) KulturniVlozky/1.0 (+https://gitlab.com/michal.tomasek/kulturni-vlozky)"
 JMENO = "kulturnivlozky"  # jméno, pod kterým se hledají pravidla v robots.txt
 PAUZA = (0.2, 0.6)        # sekundy mezi začátky dotazů na jeden web (delší Crawl-delay má přednost)
-LIMIT = (10, 30)          # čekání na spojení / na odpověď
+LIMIT = (30, 30)          # čekání na spojení / na odpověď
 # Oficiální rozhraní určená pro programy: robots.txt tu míří na vyhledávače, ne na odběr dat.
 #   calendar.google.com – veřejný kalendář ve formátu iCal, který pořadatel nabízí k odběru
 ROZHRANI = {"calendar.google.com"}

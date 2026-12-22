@@ -184,7 +184,12 @@ class CelyBeh(unittest.TestCase):
             self.assertEqual(sorted({a["zdroj"] for a in akce["akce"]}), ["dobry", "kolisavy"])
             self.assertTrue(zdravi["kolisavy"]["ok"])
             self.assertEqual((zdravi["mrtvy"]["ok"], zdravi["mrtvy"]["hlasit"], problemy.strip()), (False, False, ""))
-            # druhý den po sobě už se mrtvý zdroj hlásí
+            # další běh týž den nic nemění, druhý den po sobě už se mrtvý zdroj hlásí
+            _, zdravi, _ = self.beh(slozka, {})
+            self.assertFalse(zdravi["mrtvy"]["hlasit"])
+            soubor = slozka / "data" / "zdravi.json"
+            soubor.write_text(soubor.read_text(encoding="utf-8").replace(
+                f'"nefunguje_od": "{dt.date.today()}"', f'"nefunguje_od": "{dt.date.today() - dt.timedelta(days=1)}"'), encoding="utf-8")
             akce, zdravi, problemy = self.beh(slozka, {})
             self.assertTrue(zdravi["mrtvy"]["hlasit"])
             self.assertIn("mrtvy", problemy)

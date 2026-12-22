@@ -32,7 +32,7 @@ DATA = KOREN / "data"
 PRAHA = ZoneInfo("Europe/Prague")
 ZMIZELA_ZRUSENO_PO = 3      # po kolika bězích bez akce ve zdroji ji odstranit
 ZMIZELA_OZNACIT_PO = 2      # od kolika běhů ukazovat „zrušeno?“
-HLASIT_PO = 2               # výpadek webu se hlásí až při tolikátém neúspěšném běhu po sobě
+HLASIT_PO = 2               # podezřelý pokles počtu akcí se hlásí až při tolikátém běhu po sobě
 VAROVANI_MAX_BEHU = 4       # kolik běhů po sobě hlásit podezřele nízký počet, než se přijme jako nový normál
 PAUZA_ODMITNUTI = 7         # na kolik dní se pozastaví zdroj, jehož web nás odmítl (401, 403)
 PAD_ZDROJE = 0.4            # zdroj vrátil méně než 40 % akcí oproti minule → problém
@@ -548,7 +548,8 @@ def stahni_zdroj(z, zz, stahni, dnes):
         sitova = e.response is None or e.response.status_code >= 500 or e.response.status_code == 408
         kod = e.response.status_code if e.response is not None else "?"
         surove, chyba = [], f"web vrací chybu {kod}" + (" (stránka zmizela nebo se přesunula)" if kod == 404 else "")
-    except (requests.ConnectionError, requests.Timeout):
+    except (requests.ConnectionError, requests.Timeout) as e:
+        print(f"{z['id']}: {str(e)[:300]}", file=sys.stderr)
         sitova = True
         surove, chyba = [], "web je nedostupný (neodpovídá)"
     except Exception as e:  # noqa: BLE001
@@ -639,10 +640,11 @@ def main(jen_chybne=False, jen=None):
         if not zdravi.get(zid, {}).get("posledni_ok"):
             nove_zdroje.add(zid)
         stav = zdravi.get(zid, {})
-        if not druhy_pokus and zid in predem:
-            surove, chyba, sitova, mekke, trvani = predem.pop(zid)
-        else:
-            surove, chyba, sitova, mekke, trvani = stahni_zdroj(z, zz, stahni, dnes)
+        if druhy_pokus and zid not in predem:  # druhé pokusy jsou na konci fronty – také všechny najednou
+            with ThreadPoolExecutor(max_workers=SOUBEZNE) as ex:
+                znovu = {x["id"]: ex.submit(stahni_zdroj, x, pripravene[x["id"]], stahni, dnes) for x, _ in fronta[i - 1:]}
+                predem = {k: f.result() for k, f in znovu.items()}
+        surove, chyba, sitova, mekke, trvani = predem.pop(zid)
         if chyba and chyba.startswith(("web vrací chybu 401", "web vrací chybu 403")) and z.get("odmita_github") \
                 and os.environ.get("GITHUB_ACTIONS"):
             # web odmítá servery GitHubu (z GitLabu funguje) – v kopii na GitHubu se jen přeskočí, nehlásí se
@@ -686,7 +688,7 @@ def main(jen_chybne=False, jen=None):
             od = dt.date.fromisoformat(stav["nefunguje_od"]).strftime("%-d. %-m.")
             # jednodenní výpadek cizího webu není důvod k poplachu (akce zůstávají); hlásí se až druhý den po sobě.
             # Chyba ve čtení (web se změnil) se hlásí hned – tu musí někdo opravit.
-            stav["hlasit"] = not (sitova or "chybu 429" in chyba) or stav["chyb_v_rade"] >= HLASIT_PO
+            stav["hlasit"] = not (sitova or "chybu 429" in chyba) or stav["nefunguje_od"] < dnes.isoformat()
             if stav["hlasit"]:
                 problemy.append(f"- **{z['nazev']}**: {chyba} (nefunguje od {od}) – {stav['url'] if stav.get('url') else zz['urls'][0]}")
             else:
