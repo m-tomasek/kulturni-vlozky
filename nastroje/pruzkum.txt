@@ -1,11 +1,6 @@
 # název url
-c-home https://www.colosseumticket.cz/cs
-c-divadlo https://www.colosseumticket.cz/cs/divadlo
-c-kategorie https://www.colosseumticket.cz/cs/kategorie/divadlo
-c-sitemap-feed https://colosseumticket.cz/sitemap.xml
-r-events https://www.galerierudolfinum.cz/cs/events/
-r-program https://www.galerierudolfinum.cz/cs/program/
-f-kal https://www.fa.cvut.cz/cs/aktualne/kalendar
-s-program https://www.slampoetry.cz/c/program
-p-shop-robots https://shop.planetum.cz/robots.txt
-p-nominatim https://nominatim.openstreetmap.org/robots.txt
+c-vypis-divadlo https://www.colosseumticket.cz/cs/vypis-akci/divadlo
+c-vypis-hudba https://www.colosseumticket.cz/cs/vypis-akci/hudba
+c-titul https://www.colosseumticket.cz/cs/akce/ePke3KUCRVGFWW1XO1zVFA-cena-za-neznost
+c-sitemap-title-feed https://colosseumticket.cz/sitemap-title.xml
+n-program https://www.nfa.cz/cs/kino-ponrepo/program/program
