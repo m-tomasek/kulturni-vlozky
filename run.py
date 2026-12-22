@@ -594,6 +594,20 @@ def stahni_zdroj(z, zz, stahni, dnes):
     return surove, chyba, sitova, mekke, time.monotonic() - zacatek
 
 
+def trvajici_problemy(zdravi, ctene):
+    """Částečný běh (--jen): dřív hlášené problémy nenačítaných zdrojů platí dál (jinak by se issue samo zavřelo)."""
+    radky = []
+    for zid, s in zdravi.items():
+        if zid in ctene or not s.get("hlasit"):
+            continue
+        if s.get("chyba"):
+            od = dt.date.fromisoformat(s["nefunguje_od"]).strftime("%-d. %-m.")
+            radky.append(f"- **{s.get('nazev', zid)}**: {s['chyba']} (nefunguje od {od}) – {s.get('url', '')}")
+        elif s.get("varovani"):
+            radky.append(f"- **{s.get('nazev', zid)}**: {s['varovani']} – možná se změnil web")
+    return radky
+
+
 def main(jen_chybne=False, jen=None):
     """jen_chybne=True: dosběr – znovu se načtou jen zdroje, které při posledním běhu selhaly nebo hlásily
     varování; akce ostatních zdrojů zůstanou, jak byly (jejich weby se znovu nestahují).
@@ -810,6 +824,7 @@ def main(jen_chybne=False, jen=None):
     uloz_json(DATA / "zdravi.json", zdravi)
     uloz_json(DATA / "mista.json", mista_cache)
     uloz_json(DATA / "polohy.json", polohy_cache)
+    problemy += trvajici_problemy(zdravi, {z["id"] for z, _ in fronta})
     (DATA / "problemy.md").write_text("\n".join(problemy) + ("\n" if problemy else ""), encoding="utf-8")
 
     print(json.dumps(meta["statistika"], ensure_ascii=False, indent=1))
