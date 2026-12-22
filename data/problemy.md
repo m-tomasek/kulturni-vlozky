@@ -1,3 +1,1 @@
-- **Žižkovské divadlo Járy Cimrmana**: jen 0 akcí místo obvyklých 159 – možná se změnil web
 - **Stanice Galaxie**: zdroj nevrátil žádné akce (změnil se web?) (nefunguje od 21. 12.) – https://www.stanicegalaxie.cz/program
-- **Rock Café**: jen 0 akcí místo obvyklých 51 – možná se změnil web
