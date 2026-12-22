@@ -409,19 +409,18 @@
   "okno": 120
  },
  "galaxie": {
-  "ok": false,
-  "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
-  "varovani": null,
-  "chyb_v_rade": 5,
+  "ok": true,
+  "chyba": null,
+  "varovani": "jen 0 akcí místo obvyklých 5",
+  "chyb_v_rade": 0,
   "pocet": 5,
-  "posledni_ok": "2026-12-20T11:08+01:00",
-  "posledni_pokus": "2026-12-22T13:54+01:00",
+  "posledni_ok": "2026-12-22T14:02+01:00",
+  "posledni_pokus": "2026-12-22T14:02+01:00",
   "nazev": "Stanice Galaxie",
   "url": "https://www.stanicegalaxie.cz/program",
-  "varovani_behu": 0,
-  "hlasit": true,
-  "okno": 120,
-  "nefunguje_od": "2026-12-21"
+  "varovani_behu": 1,
+  "hlasit": false,
+  "okno": 120
  },
  "improliga": {
   "chyb_v_rade": 0,
@@ -954,8 +953,8 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 11,
-  "posledni_ok": "2026-12-22T13:48+01:00",
-  "posledni_pokus": "2026-12-22T13:48+01:00",
+  "posledni_ok": "2026-12-22T14:02+01:00",
+  "posledni_pokus": "2026-12-22T14:02+01:00",
   "uplnost": {
    "akci": 11,
    "do": "2027-01-18",

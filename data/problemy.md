@@ -1,2 +1,1 @@
-- **Stanice Galaxie**: zdroj nevrátil žádné akce (změnil se web?) (nefunguje od 21. 12.) – https://www.stanicegalaxie.cz/program
 - **AtVU – kurzy figurální kresby (Letná)**: web vrací chybu 401 (nefunguje od 22. 12.) – https://www.atvu.cz/
