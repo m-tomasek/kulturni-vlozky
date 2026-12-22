@@ -171,6 +171,7 @@ zdroje:
     nazev: Kino Ponrepo (NFA)
     typ: primarni
     aktivni: true
+    muze_byt_prazdny: true   # konec měsíce
     web: https://www.nfa.cz/cs/kino-ponrepo/program/program
     urls:
       - https://www.nfa.cz/cs/kino-ponrepo/program/program
@@ -188,11 +189,16 @@ zdroje:
     typ: primarni
     aktivni: true
     scraper: obecny
-    format: ics
+    blok: "div.type-tribe_events"   # iCal web robotům zakazuje, měsíční přehledy ne
+    nazev_css: "h1 a"
+    datum: ".meta .pull-left"
+    datum_lomitka: true
+    muze_byt_prazdny: true
     misto: Galerie Rudolfinum
     web: https://www.galerierudolfinum.cz/cs/events
     urls:
-      - https://www.galerierudolfinum.cz/cs/events/?ical=1
+      - https://www.galerierudolfinum.cz/cs/events/{rok}-{mesic2}/
+      - https://www.galerierudolfinum.cz/cs/events/{rok+1m}-{mesic2+1m}/
 
   - id: reduta
     nazev: Reduta Jazz Club
@@ -313,7 +319,7 @@ zdroje:
   - id: bzuk
     nazev: Botanická zahrada PřF UK (Na Slupi)
     typ: primarni
-    aktivni: true
+    aktivni: false   # robots.txt zakazuje celý web
     tema: priroda
     muze_byt_prazdny: true  # roční program; nový rok se na webu objeví až po vydání
     web: https://bz-uk.cz/aktivity-v-zahrade/kalendar-akci
@@ -504,13 +510,20 @@ zdroje:
     typ: primarni
     aktivni: true
     scraper: obecny
-    format: ics
+    blok: "div.modal-event"   # stažení celého kalendáře (?export) web robotům zakazuje, stránku ne
+    nazev_css: h2
+    datum: ".modal-event-date"
+    datum_lomitka: true
+    misto_css: ".modal-event-location p:not(.modal-event-title)"
+    odkaz: "a.zadny"   # odkaz = kotva akce na stránce
+    vynechat_jen_nazev: true
+    castecny: true
     tema: architektura
     misto: "Fakulta architektury ČVUT"
     vynechat: "volby|zasedání|shromáždění|odevzdání|přihláš|přihlaš|zkouš|prázdnin|ateliérový týden|obhajob|kontrola|zveřejnění|termín|jóga|přijímac|test|imatrikul|promoce|zápis|semestr|výpis|výuk|děkansk|rektorsk|státnic|podávání"
     web: https://www.fa.cvut.cz/cs/aktualne/kalendar
     urls:
-      - https://www.fa.cvut.cz/cs/aktualne/kalendar?export=true
+      - https://www.fa.cvut.cz/cs/aktualne/kalendar
 
   - id: avu
     nazev: Akademie výtvarných umění
@@ -571,10 +584,6 @@ zdroje:
     nazev: AtVU – kurzy figurální kresby (Letná)
     typ: primarni
     aktivni: true
-    scraper: textove
-    bloky: "(ZIMNÍ|JARNÍ|LETNÍ|PODZIMNÍ) KURZY"
-    nazev_akce: "Kurz figurální kresby (AtVU)"
-    misto: "AtVU, Milady Horákové 56, Praha 7"
     muze_byt_prazdny: true
     urls:
       - https://www.atvu.cz/
@@ -826,7 +835,24 @@ zdroje:
     dni: 120
     web: https://www.colosseumticket.cz/
     urls:
-      - https://www.colosseumticket.cz/api/title
+      - https://www.colosseumticket.cz/cs/vypis-akci/divadlo/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/divadlo/balet/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/divadlo/cinohra/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/divadlo/komedie/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/divadlo/multizanrove/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/divadlo/opera/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/divadlo/tanec/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/festival/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/hudba/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/hudba/hudebni-predstaveni/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/hudba/klasicka-hudba/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/hudba/koncert/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/muzikal/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/muzikal/muzikal/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/muzikal/rockova-opera/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/ostatni/praha
+      - https://www.colosseumticket.cz/cs/vypis-akci/ostatni/talk-show/praha
+      - https://www.colosseumticket.cz/cs/vysledky-vyhledavani/praha
 
   - id: aerofilms
     nazev: Aerofilms (filmy a přenosy v kinech)

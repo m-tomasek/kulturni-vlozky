@@ -304,7 +304,7 @@ class Uplnost(unittest.TestCase):
                 '<script type="application/ld+json">{"startDate":"2026-12-20T19:00"}</script> 1.1.2020</div>')
         akce = [a("x", "Film", "S", datum="2026-12-10")]
         self.assertEqual(run.kontrola_uplnosti([html], akce, D, D + dt.timedelta(days=120)),
-                         (3, ["2026-12-12", "2026-12-20"]))
+                         (3, ["2026-12-12", "2026-12-20"], False))
 
 
 class KinoAtlas(unittest.TestCase):

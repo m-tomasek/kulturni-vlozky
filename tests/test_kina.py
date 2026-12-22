@@ -30,9 +30,9 @@ class Kina(unittest.TestCase):
              '<div class="event-item__details"><p>USA 1954 / české / DCP / English Friendly</p></div>'
              '<div class="event-item__btn-wrap"><a href="https://goout.net/x">Koupit lístek</a></div></div></div>')
         urls = []
-        a = ponrepo.ziskej(lambda u: urls.append(u) or (h if u.endswith("2026-11") else ""),
+        a = ponrepo.ziskej(lambda u: urls.append(u) or h,
                            {"urls": ["https://www.nfa.cz/cs/kino-ponrepo/program/program"]}, D)
-        self.assertEqual([u[-7:] for u in urls], ["2026-11", "2026-12", "2027-01"])
+        self.assertEqual(urls, ["https://www.nfa.cz/cs/kino-ponrepo/program/program"])  # ?month= web zakazuje
         self.assertEqual([(x["datum"], x["cas"], x["nazev"], x["misto"], x["znacky"]) for x in a],
                          [("2026-11-25", "20:30", "Okno do dvora", "Kino Ponrepo", "english friendly")])
         self.assertEqual(a[0]["url"], "https://www.nfa.cz/cs/2-x?screening=3")
@@ -57,7 +57,8 @@ class Kina(unittest.TestCase):
                 {"id": "e2", "start": "2026-12-11T19:30:00+01:00", "venue": {"title": "X", "municipality": {"title": "Brno"}}}]},
             {"id": "2", "slug": "p", "title": "Prohlídka", "category": [{"slug": "prohlidky", "title": "Prohlídky"}],
              "events": [{"id": "e3", "start": "2026-12-10T10:00:00+01:00", "venue": praha}]}]}
-        a = colosseum.ziskej(lambda u: json.dumps(d), {"urls": ["x"], "dni": 60, "kategorie": ["divadlo"]}, D)
+        html = f'<script>self.__next_f.push([1,"{json.dumps(json.dumps({"titles": d}))[1:-1]}"])</script>'
+        a = colosseum.ziskej(lambda u: html, {"urls": ["x"], "dni": 60}, D)
         self.assertEqual(len(a), 1)
         self.assertEqual((a[0]["cas"], a[0]["konec_cas"], a[0]["stav"], a[0]["cena"], a[0]["typ"]),
                          ("19:30", "21:15", "vyprodano", "890 Kč", "divadlo"))

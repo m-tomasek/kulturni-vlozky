@@ -12,11 +12,9 @@ import os
 import pathlib
 import re
 import sys
-import threading
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import parse_qsl, urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -27,15 +25,16 @@ from nastroje.snapshot import rozbal
 import geo
 from scrapers import nacti
 from scrapers.spolecne import bez_diakritiky, norm
+from stahovani import UA, ZakazRobotu, vytvor_stahovac
 
 KOREN = pathlib.Path(__file__).resolve().parent
 DATA = KOREN / "data"
-UA = "Mozilla/5.0 (X11; Linux x86_64) KulturniVlozky/1.0 (+https://gitlab.com/michal.tomasek/kulturni-vlozky)"
 PRAHA = ZoneInfo("Europe/Prague")
 ZMIZELA_ZRUSENO_PO = 3      # po kolika bězích bez akce ve zdroji ji odstranit
 ZMIZELA_OZNACIT_PO = 2      # od kolika běhů ukazovat „zrušeno?“
 HLASIT_PO = 2               # výpadek webu se hlásí až při tolikátém neúspěšném běhu po sobě
 VAROVANI_MAX_BEHU = 4       # kolik běhů po sobě hlásit podezřele nízký počet, než se přijme jako nový normál
+PAUZA_ODMITNUTI = 7         # na kolik dní se pozastaví zdroj, jehož web nás odmítl (401, 403)
 PAD_ZDROJE = 0.4            # zdroj vrátil méně než 40 % akcí oproti minule → problém
 
 STOP = {"a", "v", "ve", "na", "do", "s", "se", "z", "the", "of", "and", "i", "u", "k", "o"}
@@ -59,64 +58,6 @@ def uloz_akce(cesta, meta, akce):
     radky = ",\n".join(json.dumps(a, ensure_ascii=False, separators=(",", ":")) for a in akce)
     cesta.write_text('{"meta":' + json.dumps(meta, ensure_ascii=False) + ',\n"akce":[\n' + radky + "\n]}\n",
                      encoding="utf-8")
-
-
-# Některé weby (ochrana proti botům, CDN) odmítají neznámého „robota“ chybou 403/429/503, i když stránka
-# normálně funguje (některé i 401). U takového webu se zkusí znovu hlavičky běžného prohlížeče a pro zbytek běhu se drží.
-PROHLIZEC = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
-    "Accept-Language": "cs-CZ,cs;q=0.9,en;q=0.6",
-}
-ODMITNUTI = (401, 403, 406, 429, 503)
-
-
-def vytvor_stahovac():
-    # Zdroje se stahují souběžně (viz SOUBEZNE): každé vlákno má vlastní spojení (Session není
-    # mezi vlákny bezpečná), mezipaměť stránek je společná.
-    mistni = threading.local()
-
-    def sezeni_vlakna():
-        if not hasattr(mistni, "s"):
-            mistni.s = requests.Session()
-            mistni.s.headers["User-Agent"] = UA
-        return mistni.s
-
-    cache = {}
-    jako_prohlizec = set()  # weby, které chtějí hlavičky prohlížeče
-
-    def stahni(url):
-        if url in cache:
-            return cache[url]
-        posledni = None
-        for pokus in range(3):
-            host = urlsplit(url[5:].strip() if url.startswith("POST ") else url).netloc
-            hlavicky = PROHLIZEC if host in jako_prohlizec else {}
-            try:
-                if url.startswith("POST "):  # "POST adresa?parametry" – web načítá program formulářem
-                    u = urlsplit(url[5:].strip())
-                    r = sezeni_vlakna().post(f"{u.scheme}://{u.netloc}{u.path}", data=parse_qsl(u.query, keep_blank_values=True),
-                                    headers={**hlavicky, "X-Requested-With": "XMLHttpRequest"}, timeout=30)
-                else:
-                    r = sezeni_vlakna().get(url, headers=hlavicky, timeout=30)
-                r.raise_for_status()
-                r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else r.apparent_encoding
-                cache[url] = r.text
-                return r.text
-            except requests.RequestException as e:
-                posledni = e
-                kod = getattr(getattr(e, "response", None), "status_code", None)
-                if kod in ODMITNUTI and host not in jako_prohlizec:
-                    jako_prohlizec.add(host)
-                    print(f"{host}: chyba {kod}, zkouším hlavičky prohlížeče", file=sys.stderr)
-                    continue
-                if kod is not None and 400 <= kod < 500 and kod not in (408, 429):
-                    break  # chyba na naší straně (404, 403…) – opakování nepomůže
-                if pokus < 2:
-                    time.sleep(2 * (pokus + 1))
-        raise posledni
-
-    return stahni
 
 
 def mekky_stahovac(stahni, adresy):
@@ -149,13 +90,15 @@ _MESICE_G = ["ledna", "února", "března", "dubna", "května", "června", "červ
              "listopadu", "prosince"]
 
 
-def data_v_textu(text, dnes, do):
+def data_v_textu(text, dnes, do, jen_s_rokem=False):
     """Budoucí data (do horizontu), která stránka zmiňuje – z textu i z atributů (JSON-LD, datetime=…)."""
     vysledek = set()
 
     def pridej(r, m, d):
         try:
             if r is None:
+                if jen_s_rokem:
+                    return
                 x = dt.date(dnes.year, m, d)
                 if x < dnes - dt.timedelta(days=1):
                     x = dt.date(dnes.year + 1, m, d)
@@ -177,8 +120,9 @@ def data_v_textu(text, dnes, do):
 
 def kontrola_uplnosti(texty, akce, dnes, do):
     """Porovná data zmíněná na stránkách programu s daty akcí, které z nich čtečka vytáhla.
-    Vrací (počet zmíněných dnů, chybějící dny). Chybějící dny = čtečka možná něco přehlíží."""
-    zminene = set()
+    Vrací (počet zmíněných dnů, chybějící dny, podezření). Chybějící dny = čtečka možná něco přehlíží.
+    Podezření = chybí aspoň 8 dnů uvedených i s rokem a je to většina (data bez roku bývají stará)."""
+    zminene, s_rokem = set(), set()
     for t in texty:
         if t.lstrip()[:1] == "<":
             # jen viditelný text a obsah skriptů (JSON-LD); atributy jako <time datetime> v kalendářních
@@ -186,13 +130,15 @@ def kontrola_uplnosti(texty, akce, dnes, do):
             s = BeautifulSoup(t, "lxml")
             t = s.get_text(" ") + " ".join(x.string or "" for x in s.find_all("script"))
         zminene |= data_v_textu(t, dnes, do)
+        s_rokem |= data_v_textu(t, dnes, do, True)
     mame = set()
     for a in akce:
         d0 = dt.date.fromisoformat(a["datum"])
         d1 = dt.date.fromisoformat(a.get("konec_datum") or a["datum"])
         for k in range(min((d1 - d0).days, 400) + 1):
             mame.add((d0 + dt.timedelta(days=k)).isoformat())
-    return len(zminene), sorted(zminene - mame)
+    chybi = s_rokem - mame
+    return len(zminene), sorted(zminene - mame), len(chybi) >= 8 and len(chybi) > len(s_rokem) / 2
 
 
 def slova(nazev):
@@ -448,9 +394,20 @@ def slouc(akce_podle_zdroje, typy_zdroju):
 
 # ---------------------------------------------------------------- porovnání s minulým během
 
-def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agregatory=()):
+def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agregatory=(), overeno=None):
+    """overeno = {zdroj: funkce(akce) -> bool}: zdroj ukazuje jen část programu; akci, kterou funkce nepotvrdí,
+    jsme dnes nemohli vidět, takže její nepřítomnost nic neznamená a zůstává uložená."""
     dnes_s = dnes.isoformat()
-    min_podle_id = {a["id"]: a for a in minule}
+    overeno = overeno or {}
+    # stejný film ve stejný čas ve dvou kinech má stejné id – takové akce se rozlišují podle místa
+    min_podle_id, pocet_id = {}, {}
+    for b in minule:
+        min_podle_id.setdefault(b["id"], []).append(b)
+    for a in nove:
+        pocet_id[a["id"]] = pocet_id.get(a["id"], 0) + 1
+
+    def nevideli(b):
+        return b["zdroj"] in overeno and not overeno[b["zdroj"]](b)
     pouzite = set()
     vysledek, statistika = [], {"nove": 0, "zmeny": 0, "presuny": 0, "zmizele": 0, "odstranene": 0}
 
@@ -461,11 +418,16 @@ def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agreg
 
     nesparovane = []
     for a in nove:
-        b = min_podle_id.get(a["id"])
-        if b:
-            pouzite.add(b["id"])
-            a["poprve_videno"] = b.get("poprve_videno", dnes_s)
-            a["zmeny"] = b.get("zmeny", [])
+        stejne = min_podle_id.get(a["id"])
+        if stejne:
+            pouzite.add(a["id"])
+            jedna = len(stejne) == 1 and pocet_id[a["id"]] == 1
+            b = stejne[0] if jedna else next((x for x in stejne if x.get("misto") == a["misto"]), None)
+            a["poprve_videno"] = (b or stejne[0]).get("poprve_videno", dnes_s)
+            a["zmeny"] = [z for z in (b or {}).get("zmeny", []) if jedna or not z["co"].startswith("změna místa")]
+            if b is None:  # totéž přibylo na dalším místě
+                vysledek.append(a)
+                continue
             if b.get("stav") != a["stav"] and b.get("stav") and a["stav"] != "neznamo":
                 popis = {"vyprodano": "vyprodáno", "volno": "vstupenky znovu k dispozici",
                          "zruseno": "zrušeno", "posledni": "poslední vstupenky"}.get(a["stav"], a["stav"])
@@ -519,7 +481,7 @@ def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agreg
 
     # přesuny: stejná akce stejného zdroje s jiným datem/časem, starý termín zmizel
     zbyle_minule = [b for b in minule if b["id"] not in pouzite and b["zdroj"] in ok_zdroje
-                    and (b.get("konec_datum") or b["datum"]) >= dnes_s]
+                    and not nevideli(b) and (b.get("konec_datum") or b["datum"]) >= dnes_s]
     for a in nesparovane:
         kandidati = [b for b in zbyle_minule if b["zdroj"] == a["zdroj"] and norm(b["nazev"]) == norm(a["nazev"])
                      and b["id"] not in pouzite
@@ -550,8 +512,8 @@ def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agreg
             continue  # proběhla
         if b.get("cas") and nahrazena(b):
             continue  # akci teď přináší jiný zdroj
-        if b["zdroj"] not in ok_zdroje:
-            vysledek.append(b)  # zdroj se dnes nenačetl – nic nesoudíme
+        if b["zdroj"] not in ok_zdroje or nevideli(b):
+            vysledek.append(b)  # zdroj se dnes nenačetl nebo tuhle část programu neukazuje – nic nesoudíme
             continue
         b["chybi_behu"] = b.get("chybi_behu", 0) + 1
         if b["chybi_behu"] >= ZMIZELA_ZRUSENO_PO:
@@ -560,7 +522,7 @@ def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agreg
         statistika["zmizele"] += 1
         vysledek.append(b)
     for a in vysledek:
-        if a["id"] in {x["id"] for x in nove}:
+        if a["id"] in pocet_id:
             a["chybi_behu"] = 0
     return vysledek, statistika
 
@@ -580,8 +542,10 @@ def stahni_zdroj(z, zz, stahni, dnes):
         chyba = None
         if mekke.chyby and not mekke.uspechy:
             raise mekke.chyby[0][1]
+    except ZakazRobotu:
+        surove, chyba = [], "web tuto stránku robotům zakazuje (robots.txt)"
     except requests.HTTPError as e:
-        sitova = e.response is None or e.response.status_code >= 500 or e.response.status_code in (408, 429)
+        sitova = e.response is None or e.response.status_code >= 500 or e.response.status_code == 408
         kod = e.response.status_code if e.response is not None else "?"
         surove, chyba = [], f"web vrací chybu {kod}" + (" (stránka zmizela nebo se přesunula)" if kod == 404 else "")
     except (requests.ConnectionError, requests.Timeout):
@@ -650,6 +614,11 @@ def main(jen_chybne=False, jen=None):
             return 1
         fronta = [(z, d) for z, d in fronta if z["id"] in jen]
         print("Jen zdroje: " + ", ".join(z["id"] for z, _ in fronta))
+    # Web, který nás odmítl, má pauzu (401/403 týden, 429 do zítřka); jeho akce zatím zůstávají, jak byly.
+    pauza = {z["id"] for z, _ in fronta if zdravi.get(z["id"], {}).get("pauza_do", "") > dnes.isoformat()}
+    if pauza:
+        print("Pozastavené zdroje: " + ", ".join(sorted(pauza)))
+        fronta = [(z, d) for z, d in fronta if z["id"] not in pauza]
     # Stažení všech zdrojů najednou (SOUBEZNE vláken; každý web dostane jen jedno spojení, jako dřív).
     # Zpracování výsledků pak běží postaru po jednom zdroji ve stálém pořadí – výsledek je stejný,
     # jen se nečeká, až odpoví web po webu. Druhý pokus po síťové chybě běží na konci, jako dřív.
@@ -680,7 +649,13 @@ def main(jen_chybne=False, jen=None):
             print(f"{zid}: {chyba} – web odmítá GitHub, přeskakuji", file=sys.stderr)
             surove, chyba, sitova = [], None, False
             z = {**z, "muze_byt_prazdny": True}
+            stav["pauza_do"] = (dnes + dt.timedelta(days=PAUZA_ODMITNUTI)).isoformat()
             preskocen = True  # akce ze zdroje na GitHubu zůstanou, jak byly; nic se nepovažuje za zrušené
+        else:
+            stav.pop("pauza_do", None)
+            dni = PAUZA_ODMITNUTI if chyba and re.search(r"chybu 40[13]", chyba) else 1 if chyba and "chybu 429" in chyba else 0
+            if dni:
+                stav["pauza_do"] = (dnes + dt.timedelta(days=dni)).isoformat()
         casy[zid] = casy.get(zid, 0) + trvani
         if chyba and sitova and not druhy_pokus:
             print(f"{zid}: {chyba} – zkusím znovu na konci běhu", file=sys.stderr)
@@ -700,7 +675,7 @@ def main(jen_chybne=False, jen=None):
             chyba = "zdroj nevrátil žádné akce (změnil se web?)"
         if chyba is None and sum(1 for a in budouci if not a["nazev"]) > len(budouci) / 2:
             chyba = "akce bez názvů – web se asi změnil"
-        if (chyba is None and not preskocen and not varovani and minule_pocet and minule_pocet >= 5 and len(budouci) < PAD_ZDROJE * minule_pocet
+        if (chyba is None and not preskocen and not varovani and "_overeno" not in zz and minule_pocet and minule_pocet >= 5 and len(budouci) < PAD_ZDROJE * minule_pocet
                 and stav.get("varovani_behu", 0) < VAROVANI_MAX_BEHU):
             # po VAROVANI_MAX_BEHU bězích se nižší počet bere jako nový normál (konec sezóny apod.)
             varovani = f"jen {len(budouci)} akcí místo obvyklých {minule_pocet}"
@@ -711,7 +686,7 @@ def main(jen_chybne=False, jen=None):
             od = dt.date.fromisoformat(stav["nefunguje_od"]).strftime("%-d. %-m.")
             # jednodenní výpadek cizího webu není důvod k poplachu (akce zůstávají); hlásí se až druhý den po sobě.
             # Chyba ve čtení (web se změnil) se hlásí hned – tu musí někdo opravit.
-            stav["hlasit"] = not sitova or stav["chyb_v_rade"] >= HLASIT_PO
+            stav["hlasit"] = not (sitova or "chybu 429" in chyba) or stav["chyb_v_rade"] >= HLASIT_PO
             if stav["hlasit"]:
                 problemy.append(f"- **{z['nazev']}**: {chyba} (nefunguje od {od}) – {stav['url'] if stav.get('url') else zz['urls'][0]}")
             else:
@@ -728,12 +703,12 @@ def main(jen_chybne=False, jen=None):
             stav.pop("nefunguje_od", None)
             stav.update(ok=True, chyba=None, varovani=varovani, chyb_v_rade=0,
                         pocet=len(budouci) if not (varovani or preskocen) else (minule_pocet or len(budouci)),
-                        posledni_ok=ted.isoformat(timespec="minutes"), posledni_pokus=ted.isoformat(timespec="minutes"))
+                        posledni_ok=stav.get("posledni_ok") if preskocen else ted.isoformat(timespec="minutes"), posledni_pokus=ted.isoformat(timespec="minutes"))
         if not chyba and typy_zdroju[zid] != "agregator" and mekke.texty:
-            zminene, chybi = kontrola_uplnosti(mekke.texty.values(), budouci, dnes, horizont)
+            zminene, chybi, podezreni = kontrola_uplnosti(mekke.texty.values(), budouci, dnes, horizont)
             dosah = max((a["datum"] for a in budouci), default="-")
             stav["uplnost"] = {"akci": len(budouci), "do": dosah, "dnu_na_webu": zminene, "chybi_dnu": len(chybi),
-                               "chybi_priklad": chybi[:8]}
+                               "chybi_priklad": chybi[:8], "podezreni": podezreni}
             uplnost_log.append(f"  {zid:14} {len(budouci):5} akcí, do {dosah}  | web zmiňuje {zminene:3} dnů,"
                                f" z nich bez akce {len(chybi):3}" + (f"  např. {', '.join(chybi[:6])}" if chybi else ""))
         stav["nazev"] = z["nazev"]
@@ -797,13 +772,9 @@ def main(jen_chybne=False, jen=None):
                 zdravi[zid]["goout"] = p
             print(f"  {zid:14} {p['z']:4} / {p['shoda']:4} / {p['navic']:4}")
     zalozeno = minule_data.get("meta", {}).get("zalozeno")
-    for b in minule_data.get("akce", []):
-        # jednorázově: 16. 11. 2026 se okno GoOut rozšířilo z 21 na 120 dní a tisíce akcí se omylem
-        # označily jako nové (zbytečně plnily „Nově přidané“)
-        if b.get("zdroj") == "goout" and b.get("poprve_videno") == "2026-11-16" and b["datum"] >= "2026-12-06" and zalozeno:
-            b["poprve_videno"] = zalozeno
     akce, stat = porovnej(sloucene, minule_data.get("akce", []), ok_zdroje, dnes, nove_zdroje, zalozeno,
-                          {z for z, t in typy_zdroju.items() if t == "agregator"})
+                          {z for z, t in typy_zdroju.items() if t == "agregator"},
+                          {zid: z["_overeno"] for zid, z in pripravene.items() if "_overeno" in z})
     akce.sort(key=lambda a: (a["datum"], a["cas"] or "99:99", a["nazev"]))
 
     meta = minule_data.get("meta", {})

@@ -21,6 +21,9 @@ Použití v zdroje.yml (u zdroje uvést `scraper: obecny`):
   jen_s_textem: "Pro dospělé"  # regulární výraz – brát jen bloky s tímto textem
   znacky_css: ".category"      # štítky akce z bloku (podle nich se určí typ: dílna, kurz, přednáška…)
   cas_vychozi: "16:15"  # čas akce, když ho stránka neuvádí
+  datum_lomitka: true   # data psaná „2/12“ nebo „28/2/2027“
+  vynechat_jen_nazev: true     # `vynechat` hledat jen v názvu, ne v celém textu bloku
+  castecny: true        # web ukazuje jen začátek programu; akce po posledním vypsaném dni se nepovažují za zrušené
   typ_akce: prednaska   # pevný typ akce (jinak se určí podle názvu); `typ` je typ zdroje
 
 Datum se hledá v atributech (datetime=, content=) a v textu: „24. 11. 2026“, „24.11.“,
@@ -34,7 +37,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
-from .spolecne import MESICE, akce, bez_diakritiky, cas, cisty, odvod_rok
+from .spolecne import MESICE, akce, bez_diakritiky, cas, cisty, odvod_rok, zacatek_pred
 
 _D = r"(\d{1,2})\.\s*"
 CISELNE = re.compile(_D + r"(\d{1,2})\.\s*(20\d\d)?")
@@ -93,6 +96,8 @@ def najdi_data(text, dnes):
     if len(nalezene) > 1:
         _, d2, mes2, r2 = nalezene[1]
         kand = _datum(d2, mes2, r2 or rok_dal, dnes)
+        if kand and r2 and not r:  # „2. 12. – 28. 2. 2027“: začátek je v předchozím roce
+            od = zacatek_pred(int(d), mes, kand)
         if od and kand and 0 < (kand - od).days <= 400:
             do = kand
     return od, do
@@ -214,7 +219,7 @@ def ziskej(stahni, zdroj, dnes):
             s = BeautifulSoup(html, "lxml")
             for blok in s.select(zdroj["blok"]):
                 text = cisty(blok.get_text(" "))
-                if vynechat and vynechat.search(text):
+                if vynechat and not zdroj.get("vynechat_jen_nazev") and vynechat.search(text):
                     continue
                 if zdroj.get("jen_s_textem") and not re.search(zdroj["jen_s_textem"], text, re.I):
                     continue
@@ -229,6 +234,8 @@ def ziskej(stahni, zdroj, dnes):
                 d_el = blok.select_one(zdroj["datum"]) if zdroj.get("datum") else None
                 d_text = re.sub(r"\b(\d{1,2}),(\d{2})\b", r"\1:\2", cisty(d_el.get_text(" ")) if d_el else text)
                 d_text = re.sub(r"(\d)\s+\.(?=\s*\d)", r"\1.", d_text)  # „15 .11.2026“ (rozdělené tučné písmo)
+                if zdroj.get("datum_lomitka"):
+                    d_text = re.sub(r"\b(\d{1,2})/(\d{1,2})(?:/(20\d\d))?\b", lambda m: f"{m[1]}. {m[2]}. {m[3] or ''}", d_text)
                 od, do = najdi_data(d_text, dnes)
                 c = None
                 if not od:
@@ -257,7 +264,8 @@ def ziskej(stahni, zdroj, dnes):
                 surove.append(dict(nazev=nazev, datum=od, konec_datum=do, misto=misto,
                                    znacky=cisty(z_el.get_text(" ")) if z_el else None,
                                    cas=c or najdi_cas(d_text) or (najdi_cas(text) if not zdroj.get("datum") or zdroj.get("cas_z_textu") else None),
-                                   url=urljoin(url, o_el["href"]) if o_el and o_el.get("href") else url))
+                                   url=urljoin(url, o_el["href"]) if o_el and o_el.get("href") else
+                                   f"{url}#{blok['id']}" if blok.get("id") else url))
         for a in surove:
             nazev = cisty(a["nazev"])
             if not nazev or (nazev, a["datum"]) in videno:
@@ -269,4 +277,7 @@ def ziskej(stahni, zdroj, dnes):
                                  cas=a.get("cas") or zdroj.get("cas_vychozi"), misto=a.get("misto") or zdroj.get("nazev_mista"),
                                  url=a.get("url"), popis=a.get("popis"), typ=zdroj.get("typ_akce"),
                                  znacky=a.get("znacky")))
+    if zdroj.get("castecny"):
+        posledni = max([a["datum"] for a in vysledek], default="")
+        zdroj["_overeno"] = lambda b: b["datum"] <= posledni
     return vysledek
