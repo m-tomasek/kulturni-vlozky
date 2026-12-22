@@ -122,6 +122,7 @@ zdroje:
     nazev: Stanice Galaxie
     typ: agregator
     aktivni: true
+    muze_byt_prazdny: true  # 21. 12. 2026 web sám píše „Žádné položky nebyly nalezeny“
     urls:
       - https://www.stanicegalaxie.cz/program
       - https://www.stanicegalaxie.cz/program?p0100=2
@@ -581,6 +582,7 @@ zdroje:
       - https://www.skola21.com/program
 
   - id: atvu
+    odmita_github: true  # web vrací 401 serverům GitHubu, z GitLabu funguje
     nazev: AtVU – kurzy figurální kresby (Letná)
     typ: primarni
     aktivni: true
