@@ -25,6 +25,7 @@ vynechat_v_nazvu_a_stitcich:
   - turnaj
   - prodej kapru
   - trikralova sbirka
+  - klub uzavren
 
 # Vynechat, pokud se vzor (regulární výraz) objeví v POPISU akce
 vynechat_v_popisu:
