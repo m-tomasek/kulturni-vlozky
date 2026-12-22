@@ -30,10 +30,10 @@ from stahovani import UA, ZakazRobotu, vytvor_stahovac
 KOREN = pathlib.Path(__file__).resolve().parent
 DATA = KOREN / "data"
 PRAHA = ZoneInfo("Europe/Prague")
-ZMIZELA_ZRUSENO_PO = 3      # po kolika bězích bez akce ve zdroji ji odstranit
-ZMIZELA_OZNACIT_PO = 2      # od kolika běhů ukazovat „zrušeno?“
-HLASIT_PO = 2               # podezřelý pokles počtu akcí se hlásí až při tolikátém běhu po sobě
-VAROVANI_MAX_BEHU = 4       # kolik běhů po sobě hlásit podezřele nízký počet, než se přijme jako nový normál
+ZMIZELA_ZRUSENO_PO = 3      # po kolika dnech (ne bězích) bez akce ve zdroji ji odstranit
+ZMIZELA_OZNACIT_PO = 2      # od kolika dnů ukazovat „zrušeno?“
+HLASIT_PO = 2               # podezřelý pokles počtu akcí se hlásí až tolikátý den po sobě
+VAROVANI_MAX_BEHU = 4       # kolik dnů po sobě hlásit podezřele nízký počet, než se přijme jako nový normál
 PAUZA_ODMITNUTI = 7         # na kolik dní se pozastaví zdroj, jehož web nás odmítl (401, 403)
 PAD_ZDROJE = 0.4            # zdroj vrátil méně než 40 % akcí oproti minule → problém
 
@@ -517,7 +517,9 @@ def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agreg
         if b["zdroj"] not in ok_zdroje or nevideli(b):
             vysledek.append(b)  # zdroj se dnes nenačetl nebo tuhle část programu neukazuje – nic nesoudíme
             continue
-        b["chybi_behu"] = b.get("chybi_behu", 0) + 1
+        if b.get("chybi_den") != dnes_s:  # víc běhů za den (ruční, po úpravě kódu) se počítá jednou
+            b["chybi_behu"] = b.get("chybi_behu", 0) + 1
+            b["chybi_den"] = dnes_s
         if b["chybi_behu"] >= ZMIZELA_ZRUSENO_PO:
             statistika["odstranene"] += 1
             continue
@@ -526,6 +528,7 @@ def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agreg
     for a in vysledek:
         if a["id"] in pocet_id:
             a["chybi_behu"] = 0
+            a.pop("chybi_den", None)
     return vysledek, statistika
 
 
@@ -681,7 +684,7 @@ def main(jen_chybne=False, jen=None):
             chyba = "akce bez názvů – web se asi změnil"
         if (chyba is None and not preskocen and not varovani and "_overeno" not in zz and minule_pocet and minule_pocet >= 5 and len(budouci) < PAD_ZDROJE * minule_pocet
                 and stav.get("varovani_behu", 0) < VAROVANI_MAX_BEHU):
-            # po VAROVANI_MAX_BEHU bězích se nižší počet bere jako nový normál (konec sezóny apod.)
+            # po VAROVANI_MAX_BEHU dnech se nižší počet bere jako nový normál (konec sezóny apod.)
             varovani = f"jen {len(budouci)} akcí místo obvyklých {minule_pocet}"
         if chyba:
             stav["chyb_v_rade"] = stav.get("chyb_v_rade", 0) + 1
@@ -696,7 +699,12 @@ def main(jen_chybne=False, jen=None):
             else:
                 print(f"{zid}: {chyba} – zatím nehlásím (první den)", file=sys.stderr)
         else:
-            stav["varovani_behu"] = stav.get("varovani_behu", 0) + 1 if varovani else 0
+            if not varovani:
+                stav["varovani_behu"] = 0
+                stav.pop("varovani_den", None)
+            elif stav.get("varovani_den") != dnes.isoformat():  # počítají se dny, ne běhy
+                stav["varovani_behu"] = stav.get("varovani_behu", 0) + 1
+                stav["varovani_den"] = dnes.isoformat()
             stav["hlasit"] = bool(varovani) and stav["varovani_behu"] >= HLASIT_PO
             if varovani:
                 # podezřelý pokles nebo neúplné načtení: akce bereme, ale nic ze zdroje nepovažujeme za zrušené

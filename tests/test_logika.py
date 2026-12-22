@@ -1,5 +1,6 @@
 """Testy čisté logiky (bez sítě). Spouští se v CI před sběrem: python -m unittest discover -s tests"""
 import datetime as dt
+import json
 import pathlib
 import sys
 import unittest
@@ -71,10 +72,11 @@ class Porovnani(unittest.TestCase):
 
     def test_zmizela_akce_se_nejdriv_oznaci_a_pak_odstrani(self):
         minule = [dict(self.nova(), poprve_videno="2026-11-01")]
-        for beh in range(1, run.ZMIZELA_ZRUSENO_PO):
-            minule, s = run.porovnej([], minule, {"x"}, D)
-            self.assertEqual((len(minule), minule[0]["chybi_behu"]), (1, beh))
-        minule, s = run.porovnej([], minule, {"x"}, D)
+        for den in range(1, run.ZMIZELA_ZRUSENO_PO):
+            for _ in range(3):  # víc běhů za den se počítá jednou
+                minule, s = run.porovnej([], minule, {"x"}, D + dt.timedelta(days=den))
+                self.assertEqual((len(minule), minule[0]["chybi_behu"]), (1, den))
+        minule, s = run.porovnej([], minule, {"x"}, D + dt.timedelta(days=run.ZMIZELA_ZRUSENO_PO))
         self.assertEqual((minule, s["odstranene"]), ([], 1))
 
     def test_nenacteny_zdroj_nic_nerusi(self):
@@ -194,6 +196,24 @@ class CelyBeh(unittest.TestCase):
             self.assertTrue(zdravi["mrtvy"]["hlasit"])
             self.assertIn("mrtvy", problemy)
             self.assertEqual(len(akce["akce"]), 6)
+
+    def test_varovani_se_pocita_po_dnech(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            slozka = pathlib.Path(d)
+            (slozka / "data").mkdir()
+            (slozka / "zdroje.yml").write_text("zdroje:\n  - {id: dobry, nazev: dobry, urls: ['https://dobry.cz/']}\n", encoding="utf-8")
+            (slozka / "pravidla.yml").write_text("{}", encoding="utf-8")
+            soubor = slozka / "data" / "zdravi.json"
+            soubor.write_text(json.dumps({"dobry": {"ok": True, "pocet": 50}}), encoding="utf-8")
+            for _ in range(3):  # ruční běhy týž den nejsou „několik dní po sobě“
+                _, zdravi, problemy = self.beh(slozka, {})
+                self.assertEqual((zdravi["dobry"]["varovani_behu"], zdravi["dobry"]["hlasit"], problemy), (1, False, ""))
+            zdravi["dobry"]["varovani_den"] = (dt.date.today() - dt.timedelta(days=1)).isoformat()
+            soubor.write_text(json.dumps(zdravi), encoding="utf-8")
+            _, zdravi, problemy = self.beh(slozka, {})
+            self.assertEqual((zdravi["dobry"]["varovani_behu"], zdravi["dobry"]["hlasit"]), (2, True))
+            self.assertIn("dobry", problemy)
 
 
 class OdmitnutyZdroj(unittest.TestCase):
