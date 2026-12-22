@@ -1,1 +1,5 @@
 - **Stanice Galaxie**: zdroj nevrátil žádné akce (změnil se web?) (nefunguje od 21. 12.) – https://www.stanicegalaxie.cz/program
+- **AtVU – kurzy figurální kresby (Letná)**: web vrací chybu 401 (nefunguje od 22. 12.) – https://www.atvu.cz/
+- **Uměleckoprůmyslové museum (jen architektura a příroda)**: web je nedostupný (neodpovídá) (nefunguje od 22. 12.) – https://www.upm.cz/programy/
+- **Ateliér 9 – kurzy hlasu, divadla, výtvarné tvorby**: web je nedostupný (neodpovídá) (nefunguje od 22. 12.) – https://atelier9.cz/kalendar/
+- **Ateliér živé pedagogiky a tvorby**: web je nedostupný (neodpovídá) (nefunguje od 22. 12.) – https://zivapedagogika.eu/kalendar/
