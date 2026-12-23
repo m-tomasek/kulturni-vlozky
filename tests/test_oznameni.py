@@ -18,6 +18,14 @@ class Oznameni(unittest.TestCase):
         a = {"nazev": "Klub uzavřen", "stav": "neznamo", "mimo_prahu": False}
         self.assertIsNotNone(run.duvod_vynechani(a, PRAVIDLA))
 
+    def test_sport_a_clenske_hodiny_se_vynechaji(self):
+        def duvod(nazev, znacky):
+            return run.duvod_vynechani({"nazev": nazev, "znacky": znacky, "stav": "neznamo", "mimo_prahu": False}, PRAVIDLA)
+        self.assertIsNotNone(duvod("OKTAGON 100", "in_city · sport"))
+        self.assertIsNotNone(duvod("Členská otevírací doba: Tragikomedie", "exhibitions"))
+        self.assertIsNone(duvod("Fotbalový rytíř", "Divadlo, sportovní, fotbal"))
+        self.assertIsNone(duvod("Olympijské plakáty", "exhibitions · sport"))
+
 
 class CastecnyBeh(unittest.TestCase):
     def test_problem_nenactenych_zdroju_zustava(self):

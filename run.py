@@ -259,6 +259,7 @@ def priprav_pravidla(p):
         "stavy": set(p.get("vynechat_stavy", [])),
         "nazev": [bez_diakritiky(x).lower() for x in p.get("vynechat_v_nazvu_a_stitcich", [])],
         "popis": [re.compile(x) for x in p.get("vynechat_v_popisu", [])],
+        "stitky": {bez_diakritiky(x).lower() for x in p.get("vynechat_stitky", [])},
         "typy": [(t, [bez_diakritiky(k).lower() for k in ks]) for t, ks in (p.get("typy") or {}).items()],
     }
 
@@ -273,6 +274,10 @@ def duvod_vynechani(a, pr):
     for k in pr["nazev"]:
         if k in nz:
             return f"pravidlo: {k}"
+    # celé štítky, ne části slov: hra se štítkem „sportovní“ nebo film o sportu zůstávají
+    stitky = set(re.split(r"\s*[·,]\s*", bez_diakritiky(a.get("znacky") or "").lower())) - {"", "in_city"}
+    if stitky and stitky <= pr["stitky"]:
+        return "pravidlo: štítek"
     popis = bez_diakritiky(a.get("popis") or "").lower().replace("vhodne pro deti", "")
     for rx in pr["popis"]:
         if rx.search(popis):
