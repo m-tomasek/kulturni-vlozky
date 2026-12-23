@@ -1,5 +1,1 @@
 # název url
-bioctvrtky https://bioctvrtky.cz/category/program-na-aktualni-semestr/
-foceni https://www.akademiefoceni.cz/cs/nabidky/
-faczv https://www.fa.cvut.cz/cs/uchazeci/celozivotni-vzdelavani
-praha19 https://www.praha19.cz/akce/
