@@ -411,17 +411,16 @@
  "galaxie": {
   "ok": true,
   "chyba": null,
-  "varovani": "jen 0 akcí místo obvyklých 5",
+  "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 5,
-  "posledni_ok": "2026-12-24T12:28+01:00",
-  "posledni_pokus": "2026-12-24T12:28+01:00",
+  "pocet": 0,
+  "posledni_ok": "2026-12-24T18:54+01:00",
+  "posledni_pokus": "2026-12-24T18:54+01:00",
   "nazev": "Stanice Galaxie",
   "url": "https://www.stanicegalaxie.cz/program",
-  "varovani_behu": 4,
-  "hlasit": true,
-  "okno": 120,
-  "varovani_den": "2026-12-24"
+  "varovani_behu": 0,
+  "hlasit": false,
+  "okno": 120
  },
  "improliga": {
   "chyb_v_rade": 0,
