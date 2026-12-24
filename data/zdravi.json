@@ -1788,13 +1788,13 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 94,
-  "posledni_ok": "2026-12-23T12:28+01:00",
-  "posledni_pokus": "2026-12-23T12:28+01:00",
+  "pocet": 92,
+  "posledni_ok": "2026-12-24T07:39+01:00",
+  "posledni_pokus": "2026-12-24T07:39+01:00",
   "uplnost": {
-   "akci": 94,
+   "akci": 92,
    "do": "2027-01-26",
-   "dnu_na_webu": 22,
+   "dnu_na_webu": 21,
    "chybi_dnu": 0,
    "chybi_priklad": [],
    "podezreni": false
