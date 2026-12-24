@@ -27,6 +27,9 @@ vynechat_v_nazvu_a_stitcich:
   - trikralova sbirka
   - klub uzavren
   - clenska oteviraci
+  - pokojne vanoce a novy rok
+  - cviceni na zidlich
+  - hathajoga
 
 # Vynechat, pokud má akce tento štítek a žádný jiný obsahový (in_city = jen „ve městě“)
 vynechat_stitky: [sport]

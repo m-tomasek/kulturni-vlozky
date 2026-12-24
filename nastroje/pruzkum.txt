@@ -1,1 +1,3 @@
 # název url
+rudo12 https://www.galerierudolfinum.cz/cs/events/2026-12/
+rudo01 https://www.galerierudolfinum.cz/cs/events/2027-01/

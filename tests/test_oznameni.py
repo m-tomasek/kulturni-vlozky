@@ -26,6 +26,14 @@ class Oznameni(unittest.TestCase):
         self.assertIsNone(duvod("Fotbalový rytíř", "Divadlo, sportovní, fotbal"))
         self.assertIsNone(duvod("Olympijské plakáty", "exhibitions · sport"))
 
+    def test_prani_a_cviceni_se_vynechaji(self):
+        def duvod(nazev):
+            return run.duvod_vynechani({"nazev": nazev, "stav": "neznamo", "mimo_prahu": False}, PRAVIDLA)
+        self.assertIsNotNone(duvod("Krásné a pokojné Vánoce a nový rok, plný zdraví"))
+        self.assertIsNotNone(duvod("Cvičení na židlích pro seniory: leden 2027"))
+        self.assertIsNotNone(duvod("Sobotní hathajóga"))
+        self.assertIsNone(duvod("Vánoce v Praze – koncert"))
+
 
 class CastecnyBeh(unittest.TestCase):
     def test_problem_nenactenych_zdroju_zustava(self):
