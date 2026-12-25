@@ -108,15 +108,15 @@
   "okno": 120
  },
  "kis": {
-  "chyb_v_rade": 1,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "chyb_v_rade": 0,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-12-25T12:31+01:00",
+  "posledni_pokus": "2026-12-25T18:54+01:00",
   "nazev": "KIŠ",
   "url": "https://www.tyrkis.cz/program",
   "pocet": 6,
-  "posledni_ok": "2026-12-24T12:28+01:00",
+  "posledni_ok": "2026-12-25T18:54+01:00",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
@@ -132,8 +132,7 @@
    "chybi_priklad": [],
    "podezreni": false
   },
-  "okno": 120,
-  "nefunguje_od": "2026-12-25"
+  "okno": 120
  },
  "x10": {
   "ok": true,
@@ -424,19 +423,18 @@
   "okno": 120
  },
  "improliga": {
-  "chyb_v_rade": 1,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "chyb_v_rade": 0,
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "posledni_pokus": "2026-12-25T12:31+01:00",
+  "posledni_pokus": "2026-12-25T18:54+01:00",
   "nazev": "Improliga",
   "url": "https://improliga.cz/kalendar-predstaveni/",
   "pocet": 5,
-  "posledni_ok": "2026-12-24T12:28+01:00",
+  "posledni_ok": "2026-12-25T18:54+01:00",
   "varovani_behu": 0,
   "hlasit": false,
-  "okno": 120,
-  "nefunguje_od": "2026-12-25"
+  "okno": 120
  },
  "bioctvrtky": {
   "ok": true,
@@ -1250,13 +1248,13 @@
  "fyzctvrtky": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
+  "chyb_v_rade": 0,
   "pocet": 0,
-  "posledni_ok": "2026-12-24T12:28+01:00",
-  "posledni_pokus": "2026-12-25T12:31+01:00",
+  "posledni_ok": "2026-12-25T18:54+01:00",
+  "posledni_pokus": "2026-12-25T18:54+01:00",
   "uplnost": {
    "akci": 0,
    "do": "-",
@@ -1272,8 +1270,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-25"
+  }
  },
  "fa_cvut": {
   "varovani_behu": 0,
@@ -1561,22 +1558,22 @@
  "mojedilna": {
   "varovani_behu": 0,
   "hlasit": false,
-  "ok": false,
-  "chyba": "web je nedostupný (neodpovídá)",
+  "ok": true,
+  "chyba": null,
   "varovani": null,
-  "chyb_v_rade": 1,
-  "pocet": 7,
-  "posledni_ok": "2026-12-24T12:28+01:00",
-  "posledni_pokus": "2026-12-25T12:31+01:00",
+  "chyb_v_rade": 0,
+  "pocet": 9,
+  "posledni_ok": "2026-12-25T18:54+01:00",
+  "posledni_pokus": "2026-12-25T18:54+01:00",
   "uplnost": {
-   "akci": 7,
-   "do": "2027-03-19",
-   "dnu_na_webu": 9,
+   "akci": 9,
+   "do": "2027-02-18",
+   "dnu_na_webu": 11,
    "chybi_dnu": 3,
    "chybi_priklad": [
     "2027-01-06",
     "2027-01-13",
-    "2027-01-26"
+    "2027-01-19"
    ],
    "podezreni": false
   },
@@ -1587,8 +1584,7 @@
    "z": 0,
    "shoda": 0,
    "navic": 0
-  },
-  "nefunguje_od": "2026-12-25"
+  }
  },
  "kurzyherectvi": {
   "chyb_v_rade": 0,
