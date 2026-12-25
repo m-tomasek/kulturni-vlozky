@@ -33,6 +33,10 @@ class Oznameni(unittest.TestCase):
         self.assertIsNotNone(duvod("Cvičení na židlích pro seniory: leden 2027"))
         self.assertIsNotNone(duvod("Sobotní hathajóga"))
         self.assertIsNone(duvod("Vánoce v Praze – koncert"))
+        self.assertIsNotNone(duvod("Signal Yoga powered by ROSSMANN: 360° jóga × brunch"))
+        self.assertIsNotNone(duvod("Zápis do MŠ Semínko na druhé pololetí"))
+        self.assertIsNotNone(duvod("P*fest | Celofestivalová permanentka"))
+        self.assertIsNone(duvod("Jóga s živou hudbou"))
 
 
 class CastecnyBeh(unittest.TestCase):

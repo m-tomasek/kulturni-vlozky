@@ -30,6 +30,9 @@ vynechat_v_nazvu_a_stitcich:
   - pokojne vanoce a novy rok
   - cviceni na zidlich
   - hathajoga
+  - signal yoga
+  - zapis do ms
+  - celofestivalova permanentka
 
 # Vynechat, pokud má akce tento štítek a žádný jiný obsahový (in_city = jen „ve městě“)
 vynechat_stitky: [sport]
