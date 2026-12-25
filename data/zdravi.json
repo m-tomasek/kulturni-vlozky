@@ -559,14 +559,14 @@
   "varovani": null,
   "chyb_v_rade": 0,
   "pocet": 76,
-  "posledni_ok": "2026-12-24T12:28+01:00",
-  "posledni_pokus": "2026-12-24T12:28+01:00",
+  "posledni_ok": "2026-12-25T07:41+01:00",
+  "posledni_pokus": "2026-12-25T07:41+01:00",
   "nazev": "Bio Oko",
   "url": "https://www.biooko.net/cs/program",
   "varovani_behu": 0,
   "hlasit": false,
   "goout": {
-   "z": 76,
+   "z": 75,
    "shoda": 11,
    "navic": 0
   },
@@ -646,9 +646,9 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 8993,
-  "posledni_ok": "2026-12-24T12:28+01:00",
-  "posledni_pokus": "2026-12-24T12:28+01:00",
+  "pocet": 9049,
+  "posledni_ok": "2026-12-25T07:41+01:00",
+  "posledni_pokus": "2026-12-25T07:41+01:00",
   "nazev": "GoOut (celá Praha)",
   "url": "https://goout.net/cs/praha/akce/",
   "varovani_behu": 0,
@@ -950,12 +950,12 @@
   "chyba": null,
   "varovani": null,
   "chyb_v_rade": 0,
-  "pocet": 11,
-  "posledni_ok": "2026-12-24T12:28+01:00",
-  "posledni_pokus": "2026-12-24T12:28+01:00",
+  "pocet": 10,
+  "posledni_ok": "2026-12-25T07:41+01:00",
+  "posledni_pokus": "2026-12-25T07:41+01:00",
   "uplnost": {
-   "akci": 11,
-   "do": "2027-01-20",
+   "akci": 10,
+   "do": "2027-01-22",
    "dnu_na_webu": 12,
    "chybi_dnu": 1,
    "chybi_priklad": [
@@ -967,7 +967,7 @@
   "url": "https://toulcuvdvur.cz/td-akce",
   "okno": 120,
   "goout": {
-   "z": 11,
+   "z": 9,
    "shoda": 0,
    "navic": 0
   }
