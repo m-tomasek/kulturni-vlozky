@@ -263,6 +263,10 @@ class Stranka(unittest.TestCase):
         html = (run.KOREN / "index.html").read_text(encoding="utf-8")
         self.assertIn(".filters select{max-width:100%;min-width:0}", html)
 
+    def test_neuplne_zdroje_zvlast(self):
+        html = (run.KOREN / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Možná neúplné:", html)
+
 
 class Rozdeleni(unittest.TestCase):
     def test_tydny_a_prubezne(self):

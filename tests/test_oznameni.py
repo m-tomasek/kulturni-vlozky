@@ -36,6 +36,7 @@ class Oznameni(unittest.TestCase):
         self.assertIsNotNone(duvod("Signal Yoga powered by ROSSMANN: 360° jóga × brunch"))
         self.assertIsNotNone(duvod("Zápis do MŠ Semínko na druhé pololetí"))
         self.assertIsNotNone(duvod("P*fest | Celofestivalová permanentka"))
+        self.assertIsNotNone(duvod("New Year’s Flow: Beauty & Yoga Festival"))
         self.assertIsNone(duvod("Jóga s živou hudbou"))
 
 
