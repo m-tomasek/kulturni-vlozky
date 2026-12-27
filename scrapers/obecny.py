@@ -49,7 +49,9 @@ ISO = re.compile(r"(20\d\d)-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?")
 PRAHA_TZ = ZoneInfo("Europe/Prague")
 PRAHA = re.compile(r"\b(praha|prahy|praze|prazsk|prague)")
 UVODNI_DATUM = re.compile(r"^\s*(?:(?:po|ut|út|st|čt|ct|pá|pa|so|ne)\.?\s+)?[\d.\s–-]+(?:20\d\d)?\s*,?\s*"
-                          r"(?:\d{1,2}(?:[.:]\d{2})?\s*(?:[–-]\s*\d{1,2}(?:[.:]\d{2})?)?\s*(?:h\b\.?|(?<=\d\d)))?\s*", re.I)
+                          r"(?:\d{1,2}(?:[.:]\d{2})?\s*(?:[–-]\s*\d{1,2}(?:[.:]\d{2})?)?\s*(?:h\b\.?|(?<=\d\d)))?\s*"
+                          # druhý čas téhož dne („11–14 h a 15–18 h“)
+                          r"(?:(?:a|,)\s+\d{1,2}(?:[.:]\d{2})?(?:\s*[–-]\s*\d{1,2}(?:[.:]\d{2})?)?\s*h\b\.?\s*)*", re.I)
 
 
 def je_v_praze(text):

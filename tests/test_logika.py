@@ -359,5 +359,21 @@ class KinoAtlas(unittest.TestCase):
         self.assertIn("date=2026-12-11", dotazy[1])
 
 
+class CasyZWebu(unittest.TestCase):
+    def test_dva_casy_pred_nazvem(self):
+        from scrapers import obecny
+        h = """<div class="a"><a href="/x"><p>Čt 21. 1. 2027,
+            11–14 h a&nbsp;15–18 h<br>Výtvarná dílna pro seniory</p></a></div>"""
+        zdroj = {"urls": ["https://x.cz/"], "blok": "div.a", "nazev_css": "p", "nazev_bez_data": True}
+        v = obecny.ziskej(lambda u: h, zdroj, D)
+        self.assertEqual((v[0]["nazev"], v[0]["cas"]), ("Výtvarná dílna pro seniory", "11:00"))
+
+    def test_hrdinu_pulnoc_je_bez_casu(self):
+        from scrapers import hrdinu
+        h = """<ul><li itemtype="http://schema.org/Event" data-date="2027-02-17 00:00:00"><h2>Festival</h2></li></ul>"""
+        v = hrdinu.ziskej(lambda u: h, {"urls": ["https://x.cz/"]}, D)
+        self.assertEqual((v[0]["datum"], v[0]["cas"]), ("2027-02-17", None))
+
+
 if __name__ == "__main__":
     unittest.main()
