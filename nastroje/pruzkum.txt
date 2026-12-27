@@ -1,1 +1,3 @@
 # název url
+ghmp https://www.ghmp.cz/doprovodne-akce/
+hrdinu https://studiohrdinu.cz/program/
