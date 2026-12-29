@@ -37,6 +37,8 @@ class Oznameni(unittest.TestCase):
         self.assertIsNotNone(duvod("Zápis do MŠ Semínko na druhé pololetí"))
         self.assertIsNotNone(duvod("P*fest | Celofestivalová permanentka"))
         self.assertIsNotNone(duvod("New Year’s Flow: Beauty & Yoga Festival"))
+        self.assertIsNotNone(duvod("Roční permanentka Na památky – projekt NPÚ pro rok 2027"))
+        self.assertIsNotNone(duvod("Jemná jóga na Vikovce"))
         self.assertIsNone(duvod("Jóga s živou hudbou"))
 
 
