@@ -36,6 +36,7 @@ vynechat_v_nazvu_a_stitcich:
   - celofestivalova permanentka
   - rocni permanentka
   - jemna joga
+  - verejna kluziste
 
 # Vynechat, pokud má akce tento štítek a žádný jiný obsahový (in_city = jen „ve městě“)
 vynechat_stitky: [sport]
