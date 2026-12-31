@@ -774,11 +774,11 @@
   "okno": 120
  },
  "botanicka": {
-  "chyb_v_rade": 3,
+  "chyb_v_rade": 4,
   "ok": false,
   "chyba": "zdroj nevrátil žádné akce (změnil se web?)",
   "varovani": null,
-  "posledni_pokus": "2026-12-31T13:18+01:00",
+  "posledni_pokus": "2026-12-31T19:58+01:00",
   "hlasit": true,
   "nazev": "Botanická zahrada Praha (Troja)",
   "url": "https://www.botanicka.cz/clanky/akce/prehled-nasich-akci",
