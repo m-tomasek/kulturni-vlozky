@@ -1,5 +1,1 @@
 # název url
-botanicka https://www.botanicka.cz/clanky/akce/prehled-nasich-akci
-botanicka-robots https://www.botanicka.cz/robots.txt
-botanicka-akce https://www.botanicka.cz/clanky/akce
-botanicka-home https://www.botanicka.cz/

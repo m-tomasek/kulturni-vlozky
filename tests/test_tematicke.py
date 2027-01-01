@@ -45,6 +45,19 @@ class Tematicke(unittest.TestCase):
         a = botanicka.ziskej(lambda u: h, {"urls": ["x"]}, D)[0]
         self.assertEqual((a["nazev"], a["datum"], a["konec_datum"]), ("Křišťálová zahrada", "2026-11-27", "2027-02-14"))
 
+    def test_botanicka_odrazky_bez_roku(self):
+        h = ('<title>PROGRAM – Umění přežít 2027</title><div class="article_detail"><ul>'
+             '<li><a href="u"><strong>Křišťálová zahrada:</strong> 27. 11. 2026 – 14. 2. 2027</a></li>'
+             '<li><strong>Víkend vína:</strong> 13.–14. 2.</li>'
+             '<li><strong>Na cestě: Příběh rostlin:</strong> 25. 6. – 3. 10.</li>'
+             '<li><strong>Tvoření:</strong> 8.–10. a 14.–17. 10.</li>'
+             '<li><strong>Cyklus:</strong> 18. 2. – 18. 3., vždy ve čtvrtek</li></ul></div>')
+        a = botanicka.ziskej(lambda u: h, {"urls": ["x"]}, D)
+        self.assertEqual([(x["nazev"], x["datum"], x["konec_datum"]) for x in a], [
+            ("Křišťálová zahrada", "2026-11-27", "2027-02-14"), ("Víkend vína", "2027-02-13", "2027-02-14"),
+            ("Na cestě: Příběh rostlin", "2027-06-25", "2027-10-03"), ("Tvoření", "2027-10-08", "2027-10-10"),
+            ("Tvoření", "2027-10-14", "2027-10-17"), ("Cyklus", "2027-02-18", "2027-03-18")])
+
     def test_temata(self):
         self.assertEqual(run.urci_temata({"nazev": "Komentovaná prohlídka Winternitzovy vily", "typ": "jine"}), ["architektura"])
         self.assertEqual(run.urci_temata({"nazev": "Vycházka za ptáky v Troji", "typ": "jine"}), ["priroda"])

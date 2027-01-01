@@ -39,6 +39,7 @@ class Oznameni(unittest.TestCase):
         self.assertIsNotNone(duvod("New Year’s Flow: Beauty & Yoga Festival"))
         self.assertIsNotNone(duvod("Roční permanentka Na památky – projekt NPÚ pro rok 2027"))
         self.assertIsNotNone(duvod("Jemná jóga na Vikovce"))
+        self.assertIsNotNone(duvod("Jóga & Brunch s Markét"))
         self.assertIsNone(duvod("Jóga s živou hudbou"))
         self.assertIsNotNone(duvod("Veřejná kluziště Prahy 8"))
 
