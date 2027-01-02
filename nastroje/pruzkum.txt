@@ -1,1 +1,3 @@
 # název url
+myko26 https://www.myko.cz/clanek2563/
+myko_robots https://www.myko.cz/robots.txt
