@@ -854,15 +854,15 @@
   "okno": 120
  },
  "myko": {
-  "varovani_behu": 1,
-  "hlasit": false,
+  "varovani_behu": 2,
+  "hlasit": true,
   "ok": true,
   "chyba": null,
   "varovani": "jen 2 akcí místo obvyklých 41",
   "chyb_v_rade": 0,
   "pocet": 41,
-  "posledni_ok": "2027-01-01T19:59+01:00",
-  "posledni_pokus": "2027-01-01T19:59+01:00",
+  "posledni_ok": "2027-01-02T07:44+01:00",
+  "posledni_pokus": "2027-01-02T07:44+01:00",
   "uplnost": {
    "akci": 2,
    "do": "2027-01-15",
@@ -879,7 +879,7 @@
    "shoda": 0,
    "navic": 0
   },
-  "varovani_den": "2027-01-01"
+  "varovani_den": "2027-01-02"
  },
  "ceson": {
   "varovani_behu": 0,

@@ -1,0 +1,1 @@
+- **Česká mykologická společnost (vycházky a přednášky v Praze)**: jen 2 akcí místo obvyklých 41 – možná se změnil web
