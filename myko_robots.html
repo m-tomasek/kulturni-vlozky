@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /cron/
+Disallow: /stats/
+Disallow: /awstats/
+Disallow: */preview/*
+Disallow: /casopis/potvrzeni-objednavky/
+Disallow: /o-spolecnosti/potvrzeni-objednavky/
+Disallow: /myko-atlas/key/
+Disallow: /myko-atlas/systematicky-atlas/
+
+# pozor, toto znemozni (nejen) facebooku scrapovat nové aplikace
+Disallow: /myko/public/
+
+Disallow: /naleziste/
+Disallow: /o-spolecnosti/potvrzeni-objednavky/
+Disallow: /poradna/potvrzeni-dotazu/
+Disallow: /sitemap-gen/
+Sitemap: https://www.myko.cz/sitemap.xml
+
+User-agent: *
+# toto umozni robotum scrapovat aspon fotky (FB share a Google)
+Allow: /myko/public/images/myko
