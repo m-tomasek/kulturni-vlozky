@@ -207,6 +207,13 @@ def _ics(text, zdroj, url):
     return out
 
 
+def mesic_z_nadpisu(text):
+    """Nadpis „PROBĚHLÉ AKCE DUBEN 2026“ -> polovina toho měsíce (podle ní se určí rok dat bez roku)."""
+    m = re.fullmatch(r"(?:probehle akce )?([a-z]+) (20\d\d)", bez_diakritiky(cisty(text)).lower())
+    mes = MESICE.get(m.group(1)) if m else None
+    return dt.date(int(m.group(2)), mes, 15) if mes else None
+
+
 def ziskej(stahni, zdroj, dnes):
     vysledek, videno = [], set()
     vynechat = re.compile(zdroj["vynechat"], re.I) if zdroj.get("vynechat") else None
@@ -219,8 +226,12 @@ def ziskej(stahni, zdroj, dnes):
         else:
             surove = []
             s = BeautifulSoup(html, "lxml")
+            nadpis = None  # s `rok_z_nadpisu`: měsíc a rok z posledního nadpisu
             for blok in s.select(zdroj["blok"]):
                 text = cisty(blok.get_text(" "))
+                if zdroj.get("rok_z_nadpisu") and mesic_z_nadpisu(text):
+                    nadpis = mesic_z_nadpisu(text)
+                    continue
                 if vynechat and not zdroj.get("vynechat_jen_nazev") and vynechat.search(text):
                     continue
                 if zdroj.get("jen_s_textem") and not re.search(zdroj["jen_s_textem"], text, re.I):
@@ -238,7 +249,7 @@ def ziskej(stahni, zdroj, dnes):
                 d_text = re.sub(r"(\d)\s+\.(?=\s*\d)", r"\1.", d_text)  # „15 .11.2026“ (rozdělené tučné písmo)
                 if zdroj.get("datum_lomitka"):
                     d_text = re.sub(r"\b(\d{1,2})/(\d{1,2})(?:/(20\d\d))?\b", lambda m: f"{m[1]}. {m[2]}. {m[3] or ''}", d_text)
-                od, do = najdi_data(d_text, dnes)
+                od, do = najdi_data(d_text, nadpis or dnes)
                 c = None
                 if not od:
                     od, c = _z_atributu(blok)

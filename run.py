@@ -537,6 +537,16 @@ def porovnej(nove, minule, ok_zdroje, dnes, nove_zdroje=(), zalozeno=None, agreg
     return vysledek, statistika
 
 
+def bez_chybnych(minule, nove, zdroje):
+    """Zdroj se `zapomenout_pred`: uložené akce poprvé viděné před tím dnem, které web už neukazuje,
+    byly načtené chybně a zahodí se hned (ne až jako zmizelé)."""
+    hranice = {z["id"]: str(z["zapomenout_pred"]) for z in zdroje if z.get("zapomenout_pred")}
+    videne = {a["id"] for a in nove}
+    nactene = {a["zdroj"] for a in nove}  # když se zdroj nenačetl, nic nemažeme
+    return [b for b in minule if not (b["zdroj"] in hranice and b["zdroj"] in nactene and b["id"] not in videne
+                                      and b.get("poprve_videno", "") < hranice[b["zdroj"]])]
+
+
 # ---------------------------------------------------------------- hlavní běh
 
 SOUBEZNE = 8  # kolik webů se stahuje najednou
@@ -789,7 +799,8 @@ def main(jen_chybne=False, jen=None):
                 zdravi[zid]["goout"] = p
             print(f"  {zid:14} {p['z']:4} / {p['shoda']:4} / {p['navic']:4}")
     zalozeno = minule_data.get("meta", {}).get("zalozeno")
-    akce, stat = porovnej(sloucene, minule_data.get("akce", []), ok_zdroje, dnes, nove_zdroje, zalozeno,
+    minule_akce = bez_chybnych(minule_data.get("akce", []), sloucene, cfg["zdroje"])
+    akce, stat = porovnej(sloucene, minule_akce, ok_zdroje, dnes, nove_zdroje, zalozeno,
                           {z for z, t in typy_zdroju.items() if t == "agregator"},
                           {zid: z["_overeno"] for zid, z in pripravene.items() if "_overeno" in z})
     akce.sort(key=lambda a: (a["datum"], a["cas"] or "99:99", a["nazev"]))

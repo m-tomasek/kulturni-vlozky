@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import run  # noqa: E402
-from scrapers import dox, spolecne  # noqa: E402
+from scrapers import dox, obecny, spolecne  # noqa: E402
 
 D = dt.date(2026, 11, 16)
 
@@ -83,6 +83,28 @@ class Porovnani(unittest.TestCase):
         minule = [dict(self.nova(), poprve_videno="2026-11-01")]
         v, _ = run.porovnej([], minule, set(), D)
         self.assertNotIn("chybi_behu", v[0])
+
+
+class RokZNadpisu(unittest.TestCase):
+    def test_probehle_akce_bez_roku_nejdou_do_pristiho_roku(self):
+        html = ("<table><tr><td>PROBĚHLÉ AKCE BŘEZEN 2026</td></tr><tr><td>3. 3.</td><td>Praha 2</td><td>Stará</td></tr>"
+                "<tr><td>18.12.-28.2.</td><td>Praha 6</td><td>Výstava</td></tr>"
+                "<tr><td>LEDEN 2027</td></tr><tr><td>15. 1.</td><td>Praha 2</td><td>Nová</td></tr></table>")
+        zdroj = {"urls": ["https://x.cz/"], "blok": "tr", "nazev_css": "td:nth-of-type(3)",
+                 "datum": "td:nth-of-type(1)", "rok_z_nadpisu": True}
+        nalez = {x["nazev"]: str(x["datum"]) for x in obecny.ziskej(lambda u: html, zdroj, dt.date(2027, 1, 2))}
+        self.assertEqual(nalez.get("Stará", "2026-03-03"), "2026-03-03")
+        self.assertEqual(nalez.get("Výstava", "2025-12-18"), "2025-12-18")
+        self.assertEqual(nalez["Nová"], "2027-01-15")
+
+    def test_chybne_ulozene_akce_se_zahodi(self):
+        stare = [{"id": "1", "zdroj": "m", "poprve_videno": "2026-11-14"},
+                 {"id": "2", "zdroj": "m", "poprve_videno": "2026-11-14"},
+                 {"id": "3", "zdroj": "m", "poprve_videno": "2027-01-02"}]
+        zdroje = [{"id": "m", "zapomenout_pred": "2027-01-01"}]
+        zbytek = run.bez_chybnych(stare, [{"id": "1", "zdroj": "m"}], zdroje)
+        self.assertEqual([x["id"] for x in zbytek], ["1", "3"])
+        self.assertEqual(run.bez_chybnych(stare, [], zdroje), stare)
 
 
 class Data(unittest.TestCase):

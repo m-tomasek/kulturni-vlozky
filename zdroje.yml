@@ -288,6 +288,8 @@ zdroje:
     misto_css: "td:nth-of-type(2)"
     jen_praha: true
     vynechat_css: "s"
+    rok_z_nadpisu: true      # proběhlé akce jsou bez roku, rok stojí v nadpisu měsíce
+    zapomenout_pred: "2027-01-01"  # loňské akce uložené omylem s rokem 2027
     web: https://www.myko.cz/myko-akce/
     urls:
       - https://www.myko.cz/myko-akce/
